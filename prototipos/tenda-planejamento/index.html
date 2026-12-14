@@ -15,10 +15,10 @@ h1,h2{font-weight:600;margin:0;line-height:1.05;letter-spacing:-.02em}
 h1{font-size:clamp(30px,4.5vw,44px)}h2{font-size:20px}
 .app{display:grid;grid-template-columns:76px minmax(0,1fr);gap:20px;max-width:1320px;margin:0 auto;padding:20px 16px}
 nav{background:var(--card);border-radius:40px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 0;position:sticky;top:20px;height:calc(100vh - 40px)}
-nav span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--mut)}
-nav span:first-child{background:var(--ink);color:var(--bg)}
+nav a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--mut)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}nav a:last-child{margin-top:auto}
 nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
-@media(max-width:700px){.app{grid-template-columns:minmax(0,1fr)}nav{display:none}}
+@media(max-width:700px){.app{grid-template-columns:minmax(0,1fr);padding-bottom:96px}nav{position:fixed;top:auto;bottom:12px;left:12px;right:12px;height:auto;flex-direction:row;justify-content:space-around;padding:8px;z-index:5;box-shadow:0 4px 20px rgba(0,0,0,.15)}nav a:last-child{margin-top:0}}
 .w{display:grid;gap:20px}
 header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 header p{color:var(--mut);margin:6px 0 0}
@@ -68,23 +68,47 @@ aside{display:grid;gap:20px}
 details{font-size:14px;color:var(--mut)}
 textarea{width:100%;min-height:140px;font:13px ui-monospace,monospace;border:0;border-radius:16px;background:var(--soft);color:var(--ink);padding:12px}
 details button{margin-top:8px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--acc);color:var(--acc-ink);font:600 15px 'DM Sans';cursor:pointer}
+.pg{display:none;gap:20px}.pg.on{display:grid}
+.cab{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sec{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:99px;background:var(--soft);color:var(--ink);font:600 15px 'DM Sans';cursor:pointer}
+.pri{min-height:44px;padding:0 20px;border:0;border-radius:99px;background:var(--acc);color:var(--acc-ink);font:600 15px 'DM Sans';cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cal>div{background:var(--soft);border-radius:16px;padding:10px;min-height:180px}
+.cal h4{margin:0 0 8px;font:600 13px 'DM Sans';color:var(--mut)}.cal .hj h4{color:var(--acc)}
+.cal button{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--acc);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 8px;margin-bottom:6px;font:500 13px/1.3 'DM Sans';cursor:pointer}
+.cal button.atrasado{border-color:var(--red)}.cal button.mudou{border-color:var(--amb)}
+@media(max-width:800px){.cal{grid-template-columns:minmax(0,1fr)}.cal>div{min-height:0}}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:14px 0;font:inherit;cursor:pointer}
+.proj b{font-size:17px}.proj .meta{grid-column:1/3}
+.trilho{grid-column:1/3;display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--soft)}
+.trilho i{display:block}.trilho .r{background:var(--red)}.trilho .a{background:var(--amb)}.trilho .g{background:var(--acc)}
+.pes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.pes .box h2{display:flex;justify-content:space-between}
+.ini{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:700;margin-bottom:8px}
+.mini{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:8px 0;font:inherit;font-size:14px;cursor:pointer}
+.aj{display:grid;gap:16px;max-width:560px}
+fieldset{border:0;padding:0;margin:0}legend{font-size:13px;color:var(--mut);margin-bottom:6px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;color:var(--ink)}
+.chk input{width:20px;height:20px;min-height:0}
+.card{cursor:pointer}.card:hover .t{text-decoration:underline}
+dialog{border:0;border-radius:24px;background:var(--card);color:var(--ink);padding:24px;width:min(520px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h2{margin-bottom:6px}dialog dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;font-size:15px}dialog dt{color:var(--mut)}dialog dd{margin:0}
+dialog a{color:var(--acc);font-weight:600}
 </style>
 </head>
 <body>
 <div class="app">
-<nav aria-label="Menu">
-<span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>
-<span><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
-<span><svg viewBox="0 0 24 24"><path d="M6 20V11M12 20V5M18 20v-6"/></svg></span>
-<span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c1-3 3.5-5 6-5s5 2 6 5M16 5a3 3 0 010 6M18 14c1.5.7 2.5 2.5 3 5"/></svg></span>
-</nav>
+<nav aria-label="Menu"><a href="#agenda" data-r="agenda" aria-label="Agenda" title="Agenda"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></a><a href="#calendario" data-r="calendario" aria-label="Calendário" title="Calendário"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></a><a href="#projetos" data-r="projetos" aria-label="Projetos" title="Projetos"><svg viewBox="0 0 24 24"><path d="M6 20V11M12 20V5M18 20v-6"/></svg></a><a href="#pessoas" data-r="pessoas" aria-label="Pessoas" title="Pessoas"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c1-3 3.5-5 6-5s5 2 6 5M16 5a3 3 0 010 6M18 14c1.5.7 2.5 2.5 3 5"/></svg></a><a href="#ajustes" data-r="ajustes" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></a></nav>
 <div class="w">
 <header>
 <div><h2>Opera Quatro OS</h2><p>Trello e Monday num lugar só.</p></div>
 <button class="sync" id="sync">↻ Rodar sincronização</button>
 </header>
+<section class="pg" id="p-agenda">
 <div class="hero"><div><h1 id="titulo">Demandas de hoje</h1><p id="resumo"></p></div></div>
-<div class="box bar">
+<div class="kpis" id="kpis"></div>
+<div class="box bar" id="filtros">
   <div class="seg" role="group" aria-label="Período">
     <button id="v-hoje" data-v="hoje">Hoje</button>
     <button id="v-semana" data-v="semana">Semana</button>
@@ -97,7 +121,7 @@ details button{margin-top:8px;min-height:44px;padding:0 18px;border:0;border-rad
   <label>Responsável<select id="f-resp"></select></label>
   <label>Buscar<input type="search" id="f-q" placeholder="Nome da demanda"></label>
 </div>
-<div class="kpis" id="kpis"></div>
+
 <div class="grid">
   <main class="box"><h2>Agenda</h2><div id="lista"></div></main>
   <aside>
@@ -106,6 +130,20 @@ details button{margin-top:8px;min-height:44px;padding:0 18px;border:0;border-rad
     <section class="box"><h2>Execuções</h2><div id="execs"></div></section>
   </aside>
 </div>
+</section>
+<section class="pg" id="p-calendario"><div class="box"><div class="cab"><h2 id="cal-t">Calendário</h2><span><button class="sec" id="cal-a" aria-label="Semana anterior">‹</button> <button class="sec" id="cal-h">Esta semana</button> <button class="sec" id="cal-p" aria-label="Próxima semana">›</button></span></div><div class="cal" id="cal"></div></div></section>
+<section class="pg" id="p-projetos"><div class="box"><h2>Projetos</h2><p class="amostra">Clique num projeto para ver a agenda só dele.</p><div id="projs"></div></div></section>
+<section class="pg" id="p-pessoas"><div class="pes" id="pess"></div></section>
+<section class="pg" id="p-ajustes"><div class="box aj">
+<h2>Ajustes</h2>
+<label>Horário da sincronização diária<input type="time" id="a-hora" value="07:00"></label>
+<label>Visão que abre por padrão<select id="a-visao"><option value="hoje">Hoje</option><option value="semana">Semana</option><option value="periodo">Período</option></select></label>
+<label>Dias do período padrão<input type="number" id="a-dias" min="1" max="90" value="14"></label>
+<fieldset><legend>Quadros conectados</legend><div id="a-quadros"></div></fieldset>
+<button class="pri" id="a-salvar">Salvar ajustes</button> <span id="a-msg" class="amostra"></span>
+<p class="amostra">No protótipo os ajustes ficam só neste navegador. Na versão real eles valem para o time todo.</p>
+</div></section>
+<dialog id="ficha"><div id="ficha-c"></div><button class="pri" id="ficha-x">Fechar</button></dialog>
 <details class="box">
 <summary>Colar dados próprios (JSON)</summary>
 <p>Uma lista de objetos com id, origem (Trello ou Monday), projeto, titulo, responsavel, status e prazo (AAAA-MM-DD).</p>
@@ -185,7 +223,7 @@ function render(){
   const grupos={};for(const i of lista){const k=i.prazo<hj?'atrasadas':i.prazo;(grupos[k]=grupos[k]||[]).push(i)}
   $('lista').innerHTML=Object.keys(grupos).length?Object.entries(grupos).map(([k,v])=>`<div class="dia"><h3 class="${k===hj?'hoje':k==='atrasadas'?'atr':''}">${k==='atrasadas'?'Atrasadas':k===hj?'Hoje, '+fmt(k):fmt(k)}</h3>${v.map(card).join('')}</div>`).join(''):'<p class="vazio">Nada com prazo neste período.</p>';
   const ms=mudancas.filter(m=>f.some(i=>i.id===m.id)).sort((x,y)=>y.quando.localeCompare(x.quando));
-  $('mudancas').innerHTML=ms.length?ms.map(m=>{const i=itens.find(x=>x.id===m.id);return `<div class="log">${esc(i.titulo)} <span class="amostra">(${esc(i.origem)})</span><br><s>${fmt(m.de)}</s> → <b>${fmt(m.para)}</b> · registrado ${fmt(m.quando)}</div>`}).join(''):'<p class="vazio">Nenhuma mudança registrada.</p>';
+  $('mudancas').innerHTML=ms.length?ms.map(m=>{const i=itens.find(x=>x.id===m.id);return `<div class="log" data-id="${esc(i.id)}" style="cursor:pointer">${esc(i.titulo)} <span class="amostra">(${esc(i.origem)})</span><br><s>${fmt(m.de)}</s> → <b>${fmt(m.para)}</b> · registrado ${fmt(m.quando)}</div>`}).join(''):'<p class="vazio">Nenhuma mudança registrada.</p>';
   const c={};for(const i of lista)c[i.responsavel]=(c[i.responsavel]||0)+1;
   const mx=Math.max(1,...Object.values(c));
   $('carga').innerHTML=Object.entries(c).sort((x,y)=>y[1]-x[1]).map(([n,q])=>`<div class="carga"><span>${esc(n)}</span><i style="width:${q/mx*100}%"></i><span>${q}</span></div>`).join('')||'<p class="vazio">Sem demandas.</p>';
@@ -196,7 +234,7 @@ function card(i){
   const hj=mais(0);
   const c=i.prazo<hj?'atrasado':mudouRecente(i.id)?'mudou':'ok';
   const tag=c==='atrasado'?'Atrasado':c==='mudou'?'Prazo mudou':esc(i.status);
-  return `<div class="card"><i class="${c}"></i><span class="t">${esc(i.titulo)}</span><span class="tag ${c}">${tag}</span><span class="meta"><span class="org ${esc(i.origem)}">${esc(i.origem)}</span> · ${esc(i.projeto)} · ${esc(i.responsavel)} · ${fmt(i.prazo)}</span></div>`;
+  return `<div class="card" data-id="${esc(i.id)}" role="button" tabindex="0"><i class="${c}"></i><span class="t">${esc(i.titulo)}</span><span class="tag ${c}">${tag}</span><span class="meta"><span class="org ${esc(i.origem)}">${esc(i.origem)}</span> · ${esc(i.projeto)} · ${esc(i.responsavel)} · ${fmt(i.prazo)}</span></div>`;
 }
 
 for(const b of document.querySelectorAll('.seg button'))b.addEventListener('click',()=>{st.v=b.dataset.v;render()});
@@ -213,7 +251,7 @@ $('sync').addEventListener('click',()=>{
   const n=1+Math.floor(Math.random()*3),abertas=itens.filter(i=>i.status!=='Feito');let k=0;
   for(let j=0;j<n;j++){const i=abertas[Math.floor(Math.random()*abertas.length)];const d=[-1,1,2,3][Math.floor(Math.random()*4)];const novo=mais(d,parse(i.prazo));mudancas.push({id:i.id,de:i.prazo,para:novo,quando:mais(0)});i.prazo=novo;k++}
   const a=new Date();execs.push({quando:mais(0)+' '+pad(a.getHours())+':'+pad(a.getMinutes()),lidos:itens.length,mudou:k,erro:''});
-  render();
+  rota();
 });
 $('json').value=JSON.stringify(itens.slice(0,2),null,1);
 $('aplicar').addEventListener('click',()=>{
@@ -222,7 +260,55 @@ $('aplicar').addEventListener('click',()=>{
     mudancas=[];execs=[];opcoes();render();$('msg').textContent=itens.length+' demandas carregadas.';
   }catch(e){$('msg').textContent='Não consegui ler esse JSON.'}
 });
-opcoes();render();
+const filtro=()=>itens.filter(i=>(!st.org||i.origem===st.org)&&(!st.proj||i.projeto===st.proj)&&(!st.resp||i.responsavel===st.resp)&&(!st.q||i.titulo.toLowerCase().includes(st.q.toLowerCase())));
+const cls=i=>i.prazo<mais(0)?'atrasado':mudouRecente(i.id)?'mudou':'ok';
+const link=i=>i.origem==='Trello'?'https://trello.com/c/'+encodeURIComponent(i.id):'https://monday.com/boards/item/'+encodeURIComponent(i.id);
+function ficha(id){
+  const i=itens.find(x=>x.id===id);if(!i)return;
+  const h=mudancas.filter(m=>m.id===id).sort((a,b)=>b.quando.localeCompare(a.quando));
+  $('ficha-c').innerHTML=`<h2>${esc(i.titulo)}</h2><p class="amostra">${esc(i.origem)} · ${esc(i.id)}</p><dl><dt>Projeto</dt><dd>${esc(i.projeto)}</dd><dt>Responsável</dt><dd>${esc(i.responsavel)}</dd><dt>Status</dt><dd>${esc(i.status)}</dd><dt>Prazo</dt><dd>${fmt(i.prazo)}${i.prazo<mais(0)?' · atrasado':''}</dd></dl><h3 style="font-size:15px;margin:16px 0 4px">Histórico de prazo</h3>${h.length?h.map(m=>`<div class="log"><s>${fmt(m.de)}</s> → <b>${fmt(m.para)}</b> · em ${fmt(m.quando)}</div>`).join(''):'<p class="amostra">O prazo nunca mudou.</p>'}<p><a href="${link(i)}" target="_blank" rel="noopener">Abrir no ${esc(i.origem)} ↗</a> <span class="amostra">(link de exemplo)</span></p>`;
+  try{$('ficha').showModal()}catch(e){$('ficha').setAttribute('open','')}
+}
+$('ficha-x').addEventListener('click',()=>$('ficha').close());
+document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c)ficha(c.dataset.id);const pj=e.target.closest('[data-proj]');if(pj){st.proj=pj.dataset.proj;st.resp='';$('f-proj').value=st.proj;$('f-resp').value='';st.v='periodo';st.de=mais(0);st.ate=mais(30);$('de').value=st.de;$('ate').value=st.ate;location.hash='agenda'}const ps=e.target.closest('[data-resp]');if(ps){st.resp=ps.dataset.resp;st.proj='';$('f-resp').value=st.resp;$('f-proj').value='';st.v='semana';location.hash='agenda'}});
+let semana=0;
+function renderCal(){
+  const ini=parse(mais(semana*7)),f=filtro(),hj=mais(0);
+  $('cal-t').textContent=semana===0?'Próximos 7 dias':'A partir de '+fmt(iso(ini));
+  $('cal').innerHTML=[0,1,2,3,4,5,6].map(n=>{const d=mais(n,ini);const it=f.filter(i=>i.prazo===d);return `<div class="${d===hj?'hj':''}"><h4>${fmt(d)}</h4>${it.map(i=>`<button data-id="${esc(i.id)}" class="${cls(i)}">${esc(i.titulo)}<br><span class="amostra">${esc(i.responsavel)}</span></button>`).join('')||'<span class="amostra">Livre</span>'}</div>`}).join('');
+}
+$('cal-a').addEventListener('click',()=>{semana--;renderCal()});
+$('cal-p').addEventListener('click',()=>{semana++;renderCal()});
+$('cal-h').addEventListener('click',()=>{semana=0;renderCal()});
+function renderProj(){
+  const hj=mais(0),ps=[...new Set(itens.map(i=>i.projeto))].sort();
+  $('projs').innerHTML=ps.map(p=>{const it=itens.filter(i=>i.projeto===p),r=it.filter(i=>i.prazo<hj).length,a=it.filter(i=>i.prazo>=hj&&mudouRecente(i.id)).length,g=it.length-r-a,prox=it.filter(i=>i.prazo>=hj).sort((x,y)=>x.prazo.localeCompare(y.prazo))[0];
+    return `<button class="proj" data-proj="${esc(p)}"><b>${esc(p)}</b><span class="tag ${r?'atrasado':'ok'}">${r?r+' atrasada'+(r>1?'s':''):'em dia'}</span><span class="trilho"><i class="r" style="width:${r/it.length*100}%"></i><i class="a" style="width:${a/it.length*100}%"></i><i class="g" style="width:${g/it.length*100}%"></i></span><span class="meta">${it.length} demandas · ${[...new Set(it.map(i=>i.origem))].join(' e ')}${prox?' · próxima: '+esc(prox.titulo)+', '+fmt(prox.prazo):''}</span></button>`}).join('');
+}
+function renderPes(){
+  const hj=mais(0),fim=mais(6),ns=[...new Set(itens.map(i=>i.responsavel))].sort();
+  $('pess').innerHTML=ns.map(n=>{const it=itens.filter(i=>i.responsavel===n&&i.prazo<=fim).sort((x,y)=>x.prazo.localeCompare(y.prazo)),r=it.filter(i=>i.prazo<hj).length;
+    return `<div class="box"><span class="ini">${esc(n[0])}</span><h2>${esc(n)} <span class="tag ${r?'atrasado':'ok'}">${it.length} na semana</span></h2>${it.map(i=>`<button class="mini" data-id="${esc(i.id)}">${i.prazo<hj?'<b style="color:var(--red)">Atrasado</b> · ':fmt(i.prazo)+' · '}${esc(i.titulo)}</button>`).join('')||'<p class="amostra">Nada nos próximos 7 dias.</p>'}<p><button class="sec" data-resp="${esc(n)}">Ver agenda de ${esc(n)}</button></p></div>`}).join('');
+}
+const quadros=['Trello · Lançamentos','Trello · Criação','Monday · Operações','Monday · Comercial'];
+let aj={hora:'07:00',visao:'hoje',dias:14,quadros:quadros.slice()};
+try{Object.assign(aj,JSON.parse(localStorage.getItem('oq-ajustes')||'{}'))}catch(e){}
+function renderAj(){
+  $('a-hora').value=aj.hora;$('a-visao').value=aj.visao;$('a-dias').value=aj.dias;
+  $('a-quadros').innerHTML=quadros.map((q,n)=>`<label class="chk"><input type="checkbox" id="q${n}" value="${esc(q)}" ${aj.quadros.includes(q)?'checked':''}>${esc(q)}</label>`).join('')+'<p class="amostra">Nomes de quadros de exemplo.</p>';
+}
+$('a-salvar').addEventListener('click',()=>{aj={hora:$('a-hora').value,visao:$('a-visao').value,dias:Math.max(1,Math.min(90,+$('a-dias').value||14)),quadros:[...document.querySelectorAll('#a-quadros input:checked')].map(x=>x.value)};try{localStorage.setItem('oq-ajustes',JSON.stringify(aj))}catch(e){}$('a-msg').textContent='Ajustes salvos. Próxima sincronização às '+aj.hora+'.'});
+const rotas=['agenda','calendario','projetos','pessoas','ajustes'];
+function rota(){
+  const r=rotas.includes(location.hash.slice(1))?location.hash.slice(1):'agenda';
+  for(const k of rotas)$('p-'+k).classList.toggle('on',k===r);
+  for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.dataset.r===r),a.dataset.r===r&&a.setAttribute('aria-current','page');
+  if(r==='agenda')render();if(r==='calendario')renderCal();if(r==='projetos')renderProj();if(r==='pessoas')renderPes();if(r==='ajustes')renderAj();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',rota);
+if(!localStorage.getItem||true){try{if(!localStorage.getItem('tenda-filtros'))st.v=aj.visao}catch(e){}}
+opcoes();rota();
 }
 </script>
 </body>
