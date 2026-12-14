@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opera Quatro OS: requisitos e acessos</title>
+<meta name="claude:search" content="Levantamento de requisitos de uma ferramenta de planejamento que lê Trello e Monday todos os dias. Compara três cenários de acesso, do completo ao mínimo, com o que cada um permite, como roda sozinho e quais custos explícitos e implícitos traz. Documento em cards claros com verde sálvia.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ebe9e3,#141414);--card:light-dark(#fff,#1e1e1e);--ink:light-dark(#1b1f1c,#f1ece2);--mut:light-dark(#6b716c,#9a958d);--line:light-dark(#e6e3dc,#2c2c2c);--soft:light-dark(#eef3ef,#262626);--acc:light-dark(#4f7a5f,#e8b04f);--acc-ink:light-dark(#fff,#1a1a1a);--red:light-dark(#b3261e,#f08a6c);--amb:light-dark(#9a6a00,#e8b04f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 64px;display:grid;gap:20px}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:26px;margin-bottom:12px}h3{font-size:19px;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.box{background:var(--card);border-radius:24px;padding:24px}
+.hero{background:light-dark(linear-gradient(120deg,#5f8a6f,#8fb09a),linear-gradient(110deg,#4a3b22,#a87a2c));color:#fff;border-radius:24px;padding:28px}
+.hero p{color:#fff;opacity:.95;font-size:18px}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.scroll a{flex:none;background:var(--card);color:var(--ink);text-decoration:none;border-radius:99px;padding:10px 16px;font-weight:600;font-size:15px}
+.cen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:860px){.cen{grid-template-columns:minmax(0,1fr)}}
+.cen .box{display:flex;flex-direction:column}
+.nivel{display:flex;gap:4px;margin-bottom:10px}.nivel i{height:8px;flex:1;border-radius:99px;background:var(--soft)}.nivel i.on{background:var(--acc)}
+.cen h3{margin-top:0;font-size:22px}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);margin:0 6px 6px 0}
+.pill.r{background:var(--red);color:#fff}.pill.a{background:var(--amb);color:#1a1a1a}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.flow div{background:var(--soft);border-radius:16px;padding:12px;font-size:14px}
+.flow b{display:block;font-size:15px;margin-bottom:2px}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}}
+ul{margin:0;padding-left:20px}li{margin-bottom:6px;max-width:70ch}
+.nota{font-size:14px;color:var(--mut)}
+a{color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<div class="hero">
+<h1>Dá pra rodar sozinho todo dia, com só uma conta de acesso.</h1>
+<p>Trello e Monday liberam a API em todos os planos, inclusive no gratuito, e não cobram por chamada. O menor caminho é usar uma conta que já existe e já enxerga os quadros. O custo de verdade não é a ferramenta: é a hospedagem, quem mantém isso funcionando e a disciplina do time em preencher os prazos.</p>
+</div>
+
+<nav class="scroll" aria-label="Seções">
+<a href="#quero">O que eu quero</a><a href="#cenarios">Cenários de acesso</a><a href="#como-roda">Como roda sozinho</a><a href="#custos">Custos</a><a href="#pedir">O que pedir</a><a href="#confirmar">A confirmar</a>
+</nav>
+
+<section class="box" id="quero">
+<h2>O que a ferramenta precisa fazer</h2>
+<p>Pedido do cliente: rodar todo dia e mostrar as demandas do dia, a previsão da semana ou de um período definido, juntando Trello e Monday. Hoje isso é feito à mão, com muitos projetos e prazos que mudam o tempo todo.</p>
+<table class="stack">
+<thead><tr><th>Requisito</th><th>O que significa na prática</th><th>Prioridade</th></tr></thead>
+<tbody>
+<tr><td>Ler os dois sistemas</td><td>Puxar cards do Trello e itens do Monday com título, projeto, responsável, status e prazo.</td><td>Essencial</td></tr>
+<tr><td>Rodar sozinho</td><td>Sincronização diária em horário fixo, sem ninguém apertar botão.</td><td>Essencial</td></tr>
+<tr><td>Hoje, semana e período</td><td>Três visões, com filtro por projeto, pessoa e origem.</td><td>Essencial</td></tr>
+<tr><td>Histórico de prazo</td><td>Guardar cada vez que um prazo muda: de quando, para quando, em que dia.</td><td>Essencial</td></tr>
+<tr><td>Alertas</td><td>Atrasadas, vencem hoje, prazo mudou desde ontem.</td><td>Essencial</td></tr>
+<tr><td>Link de volta</td><td>Cada demanda abre direto no Trello ou no Monday.</td><td>Importante</td></tr>
+<tr><td>Resumo enviado</td><td>Mandar o resumo do dia por e-mail ou WhatsApp de manhã.</td><td>Desejável</td></tr>
+<tr><td>Tempo real</td><td>Atualizar no minuto em que alguém mexe, sem esperar a rodada.</td><td>Desejável</td></tr>
+<tr><td>Só leitura</td><td>A ferramenta não altera nada no Trello nem no Monday.</td><td>Regra</td></tr>
+</tbody></table>
+</section>
+
+<section id="cenarios">
+<div class="box" style="margin-bottom:20px"><h2>Três cenários de acesso</h2><p>Do mais completo ao mínimo. Todos rodam sozinhos; o que muda é o alcance, a estabilidade e o risco.</p></div>
+<div class="cen">
+<div class="box">
+<div class="nivel"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<h3>Completo</h3>
+<p><span class="pill">Melhor resultado</span></p>
+<p><b>Acesso:</b> uma conta própria da ferramenta, como membro com acesso de leitura a todos os workspaces do Trello e a todos os quadros do Monday. Alguém administrador aprova a integração.</p>
+<p><b>Permite:</b> ver tudo, incluindo quadros novos sem pedir de novo; receber avisos em tempo real (webhooks); não depender do login de nenhuma pessoa.</p>
+<p><b>Atenção:</b> no Monday, essa conta normalmente ocupa uma vaga paga.</p>
+</div>
+<div class="box">
+<div class="nivel"><i class="on"></i><i class="on"></i><i></i></div>
+<h3>Intermediário</h3>
+<p><span class="pill a">Recomendado para começar</span></p>
+<p><b>Acesso:</b> uma conta que já existe e já está nos quadros que importam. Dessa conta sai uma chave de API pessoal: no Monday, o token pessoal; no Trello, uma chave e um token gerados pelo próprio usuário.</p>
+<p><b>Permite:</b> sincronização agendada, uma ou mais vezes por dia, com tudo que essa conta enxerga.</p>
+<p><b>Atenção:</b> se a pessoa sair da empresa, trocar a senha ou perder acesso a um quadro, a ferramenta para de ver aquilo.</p>
+</div>
+<div class="box">
+<div class="nivel"><i class="on"></i><i></i><i></i></div>
+<h3>Mínimo</h3>
+<p><span class="pill r">Paliativo</span></p>
+<p><b>Acesso:</b> só login e senha de uma conta, sem poder gerar chave de API (por exemplo, se o administrador bloquear).</p>
+<p><b>Permite:</b> exportar planilhas (CSV/Excel) dos quadros e importar na ferramenta, ou um robô de navegador que entra e lê a tela, como fizemos com o WhatsApp da Andari.</p>
+<p><b>Atenção:</b> lento, quebra quando a tela muda, pode cair em verificação de login, e pode ferir os termos de uso. Não recomendo como solução definitiva.</p>
+</div>
+</div>
+</section>
+
+<section class="box" id="como-roda">
+<h2>Como roda sozinho</h2>
+<div class="flow">
+<div><b>1. Agenda</b>Um agendador na nuvem dispara no horário definido, por exemplo 7h.</div>
+<div><b>2. Leitura</b>Pede ao Trello e ao Monday os cards dos quadros escolhidos, só leitura.</div>
+<div><b>3. Comparação</b>Compara com a rodada anterior e registra prazos que mudaram.</div>
+<div><b>4. Base</b>Salva tudo numa base, por projeto, com o mesmo molde da Andari.</div>
+<div><b>5. Painel</b>O painel lê a base. Opcional: envia o resumo do dia.</div>
+</div>
+<p class="nota" style="margin-top:12px">Limites das APIs: o Trello aceita 100 pedidos a cada 10 segundos por token; o Monday tem limite diário de chamadas que muda com o plano. Uma leitura por dia, ou de hora em hora, fica muito abaixo disso para dezenas de quadros.</p>
+</section>
+
+<section class="box" id="custos">
+<h2>Custos</h2>
+<h3>Explícitos (aparecem numa fatura)</h3>
+<table class="stack">
+<thead><tr><th>Item</th><th>Completo</th><th>Intermediário</th><th>Mínimo</th></tr></thead>
+<tbody>
+<tr><td>API do Trello</td><td>Grátis</td><td>Grátis</td><td>Não usa</td></tr>
+<tr><td>API do Monday</td><td>Grátis</td><td>Grátis</td><td>Não usa</td></tr>
+<tr><td>Vaga extra no Monday</td><td>Provável: uma vaga paga a mais, pelo plano deles</td><td>Nenhuma</td><td>Nenhuma</td></tr>
+<tr><td>Hospedagem e agendador</td><td>Baixo; planos gratuitos costumam bastar</td><td>Baixo; planos gratuitos costumam bastar</td><td>Maior, se for robô de navegador</td></tr>
+<tr><td>Base de dados</td><td>Gratuita (Google Sheets ou banco no plano free)</td><td>Igual</td><td>Igual</td></tr>
+<tr><td>Envio de resumo</td><td>E-mail: grátis. WhatsApp oficial: cobrado por mensagem</td><td>Igual</td><td>Igual</td></tr>
+<tr><td>IA para resumir o dia (opcional)</td><td>Centavos por rodada</td><td>Igual</td><td>Igual</td></tr>
+<tr><td>Desenvolvimento e manutenção</td><td colspan="3">Definido na proposta da Larô.IA</td></tr>
+</tbody></table>
+<h3>Implícitos (não aparecem em fatura, mas custam)</h3>
+<ul>
+<li><b>Dependência de uma pessoa.</b> No intermediário, o acesso vive na conta de alguém. Saída, férias com troca de senha ou mudança de permissão derrubam a leitura.</li>
+<li><b>Qualidade do dado.</b> A ferramenta só mostra prazo que alguém preencheu. Card sem data, sem responsável ou com nome de projeto diferente entre Trello e Monday vira buraco. Precisa de um combinado de preenchimento.</li>
+<li><b>Mapeamento inicial.</b> Cada quadro do Monday tem colunas próprias. Alguém do time precisa dizer qual coluna é prazo, qual é responsável e qual é status.</li>
+<li><b>Manutenção.</b> Trello e Monday mudam a API de tempos em tempos. Conta-se algumas horas por trimestre para ajustes.</li>
+<li><b>Segurança e LGPD.</b> A chave de API dá acesso ao que a conta vê. Ela fica guardada como segredo, nunca em planilha ou mensagem, e é trocada se alguém sair.</li>
+<li><b>Tempo do time.</b> Uma conversa para escolher os quadros e uma semana de uso para ajustar os alertas.</li>
+<li><b>No mínimo:</b> horas de alguém exportando planilhas, ou o robô parando quando a tela muda.</li>
+</ul>
+<p class="nota">Preços de vaga do Monday variam por plano e por moeda. Os valores públicos que encontrei são de terceiros e não confirmei na página oficial; confirmar com o plano atual deles.</p>
+</section>
+
+<section class="box" id="pedir">
+<h2>O que pedir para elas</h2>
+<table class="stack">
+<thead><tr><th>Cenário</th><th>Trello</th><th>Monday</th></tr></thead>
+<tbody>
+<tr><td>Completo</td><td>Criar ou convidar uma conta da ferramenta como membro, com acesso aos workspaces e quadros. Administrador aprova a integração.</td><td>Convidar uma conta da ferramenta como membro, com acesso de leitura aos quadros. Administrador confirma que a API não está bloqueada.</td></tr>
+<tr><td>Intermediário</td><td>A pessoa dona da conta gera uma chave e um token de API e entrega por canal seguro (não por WhatsApp aberto).</td><td>A pessoa dona da conta copia o token pessoal em Perfil, Desenvolvedores, e entrega por canal seguro.</td></tr>
+<tr><td>Mínimo</td><td>Login de uma conta com acesso aos quadros, ou uma exportação dos quadros.</td><td>Login de uma conta, ou exportação dos quadros em Excel.</td></tr>
+<tr><td>Todos</td><td colspan="2">Lista dos quadros que entram; quem pode ver o painel; horário da rodada diária; qual coluna é prazo, responsável e status em cada quadro do Monday.</td></tr>
+</tbody></table>
+</section>
+
+<section class="box" id="confirmar">
+<h2>A confirmar antes de fechar</h2>
+<ul>
+<li>Qual o plano atual delas no Trello e no Monday.</li>
+<li>Se o administrador do Monday deixa membros comuns usarem a API, e se convidados (guests) conseguem gerar token.</li>
+<li>Quantos quadros e mais ou menos quantos cards ativos existem.</li>
+<li>Se os mesmos projetos aparecem nas duas ferramentas com o mesmo nome.</li>
+<li>Se querem só ver, ou se no futuro querem que a ferramenta também mude prazos (isso pede permissão de escrita e muda o risco).</li>
+<li>Onde o resumo diário deve chegar: painel, e-mail ou WhatsApp.</li>
+</ul>
+</section>
+
+<p class="nota">Fontes: <a href="https://developer.atlassian.com/cloud/trello/guides/rest-api/rate-limits/">Trello, limites da API</a> · <a href="https://www.activepieces.com/blog/trello-api-keys-tokens-and-rate-limits-2026-guide">Trello, chaves e tokens</a> · <a href="https://developer.monday.com/api-reference/docs/build-on-monday-with-ai">Monday, documentação de API</a> · <a href="https://www.activepieces.com/blog/monday-api-rate-limits-queries-and-errors-2026">Monday, limites</a> · <a href="https://apiterms.com/api/monday.com/">Monday, preços (terceiros)</a></p>
+</main>
+</body>
+</html>
