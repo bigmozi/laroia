@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planejamento diário Tenda</title>
+<meta name="claude:search" content="Protótipo de ferramenta de planejamento que junta cards do Trello e itens do Monday numa só agenda. Mostra demandas de hoje, da semana ou de um período escolhido, com filtros por projeto, responsável e origem, alertas de atraso e um histórico de mudanças de prazo. Visual de boletim, branco com tinta petróleo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e8ecec);--mut:light-dark(#5b6168,#9aa6a8);--line:light-dark(#dfe2e4,#24302f);--soft:light-dark(#f2f6f6,#142022);--teal:light-dark(#0b5d63,#5fc3c9);--red:light-dark(#b3261e,#ff8a80);--amb:light-dark(#8a5a00,#f2c14e);--tr:light-dark(#0b5d63,#5fc3c9);--mo:light-dark(#6b3fa0,#c7a6f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:24px;margin-bottom:12px}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--ink);padding:24px 0 18px}
+header p{color:var(--mut);margin:8px 0 0}
+.amostra{font-size:13px;color:var(--mut)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:end;padding:16px 0;border-bottom:1px solid var(--line)}
+.seg{display:flex;border:1px solid var(--teal);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--teal);padding:0 16px;min-height:44px;font:600 15px Inter;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
+label{display:grid;font-size:13px;color:var(--mut);gap:2px}
+select,input{font:16px Inter;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.sync{margin-left:auto;background:var(--teal);color:var(--bg);border:0;border-radius:8px;min-height:44px;padding:0 18px;font:600 15px Inter;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.kpis div{padding:16px 12px 16px 0}
+.kpis b{display:block;font:400 40px/1 'Libre Caslon Text',serif}
+.kpis span{font-size:14px;color:var(--mut)}
+.kpis .alerta b{color:var(--red)}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sync{margin-left:0;width:100%}}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;padding:24px 0 48px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.dia{margin-bottom:22px}
+.dia h3{font:600 14px Inter;color:var(--mut);margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.dia h3.hoje{color:var(--teal)}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.org{font:600 12px Inter;padding:2px 8px;border-radius:99px;border:1px solid;white-space:nowrap}
+.org.Trello{color:var(--tr)}.org.Monday{color:var(--mo)}
+.t{font-weight:500}
+.meta{grid-column:2/4;font-size:14px;color:var(--mut)}
+.tag{font:600 12px Inter;white-space:nowrap}
+.tag.atrasado{color:var(--red)}.tag.mudou{color:var(--amb)}.tag.ok{color:var(--mut);font-weight:500}
+.vazio{color:var(--mut);padding:24px 0}
+aside section{margin-bottom:32px}
+.log{font-size:14px;border-bottom:1px solid var(--line);padding:8px 0}
+.log s{color:var(--mut)}
+.log b{color:var(--amb)}
+.carga{display:grid;grid-template-columns:8em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.carga i{display:block;height:10px;background:var(--teal);border-radius:2px}
+details{border-top:1px solid var(--line);padding:16px 0;font-size:14px;color:var(--mut)}
+textarea{width:100%;min-height:140px;font:13px ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px}
+details button{margin-top:8px;min-height:44px;padding:0 16px;border:1px solid var(--teal);border-radius:8px;background:none;color:var(--teal);font:600 15px Inter;cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1 id="titulo">Demandas de hoje</h1>
+<p id="resumo"></p>
+<p class="amostra">Protótipo com dados de exemplo. Os nomes de projetos e pessoas são fictícios.</p>
+</div></header>
+
+<div class="w">
+<div class="bar">
+  <div class="seg" role="group" aria-label="Período">
+    <button id="v-hoje" data-v="hoje">Hoje</button>
+    <button id="v-semana" data-v="semana">Semana</button>
+    <button id="v-periodo" data-v="periodo">Período</button>
+  </div>
+  <label id="l-de" hidden>De<input type="date" id="de"></label>
+  <label id="l-ate" hidden>Até<input type="date" id="ate"></label>
+  <label>Origem<select id="f-org"><option value="">Trello e Monday</option><option>Trello</option><option>Monday</option></select></label>
+  <label>Projeto<select id="f-proj"></select></label>
+  <label>Responsável<select id="f-resp"></select></label>
+  <label>Buscar<input type="search" id="f-q" placeholder="Nome da demanda"></label>
+  <button class="sync" id="sync">Rodar sincronização</button>
+</div>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="grid">
+  <main id="lista"></main>
+  <aside>
+    <section><h2>Prazos que mudaram</h2><div id="mudancas"></div></section>
+    <section><h2>Carga por pessoa</h2><div id="carga"></div></section>
+    <section><h2>Execuções</h2><div id="execs"></div></section>
+  </aside>
+</div>
+
+<details>
+<summary>Colar dados próprios (JSON)</summary>
+<p>Uma lista de objetos com id, origem (Trello ou Monday), projeto, titulo, responsavel, status e prazo (AAAA-MM-DD).</p>
+<textarea id="json"></textarea>
+<button id="aplicar">Aplicar</button> <span id="msg"></span>
+</details>
+</div>
+
+<script>
+{
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
+const hoje=new Date();hoje.setHours(0,0,0,0);
+const mais=(n,b=hoje)=>{const d=new Date(b);d.setDate(d.getDate()+n);return iso(d)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dias=['dom','seg','ter','qua','qui','sex','sáb'];
+const fmt=s=>{const d=parse(s);return dias[d.getDay()]+', '+pad(d.getDate())+'/'+pad(d.getMonth()+1)};
+
+const base=[
+['Trello','Residencial Aurora','Aprovar planta humanizada','Carla','Em revisão',0],
+['Monday','Residencial Aurora','Enviar memorial descritivo','Diego','Em andamento',1],
+['Trello','Campanha Lançamento Sul','Peças de mídia paga','Bia','A fazer',0],
+['Monday','Campanha Lançamento Sul','Briefing para agência','Carla','Atrasado',-2],
+['Trello','Stand de vendas Leste','Orçamento de mobiliário','Rafa','Em andamento',2],
+['Monday','Stand de vendas Leste','Vistoria do terreno','Diego','A fazer',3],
+['Trello','Portal do cliente','Ajustar fluxo de boletos','Júlia','Em andamento',0],
+['Monday','Portal do cliente','Teste com 5 clientes','Júlia','A fazer',4],
+['Trello','Residencial Aurora','Fotos do decorado','Bia','A fazer',5],
+['Monday','Relatório mensal','Consolidar números de vendas','Rafa','Atrasado',-1],
+['Trello','Campanha Lançamento Sul','Roteiro do vídeo','Bia','Em revisão',1],
+['Monday','Stand de vendas Leste','Contratar montagem','Rafa','A fazer',6],
+['Trello','Portal do cliente','Texto da área de documentos','Carla','A fazer',2],
+['Monday','Relatório mensal','Revisão da diretoria','Diego','A fazer',8],
+['Trello','Residencial Aurora','Checklist de entrega das chaves','Júlia','A fazer',10],
+['Monday','Campanha Lançamento Sul','Aprovação jurídica das peças','Diego','Em revisão',0]
+];
+let itens=base.map((r,i)=>({id:(r[0]==='Trello'?'T':'M')+(101+i),origem:r[0],projeto:r[1],titulo:r[2],responsavel:r[3],status:r[4],prazo:mais(r[5])}));
+let mudancas=[
+{id:itens[1].id,de:mais(-1),para:itens[1].prazo,quando:mais(0)},
+{id:itens[4].id,de:mais(0),para:itens[4].prazo,quando:mais(0)},
+{id:itens[3].id,de:mais(-5),para:itens[3].prazo,quando:mais(-3)}];
+let execs=[{quando:mais(-1)+' 07:00',lidos:itens.length,mudou:2,erro:''},{quando:mais(0)+' 07:00',lidos:itens.length,mudou:2,erro:''}];
+
+const st={v:'hoje',de:mais(0),ate:mais(14),org:'',proj:'',resp:'',q:''};
+try{Object.assign(st,JSON.parse(localStorage.getItem('tenda-filtros')||'{}'))}catch(e){}
+const salvar=()=>{try{localStorage.setItem('tenda-filtros',JSON.stringify(st))}catch(e){}};
+
+const $=id=>document.getElementById(id);
+function opcoes(){
+  const p=[...new Set(itens.map(i=>i.projeto))].sort(),r=[...new Set(itens.map(i=>i.responsavel))].sort();
+  $('f-proj').innerHTML='<option value="">Todos</option>'+p.map(x=>`<option>${esc(x)}</option>`).join('');
+  $('f-resp').innerHTML='<option value="">Todas as pessoas</option>'+r.map(x=>`<option>${esc(x)}</option>`).join('');
+  $('f-proj').value=p.includes(st.proj)?st.proj:'';$('f-resp').value=r.includes(st.resp)?st.resp:'';
+}
+function intervalo(){
+  if(st.v==='hoje')return[mais(0),mais(0)];
+  if(st.v==='semana')return[mais(0),mais(6)];
+  return[st.de||mais(0),st.ate||mais(14)];
+}
+const mudouRecente=id=>mudancas.some(m=>m.id===id&&m.quando>=mais(-1));
+function render(){
+  for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',b.dataset.v===st.v);
+  $('l-de').hidden=$('l-ate').hidden=st.v!=='periodo';
+  const[a,b]=intervalo(),hj=mais(0);
+  const f=itens.filter(i=>(!st.org||i.origem===st.org)&&(!st.proj||i.projeto===st.proj)&&(!st.resp||i.responsavel===st.resp)&&(!st.q||i.titulo.toLowerCase().includes(st.q.toLowerCase())));
+  const atras=f.filter(i=>i.prazo<hj&&i.status!=='Feito');
+  const noP=f.filter(i=>i.prazo>=a&&i.prazo<=b);
+  const lista=[...atras,...noP].sort((x,y)=>x.prazo.localeCompare(y.prazo));
+  $('titulo').textContent=st.v==='hoje'?'Demandas de hoje':st.v==='semana'?'Demandas da semana':'Demandas de '+fmt(a)+' a '+fmt(b);
+  const mud=f.filter(i=>mudouRecente(i.id)).length;
+  $('resumo').textContent=`${noP.length} no período, ${atras.length} atrasadas e ${mud} com prazo alterado desde ontem.`;
+  $('kpis').innerHTML=[[noP.length,'no período'],[atras.length,'atrasadas',atras.length?'alerta':''],[f.filter(i=>i.prazo===hj).length,'vencem hoje'],[mud,'prazos mudaram']].map(k=>`<div class="${k[2]||''}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+  const grupos={};for(const i of lista){const k=i.prazo<hj?'atrasadas':i.prazo;(grupos[k]=grupos[k]||[]).push(i)}
+  $('lista').innerHTML=Object.keys(grupos).length?Object.entries(grupos).map(([k,v])=>`<div class="dia"><h3 class="${k===hj?'hoje':''}">${k==='atrasadas'?'Atrasadas':k===hj?'Hoje, '+fmt(k):fmt(k)}</h3>${v.map(card).join('')}</div>`).join(''):'<p class="vazio">Nada com prazo neste período.</p>';
+  const ms=mudancas.filter(m=>f.some(i=>i.id===m.id)).sort((x,y)=>y.quando.localeCompare(x.quando));
+  $('mudancas').innerHTML=ms.length?ms.map(m=>{const i=itens.find(x=>x.id===m.id);return `<div class="log">${esc(i.titulo)} <span class="amostra">(${esc(i.origem)})</span><br><s>${fmt(m.de)}</s> → <b>${fmt(m.para)}</b> · registrado ${fmt(m.quando)}</div>`}).join(''):'<p class="vazio">Nenhuma mudança registrada.</p>';
+  const c={};for(const i of lista)c[i.responsavel]=(c[i.responsavel]||0)+1;
+  const mx=Math.max(1,...Object.values(c));
+  $('carga').innerHTML=Object.entries(c).sort((x,y)=>y[1]-x[1]).map(([n,q])=>`<div class="carga"><span>${esc(n)}</span><i style="width:${q/mx*100}%"></i><span>${q}</span></div>`).join('')||'<p class="vazio">Sem demandas.</p>';
+  $('execs').innerHTML=execs.slice().reverse().slice(0,5).map(e=>`<div class="log">${esc(fmt(e.quando.slice(0,10)))} ${esc(e.quando.slice(11))} · ${e.lidos} itens lidos · ${e.mudou} prazos mudaram${e.erro?' · '+esc(e.erro):''}</div>`).join('');
+  salvar();
+}
+function card(i){
+  const hj=mais(0);
+  const tag=i.prazo<hj?'<span class="tag atrasado">Atrasado</span>':mudouRecente(i.id)?'<span class="tag mudou">Prazo mudou</span>':`<span class="tag ok">${esc(i.status)}</span>`;
+  return `<div class="card"><span class="org ${esc(i.origem)}">${esc(i.origem)}</span><span class="t">${esc(i.titulo)}</span>${tag}<span class="meta">${esc(i.projeto)} · ${esc(i.responsavel)} · prazo ${fmt(i.prazo)}</span></div>`;
+}
+
+for(const b of document.querySelectorAll('.seg button'))b.addEventListener('click',()=>{st.v=b.dataset.v;render()});
+$('de').value=st.de;$('ate').value=st.ate;
+$('de').addEventListener('change',e=>{st.de=e.target.value;render()});
+$('ate').addEventListener('change',e=>{st.ate=e.target.value;render()});
+$('f-org').value=st.org;
+$('f-org').addEventListener('change',e=>{st.org=e.target.value;render()});
+$('f-proj').addEventListener('change',e=>{st.proj=e.target.value;render()});
+$('f-resp').addEventListener('change',e=>{st.resp=e.target.value;render()});
+$('f-q').value=st.q;
+$('f-q').addEventListener('input',e=>{st.q=e.target.value;render()});
+$('sync').addEventListener('click',()=>{
+  const n=1+Math.floor(Math.random()*3),abertas=itens.filter(i=>i.status!=='Feito');let k=0;
+  for(let j=0;j<n;j++){const i=abertas[Math.floor(Math.random()*abertas.length)];const d=[-1,1,2,3][Math.floor(Math.random()*4)];const novo=mais(d,parse(i.prazo));mudancas.push({id:i.id,de:i.prazo,para:novo,quando:mais(0)});i.prazo=novo;k++}
+  const a=new Date();execs.push({quando:mais(0)+' '+pad(a.getHours())+':'+pad(a.getMinutes()),lidos:itens.length,mudou:k,erro:''});
+  render();
+});
+$('json').value=JSON.stringify(itens.slice(0,2),null,1);
+$('aplicar').addEventListener('click',()=>{
+  try{const d=JSON.parse($('json').value);if(!Array.isArray(d))throw 0;
+    itens=d.filter(x=>x&&x.titulo&&/^\d{4}-\d\d-\d\d$/.test(x.prazo)).map((x,n)=>({id:String(x.id||'X'+n),origem:x.origem==='Monday'?'Monday':'Trello',projeto:String(x.projeto||'Sem projeto'),titulo:String(x.titulo),responsavel:String(x.responsavel||'Sem responsável'),status:String(x.status||'A fazer'),prazo:x.prazo}));
+    mudancas=[];execs=[];opcoes();render();$('msg').textContent=itens.length+' demandas carregadas.';
+  }catch(e){$('msg').textContent='Não consegui ler esse JSON.'}
+});
+opcoes();render();
+}
+</script>
+</body>
+</html>
