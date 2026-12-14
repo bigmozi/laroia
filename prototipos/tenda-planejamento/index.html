@@ -4,66 +4,87 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Planejamento diário Tenda</title>
-<meta name="claude:search" content="Protótipo de ferramenta de planejamento que junta cards do Trello e itens do Monday numa só agenda. Mostra demandas de hoje, da semana ou de um período escolhido, com filtros por projeto, responsável e origem, alertas de atraso e um histórico de mudanças de prazo. Visual de boletim, branco com tinta petróleo.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap">
+<meta name="claude:search" content="Protótipo de ferramenta de planejamento que junta cards do Trello e itens do Monday numa só agenda. Mostra demandas de hoje, da semana ou de um período escolhido, com filtros por projeto, responsável e origem, alertas de atraso e um histórico de mudanças de prazo. Cards arredondados com menu lateral: tema claro em bege e verde sálvia, tema escuro em grafite com âmbar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e8ecec);--mut:light-dark(#5b6168,#9aa6a8);--line:light-dark(#dfe2e4,#24302f);--soft:light-dark(#f2f6f6,#142022);--teal:light-dark(#0b5d63,#5fc3c9);--red:light-dark(#b3261e,#ff8a80);--amb:light-dark(#8a5a00,#f2c14e);--tr:light-dark(#0b5d63,#5fc3c9);--mo:light-dark(#6b3fa0,#c7a6f2)}
+:root{color-scheme:light dark;--bg:light-dark(#ebe9e3,#141414);--card:light-dark(#fff,#1e1e1e);--ink:light-dark(#1b1f1c,#f1ece2);--mut:light-dark(#7b817c,#8f8b84);--line:light-dark(#eceae4,#2a2a2a);--soft:light-dark(#eef3ef,#262626);--acc:light-dark(#4f7a5f,#e8b04f);--acc-ink:light-dark(#fff,#1a1a1a);--hero:light-dark(linear-gradient(120deg,#5f8a6f,#8fb09a),linear-gradient(110deg,#4a3b22 0%,#e8b04f 60%,#1e1e1e 61%));--red:light-dark(#b3261e,#f08a6c);--amb:light-dark(#9a6a00,#e8b04f);--ok:light-dark(#4f7a5f,#b5d38a);--tr:light-dark(#4f7a5f,#b5d38a);--mo:light-dark(#7a5aa0,#c7a6f2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;line-height:1.05;margin:0}
-h1{font-size:clamp(30px,5vw,46px)}h2{font-size:24px;margin-bottom:12px}
-.w{max-width:1240px;margin:0 auto;padding:0 16px}
-header{border-bottom:1px solid var(--ink);padding:24px 0 18px}
-header p{color:var(--mut);margin:8px 0 0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;margin:0;line-height:1.05;letter-spacing:-.02em}
+h1{font-size:clamp(30px,4.5vw,44px)}h2{font-size:20px}
+.app{display:grid;grid-template-columns:76px minmax(0,1fr);gap:20px;max-width:1320px;margin:0 auto;padding:20px 16px}
+nav{background:var(--card);border-radius:40px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 0;position:sticky;top:20px;height:calc(100vh - 40px)}
+nav span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--mut)}
+nav span:first-child{background:var(--ink);color:var(--bg)}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
+@media(max-width:700px){.app{grid-template-columns:minmax(0,1fr)}nav{display:none}}
+.w{display:grid;gap:20px}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+header p{color:var(--mut);margin:6px 0 0}
 .amostra{font-size:13px;color:var(--mut)}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:end;padding:16px 0;border-bottom:1px solid var(--line)}
-.seg{display:flex;border:1px solid var(--teal);border-radius:8px;overflow:hidden}
-.seg button{border:0;background:none;color:var(--teal);padding:0 16px;min-height:44px;font:600 15px Inter;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
+.box{background:var(--card);border-radius:24px;padding:20px 22px}
+.hero{background:var(--hero);color:#fff;border-radius:24px;padding:26px 26px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;min-height:150px}
+.hero h1{color:#fff;max-width:18ch}
+.hero p{margin:8px 0 0;opacity:.9}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.seg{display:flex;background:var(--soft);border-radius:99px;padding:4px}
+.seg button{border:0;background:none;color:var(--ink);padding:0 18px;min-height:40px;border-radius:99px;font:600 15px 'DM Sans';cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 label{display:grid;font-size:13px;color:var(--mut);gap:2px}
-select,input{font:16px Inter;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.sync{margin-left:auto;background:var(--teal);color:var(--bg);border:0;border-radius:8px;min-height:44px;padding:0 18px;font:600 15px Inter;cursor:pointer}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
-.kpis div{padding:16px 12px 16px 0}
-.kpis b{display:block;font:400 40px/1 'Libre Caslon Text',serif}
-.kpis span{font-size:14px;color:var(--mut)}
-.kpis .alerta b{color:var(--red)}
-@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sync{margin-left:0;width:100%}}
-.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;padding:24px 0 48px}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
-.dia{margin-bottom:22px}
-.dia h3{font:600 14px Inter;color:var(--mut);margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.dia h3.hoje{color:var(--teal)}
-.card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
-.org{font:600 12px Inter;padding:2px 8px;border-radius:99px;border:1px solid;white-space:nowrap}
-.org.Trello{color:var(--tr)}.org.Monday{color:var(--mo)}
-.t{font-weight:500}
-.meta{grid-column:2/4;font-size:14px;color:var(--mut)}
-.tag{font:600 12px Inter;white-space:nowrap}
-.tag.atrasado{color:var(--red)}.tag.mudou{color:var(--amb)}.tag.ok{color:var(--mut);font-weight:500}
-.vazio{color:var(--mut);padding:24px 0}
-aside section{margin-bottom:32px}
-.log{font-size:14px;border-bottom:1px solid var(--line);padding:8px 0}
-.log s{color:var(--mut)}
-.log b{color:var(--amb)}
-.carga{display:grid;grid-template-columns:8em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
-.carga i{display:block;height:10px;background:var(--teal);border-radius:2px}
-details{border-top:1px solid var(--line);padding:16px 0;font-size:14px;color:var(--mut)}
-textarea{width:100%;min-height:140px;font:13px ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px}
-details button{margin-top:8px;min-height:44px;padding:0 16px;border:1px solid var(--teal);border-radius:8px;background:none;color:var(--teal);font:600 15px Inter;cursor:pointer}
+select,input{font:16px 'DM Sans';min-height:44px;padding:0 14px;border:0;border-radius:99px;background:var(--soft);color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sync{background:#1b1f1c;color:#fff;border:0;border-radius:99px;min-height:48px;padding:0 22px;font:600 15px 'DM Sans';cursor:pointer;display:flex;gap:8px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.kpis div{background:var(--card);border-radius:24px;padding:18px 22px}
+.kpis span{font-size:15px;color:var(--mut)}
+.kpis b{display:block;font:600 44px/1.1 'DM Sans';letter-spacing:-.03em;margin-top:6px}
+.kpis small{display:inline-block;margin-top:6px;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--ok)}
+.kpis .alerta b{color:var(--red)}.kpis .alerta small{color:var(--red)}
+.kpis .forte{background:var(--acc);color:var(--acc-ink)}.kpis .forte span,.kpis .forte small{color:var(--acc-ink)}.kpis .forte small{background:rgba(255,255,255,.18)}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
+aside{display:grid;gap:20px}
+.dia{margin-top:14px}
+.dia h3{font:600 13px 'DM Sans';color:var(--mut);margin:0 0 4px}
+.dia h3.hoje{color:var(--acc)}.dia h3.atr{color:var(--red)}
+.card{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.card:last-child{border:0}
+.card i{grid-row:1/3;align-self:stretch;border-radius:4px;background:var(--acc)}
+.card i.atrasado{background:var(--red)}.card i.mudou{background:var(--amb)}
+.t{font-weight:600;font-size:17px}
+.meta{font-size:14px;color:var(--mut)}
+.org{font-weight:600}.org.Trello{color:var(--tr)}.org.Monday{color:var(--mo)}
+.tag{grid-row:1/3;grid-column:3;font:600 13px 'DM Sans';white-space:nowrap;padding:6px 12px;border-radius:99px;background:var(--soft)}
+.tag.atrasado{background:var(--red);color:#fff}.tag.mudou{background:var(--amb);color:#1a1a1a}.tag.ok{color:var(--mut)}
+.vazio{color:var(--mut);padding:16px 0;margin:0}
+.log{font-size:14px;border-bottom:1px solid var(--line);padding:10px 0 10px 14px;border-left:3px solid var(--amb);margin-top:10px}
+.log:last-child{border-bottom:0}
+.log s{color:var(--mut)}.log b{color:var(--amb)}
+#execs .log{border-left-color:var(--acc)}
+.carga{display:grid;grid-template-columns:6em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px;margin:10px 0}
+.carga i{display:block;height:28px;background:var(--acc);border-radius:8px;min-width:8px}
+details{font-size:14px;color:var(--mut)}
+textarea{width:100%;min-height:140px;font:13px ui-monospace,monospace;border:0;border-radius:16px;background:var(--soft);color:var(--ink);padding:12px}
+details button{margin-top:8px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--acc);color:var(--acc-ink);font:600 15px 'DM Sans';cursor:pointer}
 </style>
 </head>
 <body>
-<header><div class="w">
-<h1 id="titulo">Demandas de hoje</h1>
-<p id="resumo"></p>
-<p class="amostra">Protótipo com dados de exemplo. Os nomes de projetos e pessoas são fictícios.</p>
-</div></header>
-
+<div class="app">
+<nav aria-label="Menu">
+<span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>
+<span><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
+<span><svg viewBox="0 0 24 24"><path d="M6 20V11M12 20V5M18 20v-6"/></svg></span>
+<span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c1-3 3.5-5 6-5s5 2 6 5M16 5a3 3 0 010 6M18 14c1.5.7 2.5 2.5 3 5"/></svg></span>
+</nav>
 <div class="w">
-<div class="bar">
+<header>
+<div><h2>Olá, time Tenda</h2><p>Trello e Monday num lugar só.</p></div>
+<button class="sync" id="sync">↻ Rodar sincronização</button>
+</header>
+<div class="hero"><div><h1 id="titulo">Demandas de hoje</h1><p id="resumo"></p></div></div>
+<div class="box bar">
   <div class="seg" role="group" aria-label="Período">
     <button id="v-hoje" data-v="hoje">Hoje</button>
     <button id="v-semana" data-v="semana">Semana</button>
@@ -75,26 +96,24 @@ details button{margin-top:8px;min-height:44px;padding:0 16px;border:1px solid va
   <label>Projeto<select id="f-proj"></select></label>
   <label>Responsável<select id="f-resp"></select></label>
   <label>Buscar<input type="search" id="f-q" placeholder="Nome da demanda"></label>
-  <button class="sync" id="sync">Rodar sincronização</button>
 </div>
-
 <div class="kpis" id="kpis"></div>
-
 <div class="grid">
-  <main id="lista"></main>
+  <main class="box"><h2>Agenda</h2><div id="lista"></div></main>
   <aside>
-    <section><h2>Prazos que mudaram</h2><div id="mudancas"></div></section>
-    <section><h2>Carga por pessoa</h2><div id="carga"></div></section>
-    <section><h2>Execuções</h2><div id="execs"></div></section>
+    <section class="box"><h2>Prazos que mudaram</h2><div id="mudancas"></div></section>
+    <section class="box"><h2>Carga por pessoa</h2><div id="carga"></div></section>
+    <section class="box"><h2>Execuções</h2><div id="execs"></div></section>
   </aside>
 </div>
-
-<details>
+<details class="box">
 <summary>Colar dados próprios (JSON)</summary>
 <p>Uma lista de objetos com id, origem (Trello ou Monday), projeto, titulo, responsavel, status e prazo (AAAA-MM-DD).</p>
 <textarea id="json"></textarea>
 <button id="aplicar">Aplicar</button> <span id="msg"></span>
 </details>
+<p class="amostra">Protótipo com dados de exemplo. Os nomes de projetos e pessoas são fictícios.</p>
+</div>
 </div>
 
 <script>
@@ -161,9 +180,10 @@ function render(){
   $('titulo').textContent=st.v==='hoje'?'Demandas de hoje':st.v==='semana'?'Demandas da semana':'Demandas de '+fmt(a)+' a '+fmt(b);
   const mud=f.filter(i=>mudouRecente(i.id)).length;
   $('resumo').textContent=`${noP.length} no período, ${atras.length} atrasadas e ${mud} com prazo alterado desde ontem.`;
-  $('kpis').innerHTML=[[noP.length,'no período'],[atras.length,'atrasadas',atras.length?'alerta':''],[f.filter(i=>i.prazo===hj).length,'vencem hoje'],[mud,'prazos mudaram']].map(k=>`<div class="${k[2]||''}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+  const vh=f.filter(i=>i.prazo===hj).length,nT=noP.filter(i=>i.origem==='Trello').length;
+  $('kpis').innerHTML=[['No período',noP.length,nT+' Trello · '+(noP.length-nT)+' Monday',''],['Atrasadas',atras.length,atras.length?'pedem ação hoje':'tudo em dia',atras.length?'alerta':''],['Vencem hoje',vh,'prazo até o fim do dia',''],['Prazos mudaram',mud,'desde ontem','forte']].map(k=>`<div class="${k[3]}"><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></div>`).join('');
   const grupos={};for(const i of lista){const k=i.prazo<hj?'atrasadas':i.prazo;(grupos[k]=grupos[k]||[]).push(i)}
-  $('lista').innerHTML=Object.keys(grupos).length?Object.entries(grupos).map(([k,v])=>`<div class="dia"><h3 class="${k===hj?'hoje':''}">${k==='atrasadas'?'Atrasadas':k===hj?'Hoje, '+fmt(k):fmt(k)}</h3>${v.map(card).join('')}</div>`).join(''):'<p class="vazio">Nada com prazo neste período.</p>';
+  $('lista').innerHTML=Object.keys(grupos).length?Object.entries(grupos).map(([k,v])=>`<div class="dia"><h3 class="${k===hj?'hoje':k==='atrasadas'?'atr':''}">${k==='atrasadas'?'Atrasadas':k===hj?'Hoje, '+fmt(k):fmt(k)}</h3>${v.map(card).join('')}</div>`).join(''):'<p class="vazio">Nada com prazo neste período.</p>';
   const ms=mudancas.filter(m=>f.some(i=>i.id===m.id)).sort((x,y)=>y.quando.localeCompare(x.quando));
   $('mudancas').innerHTML=ms.length?ms.map(m=>{const i=itens.find(x=>x.id===m.id);return `<div class="log">${esc(i.titulo)} <span class="amostra">(${esc(i.origem)})</span><br><s>${fmt(m.de)}</s> → <b>${fmt(m.para)}</b> · registrado ${fmt(m.quando)}</div>`}).join(''):'<p class="vazio">Nenhuma mudança registrada.</p>';
   const c={};for(const i of lista)c[i.responsavel]=(c[i.responsavel]||0)+1;
@@ -174,8 +194,9 @@ function render(){
 }
 function card(i){
   const hj=mais(0);
-  const tag=i.prazo<hj?'<span class="tag atrasado">Atrasado</span>':mudouRecente(i.id)?'<span class="tag mudou">Prazo mudou</span>':`<span class="tag ok">${esc(i.status)}</span>`;
-  return `<div class="card"><span class="org ${esc(i.origem)}">${esc(i.origem)}</span><span class="t">${esc(i.titulo)}</span>${tag}<span class="meta">${esc(i.projeto)} · ${esc(i.responsavel)} · prazo ${fmt(i.prazo)}</span></div>`;
+  const c=i.prazo<hj?'atrasado':mudouRecente(i.id)?'mudou':'ok';
+  const tag=c==='atrasado'?'Atrasado':c==='mudou'?'Prazo mudou':esc(i.status);
+  return `<div class="card"><i class="${c}"></i><span class="t">${esc(i.titulo)}</span><span class="tag ${c}">${tag}</span><span class="meta"><span class="org ${esc(i.origem)}">${esc(i.origem)}</span> · ${esc(i.projeto)} · ${esc(i.responsavel)} · ${fmt(i.prazo)}</span></div>`;
 }
 
 for(const b of document.querySelectorAll('.seg button'))b.addEventListener('click',()=>{st.v=b.dataset.v;render()});
