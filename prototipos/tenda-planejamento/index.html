@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Protótipo de ferramenta de planejamento que junta cards do Trello e itens do Monday numa só agenda. Mostra demandas de hoje, da semana ou de um período escolhido, com filtros por projeto, responsável e origem, alertas de atraso e um histórico de mudanças de prazo. Cards arredondados com menu lateral: tema claro em bege e verde sálvia, tema escuro em grafite com âmbar.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ebe9e3,#141414);--card:light-dark(#fff,#1e1e1e);--ink:light-dark(#1b1f1c,#f1ece2);--mut:light-dark(#7b817c,#8f8b84);--line:light-dark(#eceae4,#2a2a2a);--soft:light-dark(#eef3ef,#262626);--acc:light-dark(#4f7a5f,#e8b04f);--acc-ink:light-dark(#fff,#1a1a1a);--hero:light-dark(linear-gradient(120deg,#5f8a6f,#8fb09a),linear-gradient(110deg,#4a3b22 0%,#e8b04f 60%,#1e1e1e 61%));--red:light-dark(#b3261e,#f08a6c);--amb:light-dark(#9a6a00,#e8b04f);--ok:light-dark(#4f7a5f,#b5d38a);--tr:light-dark(#4f7a5f,#b5d38a);--mo:light-dark(#7a5aa0,#c7a6f2)}
+:root{color-scheme:light dark;--bg:light-dark(#ebe9e3,#141414);--card:light-dark(#fff,#1e1e1e);--ink:light-dark(#1b1f1c,#f1ece2);--mut:light-dark(#575d58,#aaa59d);--line:light-dark(#eceae4,#2a2a2a);--soft:light-dark(#eef3ef,#262626);--acc:light-dark(#3f6a50,#e8b04f);--acc-ink:light-dark(#fff,#1a1a1a);--hero:light-dark(linear-gradient(120deg,#5f8a6f,#8fb09a),linear-gradient(110deg,#4a3b22 0%,#e8b04f 60%,#1e1e1e 61%));--red:light-dark(#b3261e,#f08a6c);--amb:light-dark(#9a6a00,#e8b04f);--ok:light-dark(#3a6249,#b5d38a);--tr:light-dark(#3a6249,#b5d38a);--mo:light-dark(#7a5aa0,#c7a6f2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip}
@@ -33,7 +33,7 @@ header p{color:var(--mut);margin:6px 0 0}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 label{display:grid;font-size:13px;color:var(--mut);gap:2px}
 select,input{font:16px 'DM Sans';min-height:44px;padding:0 14px;border:0;border-radius:99px;background:var(--soft);color:var(--ink)}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a:focus-visible,summary:focus-visible,.card:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .sync{background:#1b1f1c;color:#fff;border:0;border-radius:99px;min-height:48px;padding:0 22px;font:600 15px 'DM Sans';cursor:pointer;display:flex;gap:8px;align-items:center}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .kpis div{background:var(--card);border-radius:24px;padding:18px 22px}
@@ -41,7 +41,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .kpis b{display:block;font:600 44px/1.1 'DM Sans';letter-spacing:-.03em;margin-top:6px}
 .kpis small{display:inline-block;margin-top:6px;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--ok)}
 .kpis .alerta b{color:var(--red)}.kpis .alerta small{color:var(--red)}
-.kpis .forte{background:var(--acc);color:var(--acc-ink)}.kpis .forte span,.kpis .forte small{color:var(--acc-ink)}.kpis .forte small{background:rgba(255,255,255,.18)}
+.kpis .forte{background:var(--acc);color:var(--acc-ink)}.kpis .forte span,.kpis .forte small{color:var(--acc-ink)}.kpis .forte small{background:rgba(0,0,0,.22)}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -57,7 +57,7 @@ aside{display:grid;gap:20px}
 .meta{font-size:14px;color:var(--mut)}
 .org{font-weight:600}.org.Trello{color:var(--tr)}.org.Monday{color:var(--mo)}
 .tag{grid-row:1/3;grid-column:3;font:600 13px 'DM Sans';white-space:nowrap;padding:6px 12px;border-radius:99px;background:var(--soft)}
-.tag.atrasado{background:var(--red);color:#fff}.tag.mudou{background:var(--amb);color:#1a1a1a}.tag.ok{color:var(--mut)}
+.tag.atrasado{background:var(--red);color:light-dark(#fff,#1a1a1a)}.tag.mudou{background:var(--amb);color:#1a1a1a}.tag.ok{color:var(--mut)}
 .vazio{color:var(--mut);padding:16px 0;margin:0}
 .log{font-size:14px;border-bottom:1px solid var(--line);padding:10px 0 10px 14px;border-left:3px solid var(--amb);margin-top:10px}
 .log:last-child{border-bottom:0}
@@ -95,6 +95,8 @@ dialog{border:0;border-radius:24px;background:var(--card);color:var(--ink);paddi
 dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog h2{margin-bottom:6px}dialog dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;font-size:15px}dialog dt{color:var(--mut)}dialog dd{margin:0}
 dialog a{color:var(--acc);font-weight:600}
+summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}summary::before{content:"▸"}details[open]>summary::before{content:"▾"}input[type=checkbox]{accent-color:var(--acc)}
+.ult{font-size:13px;color:var(--mut);margin-top:4px;text-align:right}
 </style>
 </head>
 <body>
@@ -103,7 +105,7 @@ dialog a{color:var(--acc);font-weight:600}
 <div class="w">
 <header>
 <div><h2>Opera Quatro OS</h2><p>Trello e Monday num lugar só.</p></div>
-<button class="sync" id="sync">↻ Rodar sincronização</button>
+<div><button class="sync" id="sync">↻ Sincronizar agora</button><div class="ult" id="ult"></div></div>
 </header>
 <section class="pg" id="p-agenda">
 <div class="hero"><div><h1 id="titulo">Demandas de hoje</h1><p id="resumo"></p></div></div>
@@ -141,15 +143,14 @@ dialog a{color:var(--acc);font-weight:600}
 <label>Dias do período padrão<input type="number" id="a-dias" min="1" max="90" value="14"></label>
 <fieldset><legend>Quadros conectados</legend><div id="a-quadros"></div></fieldset>
 <button class="pri" id="a-salvar">Salvar ajustes</button> <span id="a-msg" class="amostra"></span>
-<p class="amostra">No protótipo os ajustes ficam só neste navegador. Na versão real eles valem para o time todo.</p>
-</div></section>
-<dialog id="ficha"><div id="ficha-c"></div><button class="pri" id="ficha-x">Fechar</button></dialog>
-<details class="box">
-<summary>Colar dados próprios (JSON)</summary>
-<p>Uma lista de objetos com id, origem (Trello ou Monday), projeto, titulo, responsavel, status e prazo (AAAA-MM-DD).</p>
+<details><summary>Importar demandas de um arquivo (JSON)</summary><p>Uma lista de objetos com id, origem (Trello ou Monday), projeto, titulo, responsavel, status e prazo (AAAA-MM-DD).</p>
 <textarea id="json"></textarea>
 <button id="aplicar">Aplicar</button> <span id="msg"></span>
 </details>
+<p class="amostra">No protótipo os ajustes ficam só neste navegador. Na versão real eles valem para o time todo.</p>
+</div></section>
+<dialog id="ficha"><div id="ficha-c"></div><button class="pri" id="ficha-x">Fechar</button></dialog>
+
 <p class="amostra">Protótipo com dados de exemplo. Os nomes de projetos e pessoas são fictícios.</p>
 </div>
 </div>
@@ -269,6 +270,7 @@ function ficha(id){
   $('ficha-c').innerHTML=`<h2>${esc(i.titulo)}</h2><p class="amostra">${esc(i.origem)} · ${esc(i.id)}</p><dl><dt>Projeto</dt><dd>${esc(i.projeto)}</dd><dt>Responsável</dt><dd>${esc(i.responsavel)}</dd><dt>Status</dt><dd>${esc(i.status)}</dd><dt>Prazo</dt><dd>${fmt(i.prazo)}${i.prazo<mais(0)?' · atrasado':''}</dd></dl><h3 style="font-size:15px;margin:16px 0 4px">Histórico de prazo</h3>${h.length?h.map(m=>`<div class="log"><s>${fmt(m.de)}</s> → <b>${fmt(m.para)}</b> · em ${fmt(m.quando)}</div>`).join(''):'<p class="amostra">O prazo nunca mudou.</p>'}<p><a href="${link(i)}" target="_blank" rel="noopener">Abrir no ${esc(i.origem)} ↗</a> <span class="amostra">(link de exemplo)</span></p>`;
   try{$('ficha').showModal()}catch(e){$('ficha').setAttribute('open','')}
 }
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card[data-id]')){e.preventDefault();ficha(e.target.dataset.id)}});
 $('ficha-x').addEventListener('click',()=>$('ficha').close());
 document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c)ficha(c.dataset.id);const pj=e.target.closest('[data-proj]');if(pj){st.proj=pj.dataset.proj;st.resp='';$('f-proj').value=st.proj;$('f-resp').value='';st.v='periodo';st.de=mais(0);st.ate=mais(30);$('de').value=st.de;$('ate').value=st.ate;location.hash='agenda'}const ps=e.target.closest('[data-resp]');if(ps){st.resp=ps.dataset.resp;st.proj='';$('f-resp').value=st.resp;$('f-proj').value='';st.v='semana';location.hash='agenda'}});
 let semana=0;
@@ -304,6 +306,7 @@ function rota(){
   for(const k of rotas)$('p-'+k).classList.toggle('on',k===r);
   for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.dataset.r===r),a.dataset.r===r&&a.setAttribute('aria-current','page');
   if(r==='agenda')render();if(r==='calendario')renderCal();if(r==='projetos')renderProj();if(r==='pessoas')renderPes();if(r==='ajustes')renderAj();
+  const u=execs[execs.length-1];$('ult').textContent=u?'Última: '+fmt(u.quando.slice(0,10))+', '+u.quando.slice(11):'';
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',rota);
