@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LARÔ.IA · IA com nuvem privada para relatórios de psiquiatria</title>
-  <meta name="description" content="Uma IA que trabalha com os seus arquivos, numa nuvem só do seu consultório. Encontra o relatório antigo, monta o rascunho no seu padrão e você revisa e assina." />
+  <title>LARÔ.IA · Relatórios de psiquiatria sem começar do zero</title>
+  <meta name="description" content="O próximo relatório já chega rascunhado, do seu jeito. Você revisa e assina. Teste agora, sem cadastro." />
   <meta name="theme-color" content="#ffffff" />
-  <meta property="og:title" content="LARÔ.IA · IA com nuvem privada para psiquiatria" />
-  <meta property="og:description" content="Seus relatórios guardados numa nuvem só sua, e o próximo rascunho já no seu padrão. Você revisa e assina." />
+  <meta property="og:title" content="LARÔ.IA · Relatórios de psiquiatria sem começar do zero" />
+  <meta property="og:description" content="O próximo relatório já chega rascunhado, do seu jeito. Teste agora, sem cadastro." />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -56,7 +56,7 @@
       </a>
       <div class="nav__links">
         <a href="#como-funciona">Como funciona</a>
-        <a href="#sua-nuvem">Sua nuvem</a>
+        <a href="#privacidade">Privacidade</a>
         <a href="#testar">Teste</a>
         <a href="#investimento">Investimento</a>
         <a href="#faq">Dúvidas</a>
@@ -70,8 +70,7 @@
 
   <main>
 
-    <!-- HERO · grafo dos agentes ao fundo. data-parent é a ligação principal; data-links aparecem no hover.
-         A posição de cada nó fica no style.css; o main.js desenha as linhas e anima. -->
+    <!-- HERO -->
     <section id="hero" class="hero hero--home">
       <div class="hero__graph">
         <div class="graph" aria-hidden="true">
@@ -80,26 +79,26 @@
           <span class="graph__node graph__node--anchor" data-id="palavra"></span>
           <span class="graph__node graph__node--root" data-id="laroia" data-parent="palavra"><svg class="logo logo--simbolo"><use href="#laroia-simbolo"/></svg></span>
 
-          <span class="graph__node graph__node--area" data-id="nuvem" data-parent="laroia"><span class="graph__label">Sua nuvem</span></span>
+          <span class="graph__node graph__node--area" data-id="historico" data-parent="laroia"><span class="graph__label">Histórico</span></span>
           <span class="graph__node graph__node--area" data-id="relatorio" data-parent="laroia"><span class="graph__label">Relatório</span></span>
           <span class="graph__node graph__node--area" data-id="rotina" data-parent="laroia"><span class="graph__label">Rotina</span></span>
-          <span class="graph__node graph__node--agent" data-id="memoria" data-parent="nuvem" data-links="relatorio"><span class="graph__label">Memória</span></span>
-          <span class="graph__node graph__node--agent" data-id="transcricao" data-parent="nuvem" data-links="relatorio"><span class="graph__label">Transcrição</span></span>
-          <span class="graph__node graph__node--agent" data-id="sintese" data-parent="relatorio" data-links="nuvem"><span class="graph__label">Síntese</span></span>
+          <span class="graph__node graph__node--agent" data-id="memoria" data-parent="historico" data-links="relatorio"><span class="graph__label">Memória</span></span>
+          <span class="graph__node graph__node--agent" data-id="transcricao" data-parent="historico" data-links="relatorio"><span class="graph__label">Transcrição</span></span>
+          <span class="graph__node graph__node--agent" data-id="sintese" data-parent="relatorio" data-links="historico"><span class="graph__label">Síntese</span></span>
           <span class="graph__node graph__node--agent" data-id="revisao" data-parent="relatorio" data-links="rotina"><span class="graph__label">Revisão</span></span>
-          <span class="graph__node graph__node--agent" data-id="evolucao" data-parent="rotina" data-links="nuvem relatorio"><span class="graph__label">Evolução</span></span>
+          <span class="graph__node graph__node--agent" data-id="evolucao" data-parent="rotina" data-links="historico relatorio"><span class="graph__label">Evolução</span></span>
           <span class="graph__node graph__node--agent" data-id="retorno" data-parent="rotina" data-links="relatorio"><span class="graph__label">Retorno</span></span>
         </div>
       </div>
 
       <div class="container hero__content">
-        <p class="hero__eyebrow reveal">IA com nuvem privada para psiquiatria</p>
+        <p class="hero__eyebrow reveal">Para psiquiatras</p>
         <h1 class="hero__display reveal">
           <span class="hero__line">Encontre, revise</span>
           <span class="hero__line">e assine o relatório</span>
           <span class="hero__line hero__line--bright">sem começar do zero.</span>
         </h1>
-        <p class="hero__lead reveal reveal--d1">Uma IA que conhece o seu consultório, com os arquivos numa nuvem só sua. Ela guarda os relatórios antigos e deixa o próximo rascunho pronto, no seu padrão. A decisão clínica continua sua.</p>
+        <p class="hero__lead reveal reveal--d1">Uma IA só do seu consultório, que conhece o seu jeito de escrever. O rascunho chega pronto. A decisão clínica continua sua.</p>
         <div class="hero__ctas reveal reveal--d2">
           <a href="#testar" class="btn btn--primary">Testar agora, sem cadastro</a>
           <a href="#como-funciona" class="hero__alt">Ver como funciona <span aria-hidden="true">↓</span></a>
@@ -111,94 +110,68 @@
     <section id="problema" class="section">
       <div class="container">
         <div class="section__head">
-          <h2 class="h2 reveal">Seis cenas que se repetem em consultório de psiquiatria.</h2>
-          <p class="lead reveal">O paciente precisa de um relatório. Você precisa achar o antigo, lembrar o que escreveu e montar tudo outra vez, entre uma consulta e outra ou depois da última.</p>
+          <h2 class="h2 reveal">Você já viveu alguma destas cenas.</h2>
+          <p class="lead reveal">O paciente precisa do relatório. E lá vai você, entre uma consulta e outra ou depois da última.</p>
         </div>
-        <div class="problem-grid reveal">
+        <div class="problem-grid problem-grid--2 reveal">
           <article class="problem">
             <div class="problem__top">
-              <h3 class="problem__title">Paciente pede um relatório atualizado e ninguém acha o antigo</h3>
-              <button type="button" class="toggle" aria-expanded="false" aria-label="Ver como a LARÔ.IA resolve">+</button>
+              <h3 class="problem__title">Pedem um relatório atualizado e ninguém acha o antigo</h3>
+              <button type="button" class="toggle" aria-expanded="false" aria-label="Ver como fica com a LARÔ.IA">+</button>
             </div>
             <div class="problem__answer">
               <div class="problem__answer-inner">
-                <p class="problem__answer-label">Agente que resolve: Memória</p>
-                <p>Guarda todos os relatórios por paciente e por data. Você pede pelo nome e o último aparece.</p>
+                <p class="problem__answer-label">Com a LARÔ.IA</p>
+                <p>Você pede pelo nome do paciente e já parte do último.</p>
               </div>
             </div>
           </article>
 
           <article class="problem">
             <div class="problem__top">
-              <h3 class="problem__title">O relatório é escrito à mão ou digitado do zero, toda vez</h3>
-              <button type="button" class="toggle" aria-expanded="false" aria-label="Ver como a LARÔ.IA resolve">+</button>
+              <h3 class="problem__title">Você escreve tudo do zero, à mão ou digitando, toda vez</h3>
+              <button type="button" class="toggle" aria-expanded="false" aria-label="Ver como fica com a LARÔ.IA">+</button>
             </div>
             <div class="problem__answer">
               <div class="problem__answer-inner">
-                <p class="problem__answer-label">Agente que resolve: Síntese</p>
-                <p>Monta o rascunho a partir do seu modelo e do que já está registrado sobre aquele paciente. Você revisa e assina.</p>
+                <p class="problem__answer-label">Com a LARÔ.IA</p>
+                <p>O rascunho chega pronto, do seu jeito. Você revisa e assina.</p>
               </div>
             </div>
           </article>
 
           <article class="problem">
             <div class="problem__top">
-              <h3 class="problem__title">Você precisa perguntar ao paciente se ele ainda tem a cópia</h3>
-              <button type="button" class="toggle" aria-expanded="false" aria-label="Ver como a LARÔ.IA resolve">+</button>
+              <h3 class="problem__title">Você pergunta ao paciente se ele ainda tem a cópia</h3>
+              <button type="button" class="toggle" aria-expanded="false" aria-label="Ver como fica com a LARÔ.IA">+</button>
             </div>
             <div class="problem__answer">
               <div class="problem__answer-inner">
-                <p class="problem__answer-label">Agente que resolve: Memória</p>
-                <p>O histórico passa a morar no consultório. O paciente deixa de ser o arquivo do próprio tratamento.</p>
+                <p class="problem__answer-label">Com a LARÔ.IA</p>
+                <p>O histórico fica no consultório, e não na gaveta do paciente.</p>
               </div>
             </div>
           </article>
 
           <article class="problem">
             <div class="problem__top">
-              <h3 class="problem__title">Cada relatório sai num formato, com informação que falta num e sobra no outro</h3>
-              <button type="button" class="toggle" aria-expanded="false" aria-label="Ver como a LARÔ.IA resolve">+</button>
+              <h3 class="problem__title">Cada relatório sai num formato, e sempre falta alguma coisa</h3>
+              <button type="button" class="toggle" aria-expanded="false" aria-label="Ver como fica com a LARÔ.IA">+</button>
             </div>
             <div class="problem__answer">
               <div class="problem__answer-inner">
-                <p class="problem__answer-label">Agente que resolve: Revisão</p>
-                <p>Confere o rascunho com o seu padrão e mostra o que está faltando antes de você assinar.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="problem">
-            <div class="problem__top">
-              <h3 class="problem__title">O histórico está em papel, foto, PDF e mensagem, tudo separado</h3>
-              <button type="button" class="toggle" aria-expanded="false" aria-label="Ver como a LARÔ.IA resolve">+</button>
-            </div>
-            <div class="problem__answer">
-              <div class="problem__answer-inner">
-                <p class="problem__answer-label">Agente que resolve: Transcrição</p>
-                <p>Lê papel digitalizado, foto e PDF e transforma em texto que dá pra buscar. Trecho ilegível fica marcado pra você conferir.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="problem">
-            <div class="problem__top">
-              <h3 class="problem__title">Já tentou uma IA genérica e teve que explicar tudo de novo a cada conversa</h3>
-              <button type="button" class="toggle" aria-expanded="false" aria-label="Ver como a LARÔ.IA resolve">+</button>
-            </div>
-            <div class="problem__answer">
-              <div class="problem__answer-inner">
-                <p class="problem__answer-label">Como a LARÔ.IA resolve</p>
-                <p>A sua IA já conhece o seu modelo, o seu jeito de escrever e os seus arquivos. Você só pede.</p>
+                <p class="problem__answer-label">Com a LARÔ.IA</p>
+                <p>Todos saem no seu padrão, com o que falta sinalizado antes da assinatura.</p>
               </div>
             </div>
           </article>
         </div>
 
-        <p class="closing-line reveal">As seis têm a mesma saída. <a href="#testar" class="text-accent">Teste em um minuto →</a></p>
+        <p class="closing-line reveal">Dá pra sentir a diferença agora. <a href="#testar" class="text-accent">Teste em um minuto →</a></p>
       </div>
     </section>
 
-    <!-- TESTE · roda inteiro no navegador, com regras simples (assets/teste.js). Nada é enviado. -->
+    <!-- TESTE -->
     <section id="testar" class="section section--alt">
       <div class="container">
         <div class="section__head">
@@ -227,73 +200,45 @@ manter acompanhamento, retorno em 30 dias</textarea>
             <p id="teste-status" class="try__status" role="status">O rascunho aparece aqui.</p>
             <div id="teste-rascunho" class="try__draft"></div>
             <div id="teste-cta" class="try__cta" hidden>
-              <p>Agora imagine com o seu modelo e o relatório anterior já encontrado.</p>
+              <p>Isso foi com um modelo qualquer. Imagine com o seu.</p>
               <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Fiz%20o%20teste%20na%20p%C3%A1gina%20e%20quero%20testar%20a%20LAR%C3%94.IA%20com%20o%20meu%20modelo%20de%20relat%C3%B3rio." target="_blank" rel="noopener" class="btn btn--primary">Quero testar com o meu modelo <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
-        <p class="note try__note reveal">Esta amostra usa regras simples, sem IA. A sua versão aprende o seu modelo e consulta os seus relatórios antigos. <a href="demonstrativo_relatorio.html" class="text-accent">Ver a simulação completa, do papel ao assinado →</a></p>
+        <p class="note try__note reveal">Esta é só uma amostra, feita com regras simples. A versão do seu consultório trabalha com o seu modelo e o seu histórico.</p>
       </div>
     </section>
 
     <section id="como-funciona" class="section">
       <div class="container">
         <div class="section__head">
-          <h2 class="h2 reveal">Do contrato ao relatório assinado, <span class="text-highlight">em seis passos</span></h2>
+          <h2 class="h2 reveal">Você manda o modelo. <span class="text-highlight">O resto é com a gente.</span></h2>
         </div>
         <ol class="steps reveal">
           <li class="steps__item">
             <span class="steps__num">1</span>
-            <p class="steps__title">Você contrata a LARÔ.IA</p>
-            <p class="steps__text">Chama no WhatsApp e manda o seu modelo de relatório em branco, sem dado de paciente.</p>
+            <p class="steps__title">Você chama no WhatsApp</p>
+            <p class="steps__text">E manda o seu modelo de relatório em branco, sem dado de paciente.</p>
           </li>
           <li class="steps__item">
             <span class="steps__num">2</span>
-            <p class="steps__title">Criamos a sua nuvem</p>
-            <p class="steps__text">Um servidor privado (VPS) só do seu consultório. O acesso é seu e você controla quem entra.</p>
-          </li>
-          <li class="steps__item">
-            <span class="steps__num">3</span>
-            <p class="steps__title">Seus arquivos vão pra lá</p>
-            <p class="steps__text">Relatórios antigos, modelos e anotações, organizados por paciente e por data.</p>
-          </li>
-          <li class="steps__item">
-            <span class="steps__num">4</span>
-            <p class="steps__title">A IA aprende o seu padrão</p>
-            <p class="steps__text">Seu modelo, sua ordem, seu jeito de escrever. Você explica uma vez.</p>
-          </li>
-          <li class="steps__item">
-            <span class="steps__num">5</span>
-            <p class="steps__title">Você pede, ela rascunha</p>
-            <p class="steps__text">Ela acha o relatório anterior e monta o novo com o que está registrado.</p>
+            <p class="steps__title">A gente prepara tudo</p>
+            <p class="steps__text">Sob medida pro seu consultório e pro seu jeito de escrever.</p>
           </li>
           <li class="steps__item steps__item--final">
-            <span class="steps__num">6</span>
-            <p class="steps__title">Você revisa e assina</p>
-            <p class="steps__text">Nada sai sem você. O relatório final volta pra nuvem e já serve pro próximo.</p>
+            <span class="steps__num">3</span>
+            <p class="steps__title">Você pede, revisa e assina</p>
+            <p class="steps__text">O próximo relatório já não começa do zero.</p>
           </li>
         </ol>
-
-        <div class="integrations reveal">
-          <p class="integrations__label">O que dá pra levar pra sua nuvem</p>
-          <ul>
-            <li>Relatório em papel</li>
-            <li>Foto</li>
-            <li>PDF</li>
-            <li>Word</li>
-            <li>Modelos</li>
-            <li>Anotações</li>
-          </ul>
-          <p class="note">O seu sistema de prontuário continua igual.</p>
-        </div>
       </div>
     </section>
 
-    <section id="sua-nuvem" class="section section--alt">
+    <section id="privacidade" class="section section--alt">
       <div class="container">
         <div class="section__head">
-          <h2 class="h2 reveal">Seus arquivos ficam <span class="text-highlight">com você.</span></h2>
-          <p class="lead reveal">Relatório psiquiátrico é das coisas mais íntimas que existem sobre alguém. Por isso eles ficam num servidor privado, separado, com acesso controlado por você.</p>
+          <h2 class="h2 reveal">O que é do seu paciente <span class="text-highlight">fica com você.</span></h2>
+          <p class="lead reveal">Relatório psiquiátrico é das coisas mais íntimas que existem sobre alguém. A LARÔ.IA foi pensada a partir disso.</p>
         </div>
         <div class="compare reveal">
           <div class="compare__col">
@@ -301,16 +246,12 @@ manter acompanhamento, retorno em 30 dias</textarea>
             <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>Você cola o texto do paciente numa conversa, com nome e tudo</p>
             <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>Explica o seu modelo de novo a cada relatório</p>
             <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>Ela não sabe o que você escreveu da última vez</p>
-            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>O resultado muda de formato toda hora</p>
           </div>
           <div class="compare__col compare__col--after">
-            <p class="compare__head">A sua IA, na sua nuvem</p>
-            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Os arquivos ficam guardados no seu servidor, não numa conta de ChatGPT ou Claude</p>
-            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Só entra quem você autoriza</p>
-            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Nome e documentos do paciente viram um código antes de o texto ir pra IA que escreve</p>
-            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Conhece o seu modelo e não pede a mesma explicação duas vezes</p>
-            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Parte do relatório anterior daquele paciente</p>
-            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Todo relatório sai no mesmo padrão, o seu</p>
+            <p class="compare__head">LARÔ.IA</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Os arquivos ficam num espaço só do seu consultório, com acesso que você controla</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Já conhece o seu modelo e o seu jeito de escrever</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Parte do último relatório daquele paciente</p>
           </div>
         </div>
       </div>
@@ -321,22 +262,14 @@ manter acompanhamento, retorno em 30 dias</textarea>
         <div class="agents__top">
         <div class="section__head">
           <h2 class="h2 reveal">Seis agentes, um assunto só: o relatório.</h2>
-          <p class="lead reveal">Cada agente cuida de uma parte do caminho, com nomes que você já usa no consultório. Juntos, eles acham, transcrevem, escrevem e conferem. Quem decide e assina é você.</p>
+          <p class="lead reveal">Trabalham juntos nos bastidores. Quem decide e assina é você.</p>
         </div>
         </div>
 
-        <div class="filter reveal" role="group" aria-label="Filtrar agentes por dificuldade">
-          <p class="filter__label">O que mais pesa hoje?</p>
-          <button type="button" class="chip" data-filter="todos" aria-pressed="true">Todos</button>
-          <button type="button" class="chip" data-filter="achar" aria-pressed="false">Achar o antigo</button>
-          <button type="button" class="chip" data-filter="escrever" aria-pressed="false">Escrever do zero</button>
-          <button type="button" class="chip" data-filter="padrao" aria-pressed="false">Falta de padrão</button>
-        </div>
-        <p id="agent-count" class="sr-only" aria-live="polite"></p>
 
         <div class="agent-grid">
 
-          <article class="agent reveal" data-seg="achar">
+          <article class="agent reveal">
             <div class="agent__head">
               <span class="agent__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
@@ -346,102 +279,66 @@ manter acompanhamento, retorno em 30 dias</textarea>
                 <p class="agent__tag">Relatório antigo encontrado na hora</p>
               </div>
             </div>
-            <p class="agent__desc">Guarda cada relatório por paciente e por data, com o mesmo padrão de nome. Quando alguém pede uma atualização, você já parte do último.</p>
-            <ul class="checklist">
-              <li>Tudo num lugar só</li>
-              <li>Busca pelo nome do paciente</li>
-              <li>Versões em ordem de data</li>
-            </ul>
           </article>
 
-          <article class="agent reveal" data-seg="achar escrever">
+          <article class="agent reveal">
             <div class="agent__head">
               <span class="agent__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M8 12h8M8 15h5"/></svg>
               </span>
               <div>
                 <h3 class="agent__name">Transcrição</h3>
-                <p class="agent__tag">Papel e foto viram texto</p>
+                <p class="agent__tag">O papel deixa de ser um problema</p>
               </div>
             </div>
-            <p class="agent__desc">Lê o que está em papel digitalizado, foto ou PDF e transforma em texto. O que não der pra ler com certeza fica marcado pra você conferir.</p>
-            <ul class="checklist">
-              <li>Relatório de papel entra no histórico</li>
-              <li>Dúvida de leitura sinalizada</li>
-              <li>Original guardado junto</li>
-            </ul>
           </article>
 
-          <article class="agent reveal" data-seg="escrever">
+          <article class="agent reveal">
             <div class="agent__head">
               <span class="agent__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
               </span>
               <div>
                 <h3 class="agent__name">Síntese</h3>
-                <p class="agent__tag">Rascunho do relatório pronto</p>
+                <p class="agent__tag">O rascunho pronto, do seu jeito</p>
               </div>
             </div>
-            <p class="agent__desc">Monta o rascunho com o seu modelo, o relatório anterior e as suas anotações. Só usa o que está registrado. O que falta aparece como lacuna.</p>
-            <ul class="checklist">
-              <li>Escrito no seu padrão</li>
-              <li>Mostra de onde veio cada trecho</li>
-              <li>Você revisa antes de assinar</li>
-            </ul>
           </article>
 
-          <article class="agent reveal" data-seg="padrao">
+          <article class="agent reveal">
             <div class="agent__head">
               <span class="agent__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4"/></svg>
               </span>
               <div>
                 <h3 class="agent__name">Revisão</h3>
-                <p class="agent__tag">Conferência antes da assinatura</p>
+                <p class="agent__tag">Nada passa em branco</p>
               </div>
             </div>
-            <p class="agent__desc">Compara o rascunho com o padrão que você definiu e aponta campo vazio, data trocada ou informação que contradiz o relatório anterior.</p>
-            <ul class="checklist">
-              <li>Lista do que falta</li>
-              <li>Diferenças em relação ao último</li>
-              <li>Mesmo formato sempre</li>
-            </ul>
           </article>
 
-          <article class="agent reveal" data-seg="escrever padrao">
+          <article class="agent reveal">
             <div class="agent__head">
               <span class="agent__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
               </span>
               <div>
                 <h3 class="agent__name">Evolução</h3>
-                <p class="agent__tag">Anotação solta vira evolução</p>
+                <p class="agent__tag">Anotação solta ganha forma</p>
               </div>
             </div>
-            <p class="agent__desc">Organiza as suas anotações da consulta numa evolução com data, no formato que você escolher. É dessas evoluções que sai o próximo relatório.</p>
-            <ul class="checklist">
-              <li>Registro por data</li>
-              <li>No seu formato</li>
-              <li>Guardado na sua nuvem</li>
-            </ul>
           </article>
 
-          <article class="agent reveal" data-seg="padrao">
+          <article class="agent reveal">
             <div class="agent__head">
               <span class="agent__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
               </span>
               <div>
                 <h3 class="agent__name">Retorno</h3>
-                <p class="agent__tag">Pedido de relatório com prazo</p>
+                <p class="agent__tag">Nenhum pedido esquecido</p>
               </div>
             </div>
-            <p class="agent__desc">Lista quem pediu relatório, pra quando e em que pé está. Nenhum pedido depende só da sua memória.</p>
-            <ul class="checklist">
-              <li>Pedidos num lugar só</li>
-              <li>Aviso antes do prazo</li>
-              <li>Pendente, em revisão ou assinado</li>
-            </ul>
           </article>
 
         </div>
@@ -508,50 +405,6 @@ manter acompanhamento, retorno em 30 dias</textarea>
       </div>
     </section>
 
-    <section id="diferenciais" class="section">
-      <div class="container">
-        <div class="section__head">
-          <h2 class="h2 reveal">Por que a LARÔ.IA</h2>
-        </div>
-        <div class="features reveal">
-          <div class="feature">
-            <p class="feature__title">Nuvem só sua</p>
-            <p>Um servidor só do seu consultório, controlado e acessado por você.</p>
-          </div>
-          <div class="feature">
-            <p class="feature__title">Você explica uma vez</p>
-            <p>O seu modelo e o seu jeito de escrever ficam guardados. No dia seguinte, ela continua de onde parou.</p>
-          </div>
-          <div class="feature">
-            <p class="feature__title">Nunca decide a clínica</p>
-            <p>Diagnóstico, conduta e assinatura são seus. A IA organiza e rascunha.</p>
-          </div>
-          <div class="feature">
-            <p class="feature__title">Não inventa pra preencher</p>
-            <p>Se a informação não está registrada, o rascunho mostra a lacuna e espera por você.</p>
-          </div>
-          <div class="feature">
-            <p class="feature__title">Seu prontuário continua</p>
-            <p>Trabalha ao lado do sistema que você já usa, sem obrigar ninguém a trocar.</p>
-          </div>
-          <div class="feature">
-            <p class="feature__title">O sistema fica com você</p>
-            <p>Com guia de operação escrito, pra você não depender da gente.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="quem-constroi" class="section section--alt">
-      <div class="container">
-        <h2 class="h2 reveal">Quem constrói</h2>
-        <div class="prose reveal">
-          <p>A LARÔ.IA é uma parceria entre a <strong>Nebu Co.</strong> e a <strong>Affectio</strong>. As primeiras conversas foram em consultórios de psiquiatria, neurologia e atendimento a TEA, e o mesmo padrão se repetia: informação que existia, mas ninguém conseguia achar na hora de usar.</p>
-          <p>Dali saiu o método: diagnóstico honesto, agentes sob medida e treinamento aplicado, com o sistema ficando com o cliente.</p>
-        </div>
-      </div>
-    </section>
-
     <section id="investimento" class="section">
       <div class="container">
         <div class="section__head section__head--center">
@@ -564,21 +417,20 @@ manter acompanhamento, retorno em 30 dias</textarea>
             <span class="price-card__flag">Primeiro passo</span>
             <p class="label-sm">Implementação</p>
             <p class="price-card__title">Sua IA funcionando no consultório</p>
-            <p class="note">Valores a partir de</p>
             <div class="price-grid">
               <div class="price-box" data-price="2296">
                 <p class="label-sm">Desenvolvimento sob medida</p>
-                <p class="price-box__value">R$&nbsp;2.296</p>
+                <p class="price-box__value"><span class="price-box__from">A partir de</span> R$&nbsp;2.296</p>
                 <p class="price-box__ref" id="price-dev-ref">Menos de um mês do que os relatórios tomam hoje.</p>
               </div>
               <div class="price-box">
-                <p class="label-sm">Sua nuvem, por mês</p>
-                <p class="price-box__value">R$&nbsp;397</p>
-                <p class="price-box__ref">Servidor privado, cópia de segurança e suporte.</p>
+                <p class="label-sm">Mensalidade</p>
+                <p class="price-box__value"><span class="price-box__from">A partir de</span> R$&nbsp;397</p>
+                <p class="price-box__ref">Seu espaço privado, cópia de segurança e suporte.</p>
               </div>
               <div class="price-box">
                 <p class="label-sm">Treinamento, se quiser</p>
-                <p class="price-box__value">R$&nbsp;497</p>
+                <p class="price-box__value"><span class="price-box__from">A partir de</span> R$&nbsp;497</p>
               </div>
             </div>
             <p class="note">Varia com o volume de arquivos e a complexidade. Você recebe o valor fechado antes de contratar.</p>
@@ -589,14 +441,12 @@ manter acompanhamento, retorno em 30 dias</textarea>
           </div>
 
           <div class="deliverables">
-            <p class="label-sm">Tudo que você leva</p>
-            <p class="deliverables__title">Nuvem, IA e guia.</p>
+            <p class="label-sm">O que muda pra você</p>
+            <p class="deliverables__title">Tudo pronto pra usar.</p>
             <ul>
-              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">Nuvem dedicada</p><p>Só do seu consultório, com os seus arquivos dentro.</p></div></li>
-              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">Relatórios organizados</p><p>O histórico que você já tem, por paciente e por data.</p></div></li>
-              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">Sua IA configurada</p><p>Com os agentes que resolvem o seu caso.</p></div></li>
-              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">Seu modelo de relatório</p><p>Um padrão definido com você e usado em todos.</p></div></li>
-              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">Guia de operação</p><p>Escrito, pra você e pra secretaria.</p></div></li>
+              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">Uma IA só pro seu consultório</p><p>Configurada com o seu modelo e o seu jeito de escrever.</p></div></li>
+              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">O seu histórico organizado</p><p>Os relatórios que você já tem, fáceis de achar.</p></div></li>
+              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">Gente de verdade do outro lado</p><p>Suporte incluído na mensalidade.</p></div></li>
             </ul>
           </div>
         </div>
@@ -609,44 +459,37 @@ manter acompanhamento, retorno em 30 dias</textarea>
         <div class="reveal">
           <div class="faq__item">
             <button type="button" class="faq__q" aria-expanded="false">Onde ficam os dados dos meus pacientes?<span class="toggle" aria-hidden="true">+</span></button>
-            <div class="faq__a"><p>Os arquivos ficam num servidor privado (VPS) só do seu consultório, controlado e acessado por você.</p></div>
-          </div>
-          <div class="faq__item">
-            <button type="button" class="faq__q" aria-expanded="false">A IA que escreve vê os dados do paciente?<span class="toggle" aria-hidden="true">+</span></button>
-            <div class="faq__a"><p>Ela vê o trecho clínico necessário pra escrever, sem nome nem documentos, que são trocados por um código antes. Quem escreve é um modelo de IA contratado, de fora da sua nuvem, como o Claude ou o GPT. Qual modelo, o que ele recebe e por quanto tempo guarda ficam combinados com você por escrito antes de começar.</p></div>
+            <div class="faq__a"><p>Num espaço privado, só do seu consultório, com acesso que você controla. Pra escrever, usamos um modelo de IA contratado, que recebe o texto clínico sem nome nem documentos do paciente. O que ele recebe e guarda fica combinado com você por escrito antes de começar.</p></div>
           </div>
           <div class="faq__item">
             <button type="button" class="faq__q" aria-expanded="false">A IA assina ou decide alguma coisa?<span class="toggle" aria-hidden="true">+</span></button>
-            <div class="faq__a"><p>Não. Ela encontra, organiza e rascunha. Diagnóstico, conduta e assinatura são sempre seus.</p></div>
-          </div>
-          <div class="faq__item">
-            <button type="button" class="faq__q" aria-expanded="false">E a regra do CFM sobre IA?<span class="toggle" aria-hidden="true">+</span></button>
-            <div class="faq__a"><p>A Resolução CFM 2.454/2026 trata do uso de IA na medicina e mantém a decisão final com o médico. A LARÔ.IA segue essa lógica: rascunha e organiza, e você decide e assina. <a href="https://portal.cfm.org.br/noticias/cfm-normatiza-uso-da-ia-na-medicina" target="_blank" rel="noopener" class="text-accent">Ler no site do CFM →</a></p></div>
+            <div class="faq__a"><p>Não. Ela rascunha. Diagnóstico, conduta e assinatura são sempre seus. É a mesma lógica da Resolução CFM 2.454/2026, que mantém a decisão final com o médico. <a href="https://portal.cfm.org.br/noticias/cfm-normatiza-uso-da-ia-na-medicina" target="_blank" rel="noopener" class="text-accent">Ler no site do CFM →</a></p></div>
           </div>
           <div class="faq__item">
             <button type="button" class="faq__q" aria-expanded="false">E se ela escrever algo errado?<span class="toggle" aria-hidden="true">+</span></button>
-            <div class="faq__a"><p>Por isso nada sai sem a sua revisão. O rascunho mostra de onde veio cada trecho e deixa em aberto o que não encontrou registrado.</p></div>
+            <div class="faq__a"><p>Nada sai sem a sua revisão. O que não está registrado aparece como lacuna, e não como invenção.</p></div>
           </div>
           <div class="faq__item">
             <button type="button" class="faq__q" aria-expanded="false">Meus relatórios são de papel. Serve?<span class="toggle" aria-hidden="true">+</span></button>
-            <div class="faq__a"><p>Serve. Dá pra digitalizar ou fotografar. A leitura de letra de mão pode ter dúvida, e nesse caso o trecho fica marcado pra você conferir com o original.</p></div>
-          </div>
-          <div class="faq__item">
-            <button type="button" class="faq__q" aria-expanded="false">E se o relatório antigo já se perdeu?<span class="toggle" aria-hidden="true">+</span></button>
-            <div class="faq__a"><p>O que se perdeu a IA não recupera nem inventa. Ela monta o primeiro com o que você tiver registrado, e dali em diante o histórico fica guardado.</p></div>
-          </div>
-          <div class="faq__item">
-            <button type="button" class="faq__q" aria-expanded="false">Preciso explicar tudo pra ela toda vez?<span class="toggle" aria-hidden="true">+</span></button>
-            <div class="faq__a"><p>Não. O seu modelo e as suas preferências ficam salvos. Você pede o relatório e revisa.</p></div>
+            <div class="faq__a"><p>Serve. O que não der pra ler com certeza fica marcado pra você conferir.</p></div>
           </div>
           <div class="faq__item">
             <button type="button" class="faq__q" aria-expanded="false">Preciso trocar meu prontuário eletrônico?<span class="toggle" aria-hidden="true">+</span></button>
-            <div class="faq__a"><p>Não. O sistema que você usa continua. A LARÔ.IA cuida dos relatórios ao lado dele.</p></div>
+            <div class="faq__a"><p>Não. O sistema que você usa continua igual.</p></div>
           </div>
           <div class="faq__item">
-            <button type="button" class="faq__q" aria-expanded="false">Quanto custa?<span class="toggle" aria-hidden="true">+</span></button>
-            <div class="faq__a"><p>Desenvolvimento sob medida a partir de R$ 2.296, mais a mensalidade da sua nuvem, a partir de R$ 397. O treinamento da equipe é à parte, a partir de R$ 497. Você recebe o valor fechado antes de contratar.</p></div>
+            <button type="button" class="faq__q" aria-expanded="false">Como sei quanto fica no meu caso?<span class="toggle" aria-hidden="true">+</span></button>
+            <div class="faq__a"><p>Você chama no WhatsApp, conta como é a sua rotina e recebe o valor fechado antes de contratar.</p></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quem-constroi" class="section">
+      <div class="container">
+        <h2 class="h2 reveal">Quem constrói</h2>
+        <div class="prose reveal">
+          <p>A LARÔ.IA é uma parceria entre a <strong>Nebu Co.</strong> e a <strong>Cuida Company</strong>. Nasceu de conversas em consultórios de psiquiatria, neurologia e atendimento a TEA, onde a mesma cena se repetia: a informação existia, mas ninguém achava na hora de usar.</p>
         </div>
       </div>
     </section>
@@ -675,16 +518,15 @@ manter acompanhamento, retorno em 30 dias</textarea>
             <svg class="logo logo--simbolo" aria-hidden="true"><use href="#laroia-simbolo"/></svg>
             <svg class="logo logo--wordmark" role="img" aria-label="LARÔ.IA"><use href="#laroia-wordmark"/></svg>
           </span>
-          <p>IA com nuvem privada para relatórios de psiquiatria. Uma parceria Nebu Co. e Affectio.</p>
+          <p>Relatórios de psiquiatria sem começar do zero. Uma parceria Nebu Co. e Cuida Company.</p>
         </div>
         <div>
           <p class="footer__title">Soluções</p>
           <ul class="footer__list">
-            <li><a href="#como-funciona">Passo a passo</a></li>
-            <li><a href="#sua-nuvem">Nuvem e privacidade</a></li>
+            <li><a href="#como-funciona">Como funciona</a></li>
+            <li><a href="#privacidade">Privacidade</a></li>
             <li><a href="#solucoes">Os seis agentes</a></li>
             <li><a href="#testar">Teste na página</a></li>
-            <li><a href="demonstrativo_relatorio.html">Simulação completa</a></li>
           </ul>
         </div>
         <div>

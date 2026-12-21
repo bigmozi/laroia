@@ -231,28 +231,6 @@ document.querySelectorAll('.faq__item').forEach((item) => {
   });
 });
 
-// Filtro de agentes por dificuldade
-const agentGrid = document.querySelector('.agent-grid');
-const chips = document.querySelectorAll('.chip[data-filter]');
-if (agentGrid && chips.length) {
-  const agents = agentGrid.querySelectorAll('.agent');
-  const status = document.getElementById('agent-count');
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const f = chip.dataset.filter;
-      chips.forEach((c) => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
-      let shown = 0;
-      agents.forEach((a) => {
-        const match = f === 'todos' || a.dataset.seg.split(' ').includes(f);
-        a.hidden = !match;
-        if (match) shown++;
-      });
-      agentGrid.classList.toggle('is-filtered', f !== 'todos');
-      if (status) status.textContent = `${shown} agentes para ${chip.textContent.trim().toLowerCase()}`;
-    });
-  });
-}
-
 // Calculadora: tempo do mês gasto escrevendo relatório e procurando o antigo
 const calc = document.getElementById('calculadora-form');
 if (calc) {
