@@ -401,6 +401,7 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 /* ── PROBLEMA (acordeão em checklist) ──────────────────────────── */
+.cause { margin-bottom: var(--space-10); max-width: 760px; font-family: var(--font-display); font-weight: var(--weight-semibold); font-size: var(--text-h3); line-height: var(--leading-card); }
 .problem-grid { display: grid; gap: var(--space-4); }
 @media (min-width: 720px) { .problem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .problem-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -893,6 +894,13 @@ h1, h2, h3 { text-wrap: balance; }
 .next-step { margin-top: var(--space-16); }
 .cta-hint { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-text-secondary); }
 .price-card__actions .cta-hint { text-align: center; }
+
+/* ── PRIVACIDADE (privacidade.html) ────────────────────────────── */
+.doc { display: grid; gap: var(--space-12); max-width: 760px; }
+.doc h2 { margin-bottom: var(--space-3); font-family: var(--font-display); font-weight: var(--weight-heading); font-size: var(--text-title); line-height: var(--leading-card); }
+.doc p { color: var(--color-text-secondary); line-height: var(--leading-relaxed); }
+.doc p + p { margin-top: var(--space-4); }
+.doc strong { color: var(--color-text-primary); }
 
 /* ── ANIMAÇÃO DE ENTRADA ───────────────────────────────────────── */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity var(--duration-slow) ease, transform var(--duration-slow) var(--ease-out); }

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacidade · LARÔ.IA</title>
+  <meta name="description" content="O que acontece com os seus dados e com os dos seus pacientes, em linguagem simples." />
+  <meta name="theme-color" content="#ffffff" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="LARÔ.IA" />
+  <meta property="og:url" content="https://psiquiatria.laro.ia.br/privacidade.html" />
+  <meta property="og:title" content="Privacidade · LARÔ.IA" />
+  <meta property="og:description" content="O que acontece com os seus dados e com os dos seus pacientes, em linguagem simples." />
+  <meta property="og:image" content="https://psiquiatria.laro.ia.br/assets/og-relatorio.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A IA rascunha o seu relatório. Você revisa e assina. LARÔ.IA, para psiquiatras." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/BDOGrotesk-VF.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+
+  <!-- Marca LARÔ.IA: o desenho mora aqui, a cor vem do CSS (--color-logo). Tridente simétrico, sem a haste de baixo. -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="laroia-simbolo" viewBox="409.3 150.5 256 309.5">
+      <path d="M417.2,254.6l21,11.2,1.3,2.4.2,93.2c1.6,17.6,23,15.8,25,.8.9-6.6-1.4-13.5-3.6-19.6s-4.1-7.7-5-10.6.2-1.7,1.3-1.3,11.1,12.4,12.5,14.3c11.5,14.7,18.8,28.4,19.9,47.4.3,4.5,1.1,24.1-2.6,26s-2.3.7-3.5,0l-64.4-64.3c-.6-.9-2.1-4-2.1-4.8v-94.6Z"/>
+      <path transform="matrix(-1 0 0 1 1074.6 0)" d="M417.2,254.6l21,11.2,1.3,2.4.2,93.2c1.6,17.6,23,15.8,25,.8.9-6.6-1.4-13.5-3.6-19.6s-4.1-7.7-5-10.6.2-1.7,1.3-1.3,11.1,12.4,12.5,14.3c11.5,14.7,18.8,28.4,19.9,47.4.3,4.5,1.1,24.1-2.6,26s-2.3.7-3.5,0l-64.4-64.3c-.6-.9-2.1-4-2.1-4.8v-94.6Z"/>
+      <path d="M520.1,430V377.5C520.1,375.5 520.9,373.6 521,371.5C522.4,319.8 524.6,266.7 529.6,215.1C531.1,199.5 532.8,181.1 535.7,165.9C536.4,162.4 536.9,160.2 537.3,158.5C537.7,160.2 538.2,162.4 538.9,165.9C541.8,181.1 543.5,199.5 545,215.1C550,266.7 552.2,319.8 553.6,371.5C553.7,373.6 554.5,375.5 554.5,377.5V430L537.3,452Z"/>
+    </symbol>
+    <symbol id="laroia-wordmark" viewBox="45 572 1000 233">
+      <path d="M491.1,627.7c49.7,5.3,60.1,64.7,14.8,84.8l-17.9,5c3.2.6,7.9,2.6,10.7,4.5,12.7,8.7,25.2,38.3,35.3,52s11.1,12.6,18,17.9c-20.6,6.4-42,4.7-60.4-6.5s-32.1-38.8-47-60.1c-2.2-3.2-5.6-6.2-7.5-8.9s-1.2-.9-.8-2.2c27.3,2,50.8-21.8,42.1-49.4-5.8-18.3-24-25.2-41.7-25.8-2.6,0-4.8,1.8-7.3,0-.7.7,4.3,6.2,4.3,8.2v146.4h-53.6v-165.9h111Z"/>
+      <path d="M1034,793.6h-187.5v-18.6c0-2.6,2-9.7,2.8-12.7,8.7-32.7,33.9-55.6,61.9-72.4,3.2,5.2-1.9,7.8-4.5,12.4-13.3,23.9-10.6,54.3,10.1,73.2,17.6,16,52.3,16.1,45.8-14.7l-57.4-133.1h63.5l65.2,165.9Z"/>
+      <path d="M309.2,627.7l66.5,165.9h-174.5c-6.4-41.7,17.7-82.2,53.1-102.8,3.3,4.2-1.7,8.7-3.4,13-9,23.2-6.5,53.7,12.1,71.7,17.5,16.9,51.4,15.2,39.1-15.8l-55.9-131.9h63.1Z"/>
+      <path d="M112.3,627.7v144.7c0,2.8-2.4,7-4.3,9.1h13.4c3.6,0,15.6-4,19.4-5.6,18.6-7.6,32.4-22.4,46.7-35.8v53.6H57v-165.9h55.3Z"/>
+      <rect x="780" y="627.7" width="53.6" height="165.9"/>
+      <path d="M636.6,794.4c13.9-10.4,19.3-26.7,23.1-43,7.2-31.4,6.9-74-6.2-103.8-3.6-8.2-8.8-17.3-16.8-21.6-.2-1.4,1.2-.8,2.1-.8,27.6-1.6,58.3,20.5,70.6,44.3,28.5,55.3-9.5,125-72.7,125Z"/>
+      <path d="M632.3,625.1l-6.5,4.3c-22.1,28.5-25.2,74.5-20.1,109.2s8.9,43.6,25.8,55.4c-32.6,1.6-64.2-22-76-51.8-21.8-55.1,16.7-117.5,76.9-117.1Z"/>
+      <path d="M736.6,754.1c30.3-5.2,33,41.4,3.2,41.1s-26.2-37.1-3.2-41.1Z"/>
+      <path d="M667.7,608.7l-11.2-.5-22.1-14.8-23.7,14.9-10.4.4,24.2-29.8c4-.3,18.8-1.5,21.1.4l22,29.4Z"/>
+    </symbol>
+  </svg>
+
+  <!-- NAV -->
+  <nav class="nav nav--static" aria-label="Principal">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__brand" target="_top" aria-label="LARÔ.IA Soluções em IA, voltar ao início">
+        <span class="nav__brand-mark">
+          <svg class="logo logo--simbolo" aria-hidden="true"><use href="#laroia-simbolo"/></svg>
+          <svg class="logo logo--wordmark" role="img" aria-label="LARÔ.IA"><use href="#laroia-wordmark"/></svg>
+        </span>
+        <span class="nav__tag">Soluções<br>em IA</span>
+      </a>
+      <span class="nav__meta">Privacidade</span>
+    </div>
+  </nav>
+
+  <main>
+
+    <section class="demo-hero">
+      <div class="container container--narrow">
+        <h1>Privacidade, <span class="text-highlight">sem juridiquês.</span></h1>
+        <p>O que acontece com os seus dados neste site e com os dados dos seus pacientes se você usar a LARÔ.IA.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container container--narrow">
+        <div class="doc">
+          <div>
+            <h2>Neste site</h2>
+            <p><strong>O que você digita no exemplo não sai do seu aparelho.</strong> O relatório de exemplo é montado aí mesmo, com regras simples. Nada é enviado nem guardado. Mesmo assim, não use dados de paciente real.</p>
+            <p><strong>Não usamos cookies e não medimos o seu acesso.</strong></p>
+            <p><strong>O formulário do diagnóstico só monta uma mensagem.</strong> Ela abre no seu WhatsApp e só chega até a gente se você enviar. Dali em diante, vale também a privacidade do próprio WhatsApp.</p>
+            <p><strong>Duas empresas participam pra página abrir.</strong> A Vercel hospeda o site, e o Google fornece uma das letras usadas aqui. Como em qualquer site, elas recebem dados técnicos da conexão, como o endereço de internet do seu aparelho.</p>
+          </div>
+          <div>
+            <h2>Os dados dos seus pacientes</h2>
+            <p><strong>Este site não recebe relatórios nem dados de pacientes.</strong> Isso só acontece se você contratar, depois do combinado por escrito.</p>
+            <p><strong>Os arquivos ficam num espaço só do seu consultório</strong>, com acesso que você controla.</p>
+            <p><strong>Quem escreve o rascunho é uma IA contratada, de outra empresa.</strong> Ela é do mesmo tipo do ChatGPT. O texto usado no relatório passa por ela.</p>
+            <p><strong>Antes de começar, você recebe por escrito</strong> qual é essa IA, o que ela recebe e o que ela guarda.</p>
+          </div>
+          <div>
+            <h2>O que continua com você</h2>
+            <p>A IA rascunha. Diagnóstico, conduta e assinatura são seus.</p>
+            <p>A <a href="https://sistemas.cfm.org.br/normas/arquivos/resolucoes/BR/2026/2454_2026.pdf" target="_blank" rel="noopener" class="text-accent">Resolução CFM 2.454/2026</a> pede que o paciente seja avisado do uso de IA, que o uso seja registrado no prontuário quando ela apoiar uma decisão e que os dados só sejam compartilhados com a IA quando for estritamente necessário.</p>
+          </div>
+          <div>
+            <h2>Ficou com dúvida?</h2>
+            <p>Quem responde por este site é a NEBU COMPANY SOLUCOES DIGITAIS LTDA, CNPJ 37.162.375/0001-68. <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20privacidade%20na%20LAR%C3%94.IA." target="_blank" rel="noopener" class="text-accent">Pergunte pelo WhatsApp →</a></p>
+          </div>
+          <div><a href="index.html" class="btn btn--ghost">← Voltar pra LARÔ.IA</a></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="assets/main.js"></script>
+
+</body>
+</html>
