@@ -5,9 +5,9 @@ const form = document.getElementById('diagnostico-form');
 const dorEl = document.getElementById('dor');
 
 // Quem chega por "Incluir no diagnóstico" num card de agente já vem com ele citado
-const AGENTES = ['Arquivista', 'Copista', 'Memorialista', 'Fiscal', 'Escrivão', 'Apontador'];
+const AGENTES = ['Memória', 'Transcrição', 'Síntese', 'Revisão', 'Evolução', 'Retorno'];
 const agente = new URLSearchParams(window.location.search).get('agente');
-if (AGENTES.includes(agente)) dorEl.value = `Quero entender se o ${agente} da LARÔ.IA serve pro meu consultório.`;
+if (AGENTES.includes(agente)) dorEl.value = `Quero entender se o agente ${agente} da LARÔ.IA serve pro meu consultório.`;
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();

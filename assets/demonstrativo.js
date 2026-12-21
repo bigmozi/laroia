@@ -7,39 +7,39 @@ const steps = [
   {
     info: 'Paciente Exemplo · prazo: sexta',
     status: ['pedido aberto', 'idle'],
-    agente: 'Apontador',
+    agente: 'Retorno',
     log: 'Pedido de relatório atualizado registrado, com prazo pra sexta-feira.',
   },
   {
     status: ['antigo encontrado', 'ok'],
-    agente: 'Arquivista',
+    agente: 'Memória',
     log: 'Achei o último relatório desta paciente: março do ano passado, digitalizado do papel.',
   },
   {
     status: ['1 trecho em dúvida', 'warn'],
-    agente: 'Copista',
+    agente: 'Transcrição',
     log: 'Transcrevi o relatório. Uma palavra da segunda linha ficou ilegível e está marcada pra você conferir.',
   },
   {
     status: ['rascunho pronto', 'warn'],
     trechos: [
       ['Identificação', 'Paciente Exemplo, em acompanhamento neste consultório.', 'do relatório anterior'],
-      ['Evolução', 'Comparecimento regular às consultas no período.', 'das anotações de consulta'],
-      ['Finalidade', '[ preencher: pra que o relatório será usado ]', 'não encontrado nos registros'],
+      ['Seguimento', 'Comparecimento regular às consultas e boa adesão no período.', 'das anotações de consulta'],
+      ['Exame psíquico', '[ preencher: só você pode descrever ]', 'não encontrado nas anotações'],
     ],
-    agente: 'Memorialista',
-    log: 'Montei o rascunho no seu modelo. Não achei a finalidade do relatório, então deixei em aberto.',
+    agente: 'Síntese',
+    log: 'Montei o rascunho no seu modelo. Não achei o exame psíquico atual, então deixei em aberto.',
   },
   {
     status: ['faltam 2 itens', 'risk'],
-    agente: 'Fiscal',
-    log: 'Antes de assinar: preencher a finalidade e confirmar a palavra ilegível.',
+    agente: 'Revisão',
+    log: 'Antes de assinar: preencher o exame psíquico e confirmar a palavra ilegível.',
   },
   {
     info: 'Paciente Exemplo · concluído',
     status: ['assinado por você', 'ok'],
     agente: 'Você',
-    log: 'Preencheu a finalidade, conferiu a palavra e assinou. O relatório foi guardado na sua nuvem e já serve de base pro próximo.',
+    log: 'Preencheu o exame psíquico, conferiu a palavra e assinou. O relatório foi guardado na sua nuvem e já serve de base pro próximo.',
   },
 ];
 
@@ -78,7 +78,7 @@ function nextStep() {
       </div>`).join('');
   }
   if (stepIndex === steps.length) {
-    rascunhoEl.lastElementChild.innerHTML = '<strong>Finalidade</strong><p>Continuidade do acompanhamento.</p><small>preenchido por você</small>';
+    rascunhoEl.lastElementChild.innerHTML = '<strong>Exame psíquico</strong><p>Orientação preservada, humor estável, pensamento organizado.</p><small>preenchido por você</small>';
     nextBtn.disabled = true;
   }
   logEl.insertAdjacentHTML('afterbegin', `<p><b>${s.agente}:</b> ${s.log}</p>`);

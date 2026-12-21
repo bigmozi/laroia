@@ -1,6 +1,6 @@
 # laroia
 
-Site da LARÔ.IA para psiquiatria (laroia.vercel.app), com um foco só: relatório escrito à mão, relatório antigo perdido e falta de padrão.
+Site da LARÔ.IA para psiquiatria (psiquiatria.laro.ia.br), com um foco só: relatório escrito à mão, relatório antigo perdido e falta de padrão.
 
 ## Páginas
 

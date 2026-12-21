@@ -372,12 +372,12 @@ h1, h2, h3 { text-wrap: balance; }
 .graph [data-id="nuvem"] { --x: 12%; --y: 30%; }
 .graph [data-id="relatorio"] { --x: 50%; --y: 87%; }
 .graph [data-id="rotina"] { --x: 88%; --y: 46%; }
-.graph [data-id="arquivista"] { --x: 5%; --y: 55%; }
-.graph [data-id="copista"] { --x: 10%; --y: 75%; }
-.graph [data-id="memorialista"] { --x: 30%; --y: 93%; }
-.graph [data-id="fiscal"] { --x: 70%; --y: 93%; }
-.graph [data-id="escrivao"] { --x: 95%; --y: 66%; }
-.graph [data-id="apontador"] { --x: 84%; --y: 85%; }
+.graph [data-id="memoria"] { --x: 5%; --y: 55%; }
+.graph [data-id="transcricao"] { --x: 10%; --y: 75%; }
+.graph [data-id="sintese"] { --x: 30%; --y: 93%; }
+.graph [data-id="revisao"] { --x: 70%; --y: 93%; }
+.graph [data-id="evolucao"] { --x: 95%; --y: 66%; }
+.graph [data-id="retorno"] { --x: 84%; --y: 85%; }
 
 /* Celular: a tela é estreita demais para o texto deixar faixa lateral livre, então o grafo
    deixa de disputar atenção e vira textura de fundo — nós pequenos, sem rótulo e bem apagados.
@@ -393,12 +393,12 @@ h1, h2, h3 { text-wrap: balance; }
   .graph [data-id="nuvem"] { --x: 9%; --y: 34%; }
   .graph [data-id="relatorio"] { --x: 50%; --y: 84%; }
   .graph [data-id="rotina"] { --x: 91%; --y: 44%; }
-  .graph [data-id="arquivista"] { --x: 5%; --y: 58%; }
-  .graph [data-id="copista"] { --x: 14%; --y: 78%; }
-  .graph [data-id="memorialista"] { --x: 36%; --y: 96%; }
-  .graph [data-id="fiscal"] { --x: 64%; --y: 96%; }
-  .graph [data-id="escrivao"] { --x: 95%; --y: 66%; }
-  .graph [data-id="apontador"] { --x: 82%; --y: 86%; }
+  .graph [data-id="memoria"] { --x: 5%; --y: 58%; }
+  .graph [data-id="transcricao"] { --x: 14%; --y: 78%; }
+  .graph [data-id="sintese"] { --x: 36%; --y: 96%; }
+  .graph [data-id="revisao"] { --x: 64%; --y: 96%; }
+  .graph [data-id="evolucao"] { --x: 95%; --y: 66%; }
+  .graph [data-id="retorno"] { --x: 82%; --y: 86%; }
 }
 
 /* ── PROBLEMA (acordeão em checklist) ──────────────────────────── */
@@ -552,6 +552,7 @@ h1, h2, h3 { text-wrap: balance; }
 .try__part strong { font-family: var(--font-display); }
 .try__part p { color: var(--color-text-secondary); line-height: var(--leading-relaxed); }
 .try__part small { color: var(--color-text-tertiary); font-size: var(--text-xs); }
+.try__part ul { padding-left: var(--space-5); list-style: disc; color: var(--color-text-secondary); line-height: var(--leading-relaxed); }
 .try__part--gap { padding: var(--space-4); border-radius: var(--radius-card-sm); background: var(--color-status-warn-soft); }
 .try__part--gap p { color: var(--color-status-warn); font-weight: var(--weight-medium); }
 .try__part--gap small { color: var(--color-text-secondary); }
