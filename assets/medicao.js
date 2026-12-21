@@ -2,6 +2,7 @@
    Sem GA_ID nada é carregado. Conta só o clique e em que parte da página foi,
    nunca o que a pessoa digita. */
 
+// Ao preencher, trocar em privacidade.html a frase "Não usamos cookies" por uma que cite o Google Analytics.
 const GA_ID = ''; // formato G-XXXXXXXXXX
 
 if (/^G-[A-Z0-9]+$/.test(GA_ID)) {
