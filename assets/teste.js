@@ -61,7 +61,7 @@ testeForm.addEventListener('submit', (e) => {
   const faltam = ORDEM.filter((t) => !achados[t]).length;
   const prontas = ORDEM.length - faltam;
   document.getElementById('teste-status').textContent = faltam
-    ? `${prontas} de ${ORDEM.length} partes prontas. ${faltam === 1 ? 'Falta 1' : `Faltam ${faltam}`} pra você completar.`
+    ? `${prontas} de ${ORDEM.length} partes prontas sozinhas. ${faltam === 1 ? 'Falta 1' : `Faltam ${faltam}`} pra você completar.`
     : `${prontas} de ${ORDEM.length} partes prontas. Agora é revisar e assinar.`;
   document.getElementById('teste-cta').hidden = false;
   if (window.matchMedia('(max-width: 859px)').matches) document.querySelector('.try__out').scrollIntoView();

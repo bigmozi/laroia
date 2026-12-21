@@ -56,14 +56,13 @@
       </a>
       <div class="nav__links">
         <a href="#como-funciona">Como funciona</a>
-        <a href="#privacidade">Privacidade</a>
-        <a href="#testar">Teste</a>
-        <a href="#investimento">Investimento</a>
+        <a href="#diferenca">Diferença do ChatGPT</a>
+        <a href="#investimento">Preço</a>
         <a href="#faq">Dúvidas</a>
       </div>
       <div class="nav__actions">
         <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Quero%20conhecer%20a%20IA%20da%20LAR%C3%94.IA%20para%20psiquiatria." target="_blank" rel="noopener" class="btn btn--ghost nav__wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.4-4.3a8.5 8.5 0 1 1 15.6-4.6Z"/><path d="M9 8.7c.2-.4.5-.6.9-.6h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.5 1 1.2 1.7 2.1 2.1l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.4c0 .4-.2.7-.6.9-.6.3-1.4.4-2.3 0-1.9-.8-3.4-2.3-4.2-4.2-.4-.9-.3-1.7.1-2.2Z"/></svg>WhatsApp</a>
-        <a href="#testar" class="btn btn--primary nav__cta">Testar agora</a>
+        <a href="#testar" class="btn btn--primary nav__cta">Ver funcionando</a>
       </div>
     </div>
   </nav>
@@ -92,16 +91,16 @@
       </div>
 
       <div class="container hero__content">
-        <p class="hero__eyebrow reveal">Para psiquiatras</p>
+        <p class="hero__eyebrow reveal">Para psiquiatras que escrevem relatório</p>
         <h1 class="hero__display reveal">
-          <span class="hero__line">Encontre, revise</span>
-          <span class="hero__line">e assine o relatório</span>
-          <span class="hero__line hero__line--bright">sem começar do zero.</span>
+          <span class="hero__line">A IA rascunha</span>
+          <span class="hero__line">o seu relatório.</span>
+          <span class="hero__line hero__line--bright">Você revisa e assina.</span>
         </h1>
-        <p class="hero__lead reveal reveal--d1">Uma IA só do seu consultório, que conhece o seu jeito de escrever. O rascunho chega pronto. A decisão clínica continua sua.</p>
+        <p class="hero__lead reveal reveal--d1">Já usa o ChatGPT? Aqui você não explica tudo de novo a cada conversa, nem sai procurando o relatório antigo.</p>
         <div class="hero__ctas reveal reveal--d2">
-          <a href="#testar" class="btn btn--primary">Testar agora, sem cadastro</a>
-          <a href="#como-funciona" class="hero__alt">Ver como funciona <span aria-hidden="true">↓</span></a>
+          <a href="#testar" class="btn btn--primary">Ver funcionando agora</a>
+          <span class="hero__alt">Leva 1 minuto, sem cadastro</span>
         </div>
       </div>
 
@@ -167,7 +166,7 @@
           </article>
         </div>
 
-        <p class="closing-line reveal">Dá pra sentir a diferença agora. <a href="#testar" class="text-accent">Teste em um minuto →</a></p>
+        <p class="closing-line reveal">Agora veja como seria sem isso. <a href="#testar" class="text-accent">Ver funcionando →</a></p>
       </div>
     </section>
 
@@ -175,14 +174,14 @@
     <section id="testar" class="section section--alt">
       <div class="container">
         <div class="section__head">
-          <h2 class="h2 reveal">Teste agora: anotação solta entra, <span class="text-highlight">rascunho sai.</span></h2>
-          <p class="lead reveal">As anotações abaixo são de um paciente inventado. Clique em montar e elas entram na ordem de um relatório psiquiátrico. O que falta vira lacuna, nunca invenção.</p>
+          <h2 class="h2 reveal">Clique e veja as anotações <span class="text-highlight">virarem relatório.</span></h2>
+          <p class="lead reveal">Já deixamos um exemplo pronto, de um paciente inventado. É só clicar no botão “Montar o relatório”.</p>
         </div>
 
         <div class="try reveal">
           <form id="teste-form" class="try__in form">
             <div>
-              <label for="teste-notas">Anotações da consulta</label>
+              <label for="teste-notas">Suas anotações da consulta (exemplo)</label>
               <textarea id="teste-notas" rows="13" spellcheck="false">paciente exemplo, 41 anos
 em acompanhamento desde março de 2023
 chegou com insônia, tristeza e falta de energia
@@ -192,66 +191,73 @@ hidroxizina 25 mg à noite, suspensa
 na última consulta refere dormir melhor e voltou a trabalhar
 manter acompanhamento, retorno em 30 dias</textarea>
             </div>
-            <button type="submit" class="btn btn--primary btn--block">Montar rascunho</button>
-            <p class="note">Não cole dado de paciente real. O teste roda só no seu navegador e nada é enviado.</p>
+            <button type="submit" class="btn btn--primary btn--block">Montar o relatório</button>
+            <p class="note">Quer escrever as suas? Pode, só não use dados de paciente real. Nada do que você digitar é enviado.</p>
           </form>
 
           <div class="try__out">
-            <p id="teste-status" class="try__status" role="status">O rascunho aparece aqui.</p>
+            <p id="teste-status" class="try__status" role="status">O relatório aparece aqui.</p>
             <div id="teste-rascunho" class="try__draft"></div>
             <div id="teste-cta" class="try__cta" hidden>
-              <p>Isso foi com um modelo qualquer. Imagine com o seu.</p>
-              <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Fiz%20o%20teste%20na%20p%C3%A1gina%20e%20quero%20testar%20a%20LAR%C3%94.IA%20com%20o%20meu%20modelo%20de%20relat%C3%B3rio." target="_blank" rel="noopener" class="btn btn--primary">Quero testar com o meu modelo <span aria-hidden="true">→</span></a>
+              <p>Agora imagine com os seus relatórios e o seu jeito de escrever.</p>
+              <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Fiz%20o%20teste%20na%20p%C3%A1gina%20e%20quero%20ver%20a%20LAR%C3%94.IA%20com%20os%20meus%20relat%C3%B3rios.%20Como%20come%C3%A7o%3F" target="_blank" rel="noopener" class="btn btn--primary">Quero com os meus relatórios <span aria-hidden="true">→</span></a>
+              <p class="cta-hint">Abre o WhatsApp com a mensagem pronta. É só enviar.</p>
             </div>
           </div>
         </div>
-        <p class="note try__note reveal">Esta é só uma amostra, feita com regras simples. A versão do seu consultório trabalha com o seu modelo e o seu histórico. <a href="demonstrativo_relatorio.html" class="text-accent">Ver a simulação, do pedido à assinatura →</a></p>
+        <p class="note try__note reveal">Esta é só uma amostra, feita com regras simples. A do seu consultório usa IA de verdade, com o seu jeito de escrever e os seus relatórios antigos. <a href="demonstrativo_relatorio.html" class="text-accent">Ver a simulação, do pedido à assinatura →</a></p>
       </div>
     </section>
 
     <section id="como-funciona" class="section">
       <div class="container">
         <div class="section__head">
-          <h2 class="h2 reveal">Você manda o modelo. <span class="text-highlight">O resto é com a gente.</span></h2>
+          <h2 class="h2 reveal">Começar é simples. <span class="text-highlight">A parte técnica é com a gente.</span></h2>
         </div>
         <ol class="steps reveal">
           <li class="steps__item">
             <span class="steps__num">1</span>
             <p class="steps__title">Você chama no WhatsApp</p>
-            <p class="steps__text">E manda o seu modelo de relatório em branco, sem dado de paciente.</p>
+            <p class="steps__text">Conta como você faz os relatórios hoje. Não precisa entender de tecnologia.</p>
           </li>
           <li class="steps__item">
             <span class="steps__num">2</span>
             <p class="steps__title">A gente prepara tudo</p>
-            <p class="steps__text">Sob medida pro seu consultório e pro seu jeito de escrever.</p>
+            <p class="steps__text">Do jeito que você escreve, e te ensinamos a usar. O treinamento é grátis.</p>
           </li>
           <li class="steps__item steps__item--final">
             <span class="steps__num">3</span>
             <p class="steps__title">Você pede, revisa e assina</p>
-            <p class="steps__text">O próximo relatório já não começa do zero.</p>
+            <p class="steps__text">“Atualiza o relatório da paciente tal.” O rascunho aparece, você confere e assina.</p>
           </li>
         </ol>
+        <div class="next-step reveal">
+          <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Quero%20a%20LAR%C3%94.IA%20no%20meu%20consult%C3%B3rio%20de%20psiquiatria.%20Como%20come%C3%A7o%3F" target="_blank" rel="noopener" class="btn btn--primary">Começar pelo WhatsApp <span aria-hidden="true">→</span></a>
+          <p class="cta-hint">Abre o WhatsApp com a mensagem pronta. É só enviar.</p>
+        </div>
       </div>
     </section>
 
-    <section id="privacidade" class="section section--alt">
+    <section id="diferenca" class="section section--alt">
       <div class="container">
         <div class="section__head">
-          <h2 class="h2 reveal">O que é do seu paciente <span class="text-highlight">fica com você.</span></h2>
-          <p class="lead reveal">Relatório psiquiátrico é das coisas mais íntimas que existem sobre alguém. A LARÔ.IA foi pensada a partir disso.</p>
+          <h2 class="h2 reveal">“Mas eu já uso o ChatGPT.” <span class="text-highlight">Ótimo, metade você já sabe.</span></h2>
+          <p class="lead reveal">Você continua pedindo com as suas palavras. O que sai é o trabalho manual em volta.</p>
         </div>
         <div class="compare reveal">
           <div class="compare__col">
-            <p class="compare__head">IA genérica</p>
-            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>Você cola o texto do paciente numa conversa, com nome e tudo</p>
-            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>Explica o seu modelo de novo a cada relatório</p>
-            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>Ela não sabe o que você escreveu da última vez</p>
+            <p class="compare__head">Você, com o ChatGPT</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>Procura o relatório antigo, copia e cola</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>Explica de novo como quer o texto</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>Arruma o formato no final</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>Precisa lembrar de tirar o nome do paciente</p>
           </div>
           <div class="compare__col compare__col--after">
-            <p class="compare__head">LARÔ.IA</p>
-            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Os arquivos ficam num espaço só do seu consultório, com acesso que você controla</p>
-            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Já conhece o seu modelo e o seu jeito de escrever</p>
-            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Parte do último relatório daquele paciente</p>
+            <p class="compare__head">Você, com a LARÔ.IA</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Pede pelo nome do paciente e ela parte do último relatório</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Ela já conhece o seu jeito de escrever</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>O texto já sai no seu formato</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Os arquivos ficam num espaço só do seu consultório, e a IA recebe o texto sem o nome do paciente</p>
           </div>
         </div>
       </div>
@@ -261,8 +267,8 @@ manter acompanhamento, retorno em 30 dias</textarea>
       <div class="container">
         <div class="agents__top">
         <div class="section__head">
-          <h2 class="h2 reveal">Seis agentes, um assunto só: o relatório.</h2>
-          <p class="lead reveal">Trabalham juntos nos bastidores. Quem decide e assina é você.</p>
+          <h2 class="h2 reveal">Seis ajudantes de IA cuidando do seu relatório.</h2>
+          <p class="lead reveal">Cada um faz uma parte, nos bastidores. Você só pede, confere e assina.</p>
         </div>
         </div>
 
@@ -349,7 +355,7 @@ manter acompanhamento, retorno em 30 dias</textarea>
       <div class="container">
         <div class="section__head">
           <h2 class="h2 reveal">Quanto tempo o relatório tira de você</h2>
-          <p class="lead reveal">Os números abaixo são só um ponto de partida. Arraste até ficar parecido com a sua rotina.</p>
+          <p class="lead reveal">Arraste as bolinhas até ficar parecido com a sua rotina. A conta aparece na hora.</p>
         </div>
         <div class="calc reveal">
           <form id="calculadora-form" class="calc__inputs">
@@ -398,7 +404,7 @@ manter acompanhamento, retorno em 30 dias</textarea>
                 <p class="stat__label">por mês só procurando arquivo</p>
               </div>
             </div>
-            <a href="#testar" class="btn btn--primary btn--block">Testar agora <span aria-hidden="true">→</span></a>
+            <a href="#investimento" class="btn btn--primary btn--block">Ver quanto custa resolver <span aria-hidden="true">→</span></a>
             <p class="note">A conta usa só os números que você colocou. Quanto desse tempo volta depende da sua rotina: ainda não temos medição validada em psiquiatria.</p>
           </div>
         </div>
@@ -408,35 +414,35 @@ manter acompanhamento, retorno em 30 dias</textarea>
     <section id="investimento" class="section">
       <div class="container">
         <div class="section__head section__head--center">
-          <h2 class="h2 reveal">Quanto vale não escrever o mesmo relatório de novo?</h2>
+          <h2 class="h2 reveal">Quanto custa</h2>
         </div>
-        <p class="anchor reveal">Pela sua conta na calculadora, os relatórios já tomam <strong id="anchor-value">R$&nbsp;3.000</strong> por mês da sua hora. Use esse número como régua pra ler os valores abaixo.</p>
+        <p class="anchor reveal">Pela conta acima, os relatórios já custam <strong id="anchor-value">R$&nbsp;3.000</strong> por mês do seu tempo.</p>
 
         <div class="pricing reveal">
           <div class="price-card">
-            <span class="price-card__flag">Primeiro passo</span>
-            <p class="label-sm">Implementação</p>
-            <p class="price-card__title">Sua IA funcionando no consultório</p>
+            <p class="label-sm">A LARÔ.IA completa</p>
+            <p class="price-card__title">Funcionando no seu consultório</p>
             <div class="price-grid">
               <div class="price-box" data-price="2296">
-                <p class="label-sm">Desenvolvimento sob medida</p>
+                <p class="label-sm">Pra montar a sua</p>
                 <p class="price-box__value"><span class="price-box__from">A partir de</span> R$&nbsp;2.296</p>
                 <p class="price-box__ref" id="price-dev-ref">Menos de um mês do que os relatórios tomam hoje.</p>
               </div>
               <div class="price-box">
-                <p class="label-sm">Mensalidade</p>
+                <p class="label-sm">Pra usar, por mês</p>
                 <p class="price-box__value"><span class="price-box__from">A partir de</span> R$&nbsp;397</p>
                 <p class="price-box__ref">Seu espaço privado, cópia de segurança e suporte.</p>
               </div>
               <div class="price-box">
-                <p class="label-sm">Treinamento</p>
+                <p class="label-sm">Pra aprender a usar</p>
                 <p class="price-box__value">Grátis</p>
               </div>
             </div>
-            <p class="note">Varia com o volume de arquivos e a complexidade. Você recebe o valor fechado antes de contratar.</p>
+            <p class="note">O valor depende de quantos relatórios você tem. Você recebe o preço fechado antes de decidir.</p>
             <div class="price-card__actions">
-              <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Fiz%20o%20teste%20na%20p%C3%A1gina%20e%20quero%20testar%20a%20LAR%C3%94.IA%20com%20o%20meu%20modelo%20de%20relat%C3%B3rio." target="_blank" rel="noopener" class="btn btn--primary">Quero testar no meu consultório <span aria-hidden="true">→</span></a>
-              <a href="diagnostico.html" class="price-card__secondary">Prefiro conversar antes →</a>
+              <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Quero%20a%20LAR%C3%94.IA%20no%20meu%20consult%C3%B3rio%20de%20psiquiatria.%20Como%20come%C3%A7o%3F" target="_blank" rel="noopener" class="btn btn--primary">Chamar no WhatsApp <span aria-hidden="true">→</span></a>
+              <p class="cta-hint">Abre o WhatsApp com a mensagem pronta. É só enviar.</p>
+              <a href="diagnostico.html" class="price-card__secondary">Prefiro marcar uma conversa grátis →</a>
             </div>
           </div>
 
@@ -444,9 +450,9 @@ manter acompanhamento, retorno em 30 dias</textarea>
             <p class="label-sm">O que muda pra você</p>
             <p class="deliverables__title">Tudo pronto pra usar.</p>
             <ul>
-              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">Uma IA só pro seu consultório</p><p>Configurada com o seu modelo e o seu jeito de escrever.</p></div></li>
-              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">O seu histórico organizado</p><p>Os relatórios que você já tem, fáceis de achar.</p></div></li>
-              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">Gente de verdade do outro lado</p><p>Suporte incluído na mensalidade.</p></div></li>
+              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">Uma IA só pro seu consultório</p><p>Do seu jeito de escrever, no formato que você já usa.</p></div></li>
+              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">Os seus relatórios organizados</p><p>Os que você já tem, fáceis de achar.</p></div></li>
+              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">Gente de verdade do outro lado</p><p>Travou, é só chamar. O suporte está na mensalidade.</p></div></li>
             </ul>
           </div>
         </div>
@@ -458,8 +464,12 @@ manter acompanhamento, retorno em 30 dias</textarea>
         <h2 class="faq__title reveal">Perguntas que<br>sempre<br><span class="text-accent">aparecem.</span></h2>
         <div class="reveal">
           <div class="faq__item">
+            <button type="button" class="faq__q" aria-expanded="false">Não entendo de tecnologia. Vou conseguir usar?<span class="toggle" aria-hidden="true">+</span></button>
+            <div class="faq__a"><p>Se você usa o ChatGPT, consegue. É pedir e conferir. A gente monta, ensina e fica por perto pra ajudar.</p></div>
+          </div>
+          <div class="faq__item">
             <button type="button" class="faq__q" aria-expanded="false">Onde ficam os dados dos meus pacientes?<span class="toggle" aria-hidden="true">+</span></button>
-            <div class="faq__a"><p>Num espaço privado, só do seu consultório, com acesso que você controla. Pra escrever, usamos um modelo de IA contratado, que recebe o texto clínico sem nome nem documentos do paciente. O que ele recebe e guarda fica combinado com você por escrito antes de começar.</p></div>
+            <div class="faq__a"><p>Num espaço privado, só do seu consultório, com acesso que você controla. Pra escrever, usamos uma IA contratada, do mesmo tipo do ChatGPT, que recebe o texto clínico sem nome nem documentos do paciente. O que ela recebe e guarda fica combinado com você por escrito antes de começar.</p></div>
           </div>
           <div class="faq__item">
             <button type="button" class="faq__q" aria-expanded="false">A IA assina ou decide alguma coisa?<span class="toggle" aria-hidden="true">+</span></button>
@@ -478,7 +488,7 @@ manter acompanhamento, retorno em 30 dias</textarea>
             <div class="faq__a"><p>Não. O sistema que você usa continua igual.</p></div>
           </div>
           <div class="faq__item">
-            <button type="button" class="faq__q" aria-expanded="false">Como sei quanto fica no meu caso?<span class="toggle" aria-hidden="true">+</span></button>
+            <button type="button" class="faq__q" aria-expanded="false">Como sei quanto fica pra mim?<span class="toggle" aria-hidden="true">+</span></button>
             <div class="faq__a"><p>Você chama no WhatsApp, conta como é a sua rotina e recebe o valor fechado antes de contratar.</p></div>
           </div>
         </div>
@@ -499,10 +509,10 @@ manter acompanhamento, retorno em 30 dias</textarea>
       <div class="container">
         <svg class="logo logo--simbolo cta-final__mark reveal" aria-hidden="true"><use href="#laroia-simbolo"/></svg>
         <h2 class="cta-final__title reveal">O próximo relatório <span class="text-highlight">não precisa começar do zero.</span></h2>
-        <p class="reveal">Mande o seu modelo em branco pelo WhatsApp e veja como fica no seu consultório.</p>
+        <p class="reveal">Mande um oi no WhatsApp e conte como você faz hoje. A gente mostra como fica.</p>
         <div class="hero__ctas reveal reveal--d1">
-          <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Fiz%20o%20teste%20na%20p%C3%A1gina%20e%20quero%20testar%20a%20LAR%C3%94.IA%20com%20o%20meu%20modelo%20de%20relat%C3%B3rio." target="_blank" rel="noopener" class="btn btn--primary">Quero testar no meu consultório <span aria-hidden="true">→</span></a>
-          <a href="#testar" class="btn btn--ghost">Refazer o teste</a>
+          <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Quero%20a%20LAR%C3%94.IA%20no%20meu%20consult%C3%B3rio%20de%20psiquiatria.%20Como%20come%C3%A7o%3F" target="_blank" rel="noopener" class="btn btn--primary">Chamar no WhatsApp <span aria-hidden="true">→</span></a>
+          <a href="#testar" class="btn btn--ghost">Ver o exemplo de novo</a>
         </div>
       </div>
     </section>
@@ -524,9 +534,9 @@ manter acompanhamento, retorno em 30 dias</textarea>
           <p class="footer__title">Soluções</p>
           <ul class="footer__list">
             <li><a href="#como-funciona">Como funciona</a></li>
-            <li><a href="#privacidade">Privacidade</a></li>
-            <li><a href="#solucoes">Os seis agentes</a></li>
-            <li><a href="#testar">Teste na página</a></li>
+            <li><a href="#diferenca">Diferença do ChatGPT</a></li>
+            <li><a href="#solucoes">Os seis ajudantes</a></li>
+            <li><a href="#testar">Exemplo na página</a></li>
             <li><a href="demonstrativo_relatorio.html">Simulação</a></li>
           </ul>
         </div>
