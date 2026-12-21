@@ -8,6 +8,7 @@ Site da LARÔ.IA para psiquiatria (psiquiatria.laro.ia.br), com um foco só: rel
 - `diagnostico.html`: formulário do diagnóstico gratuito, que abre o WhatsApp com a mensagem pronta. Aceita `?agente=Nome`.
 - `demonstrativo_relatorio.html`: simulação de um relatório, com dados fictícios. Avança ao marcar cada etapa.
 - `privacidade.html`: privacidade em linguagem simples. Atualizar se entrar medição de acesso ou mudar o que a IA recebe.
+- `assets/medicao.js`: Google Analytics 4. Só funciona com o `GA_ID` preenchido.
 - `assets/teste.js`: o teste da home. Regras por palavra-chave, sem IA e sem rede.
 
 ## Como é feito
