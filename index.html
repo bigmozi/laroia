@@ -1,440 +1,843 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Larô.IA: você virou secretário do seu próprio convênio.</title>
-  <meta name="description" content="Diagnóstico gratuito, treinamento e desenvolvimento sob medida de IA para psiquiatria, neurologia e centros de terapia ABA." />
-  <meta property="og:title" content="Larô.IA" />
-  <meta property="og:description" content="Diagnóstico grátis. Treinamento aplicado. Sistema desenvolvido sob medida." />
+  <title>LARÔ.IA · IA privada para relatórios de psiquiatria</title>
+  <meta name="description" content="Uma IA privada, numa nuvem só do seu consultório. Encontra o relatório antigo, monta o rascunho no seu padrão e você revisa e assina." />
+  <meta name="theme-color" content="#0b0b0b" />
+  <meta property="og:title" content="LARÔ.IA · IA privada para psiquiatria" />
+  <meta property="og:description" content="Seus relatórios guardados numa nuvem só sua, e o próximo rascunho já no seu padrão. Você revisa e assina." />
   <meta property="og:locale" content="pt_BR" />
+  <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            surface: { base: '#0a0a0a', raised: '#111111', overlay: '#161616' },
-            border:  { subtle: '#1e1e1e', default: '#2a2a2a' },
-            text:    { primary: '#ffffff', secondary: '#888888', tertiary: '#555555' },
-            brand:   { accent: '#e8622c', 'accent-h': '#cf5323' },
-          },
-          fontFamily: {
-            display: ['"Sora"', 'sans-serif'],
-            body:    ['"Inter"', 'sans-serif'],
-          },
-          borderRadius: { card: '18px', 'card-sm': '10px', pill: '100px' },
-        },
-      },
-    }
-  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/BDOGrotesk-VF.woff2" as="font" type="font/woff2" crossorigin>
 
-  <style>
-    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-    .reveal-delay-1 { transition-delay: .06s; }
-    .reveal-delay-2 { transition-delay: .12s; }
-    #nav.scrolled { border-color: #1e1e1e; }
-
-    .problema-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
-    .problema-item.open .problema-a { max-height: 240px; }
-    .problema-toggle { transition: transform .25s ease; cursor: pointer; }
-    .problema-item.open .problema-toggle { transform: rotate(45deg); }
-  </style>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 
-<body class="font-body bg-surface-base text-text-primary text-lg leading-relaxed antialiased overflow-x-hidden">
+<body>
+
+  <!-- Marca LARÔ.IA: o desenho mora aqui, a cor vem do CSS (--color-logo). Tridente simétrico, sem a haste de baixo. -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="laroia-simbolo" viewBox="409.3 150.5 256 309.5">
+      <path d="M417.2,254.6l21,11.2,1.3,2.4.2,93.2c1.6,17.6,23,15.8,25,.8.9-6.6-1.4-13.5-3.6-19.6s-4.1-7.7-5-10.6.2-1.7,1.3-1.3,11.1,12.4,12.5,14.3c11.5,14.7,18.8,28.4,19.9,47.4.3,4.5,1.1,24.1-2.6,26s-2.3.7-3.5,0l-64.4-64.3c-.6-.9-2.1-4-2.1-4.8v-94.6Z"/>
+      <path transform="matrix(-1 0 0 1 1074.6 0)" d="M417.2,254.6l21,11.2,1.3,2.4.2,93.2c1.6,17.6,23,15.8,25,.8.9-6.6-1.4-13.5-3.6-19.6s-4.1-7.7-5-10.6.2-1.7,1.3-1.3,11.1,12.4,12.5,14.3c11.5,14.7,18.8,28.4,19.9,47.4.3,4.5,1.1,24.1-2.6,26s-2.3.7-3.5,0l-64.4-64.3c-.6-.9-2.1-4-2.1-4.8v-94.6Z"/>
+      <path d="M520.1,430V377.5C520.1,375.5 520.9,373.6 521,371.5C522.4,319.8 524.6,266.7 529.6,215.1C531.1,199.5 532.8,181.1 535.7,165.9C536.4,162.4 536.9,160.2 537.3,158.5C537.7,160.2 538.2,162.4 538.9,165.9C541.8,181.1 543.5,199.5 545,215.1C550,266.7 552.2,319.8 553.6,371.5C553.7,373.6 554.5,375.5 554.5,377.5V430L537.3,452Z"/>
+    </symbol>
+    <symbol id="laroia-wordmark" viewBox="45 572 1000 233">
+      <path d="M491.1,627.7c49.7,5.3,60.1,64.7,14.8,84.8l-17.9,5c3.2.6,7.9,2.6,10.7,4.5,12.7,8.7,25.2,38.3,35.3,52s11.1,12.6,18,17.9c-20.6,6.4-42,4.7-60.4-6.5s-32.1-38.8-47-60.1c-2.2-3.2-5.6-6.2-7.5-8.9s-1.2-.9-.8-2.2c27.3,2,50.8-21.8,42.1-49.4-5.8-18.3-24-25.2-41.7-25.8-2.6,0-4.8,1.8-7.3,0-.7.7,4.3,6.2,4.3,8.2v146.4h-53.6v-165.9h111Z"/>
+      <path d="M1034,793.6h-187.5v-18.6c0-2.6,2-9.7,2.8-12.7,8.7-32.7,33.9-55.6,61.9-72.4,3.2,5.2-1.9,7.8-4.5,12.4-13.3,23.9-10.6,54.3,10.1,73.2,17.6,16,52.3,16.1,45.8-14.7l-57.4-133.1h63.5l65.2,165.9Z"/>
+      <path d="M309.2,627.7l66.5,165.9h-174.5c-6.4-41.7,17.7-82.2,53.1-102.8,3.3,4.2-1.7,8.7-3.4,13-9,23.2-6.5,53.7,12.1,71.7,17.5,16.9,51.4,15.2,39.1-15.8l-55.9-131.9h63.1Z"/>
+      <path d="M112.3,627.7v144.7c0,2.8-2.4,7-4.3,9.1h13.4c3.6,0,15.6-4,19.4-5.6,18.6-7.6,32.4-22.4,46.7-35.8v53.6H57v-165.9h55.3Z"/>
+      <rect x="780" y="627.7" width="53.6" height="165.9"/>
+      <path d="M636.6,794.4c13.9-10.4,19.3-26.7,23.1-43,7.2-31.4,6.9-74-6.2-103.8-3.6-8.2-8.8-17.3-16.8-21.6-.2-1.4,1.2-.8,2.1-.8,27.6-1.6,58.3,20.5,70.6,44.3,28.5,55.3-9.5,125-72.7,125Z"/>
+      <path d="M632.3,625.1l-6.5,4.3c-22.1,28.5-25.2,74.5-20.1,109.2s8.9,43.6,25.8,55.4c-32.6,1.6-64.2-22-76-51.8-21.8-55.1,16.7-117.5,76.9-117.1Z"/>
+      <path d="M736.6,754.1c30.3-5.2,33,41.4,3.2,41.1s-26.2-37.1-3.2-41.1Z"/>
+      <path d="M667.7,608.7l-11.2-.5-22.1-14.8-23.7,14.9-10.4.4,24.2-29.8c4-.3,18.8-1.5,21.1.4l22,29.4Z"/>
+    </symbol>
+  </svg>
 
   <!-- NAV -->
-  <nav id="nav"
-    class="fixed top-0 inset-x-0 z-[200] flex justify-between items-center
-           px-4 sm:px-6 md:px-8 h-[60px]
-           bg-black/[.8] backdrop-blur-[16px]
-           border-b border-transparent transition-[border-color] duration-300">
-    <a href="#" class="font-display font-extrabold text-sm md:text-base tracking-[0.1em] uppercase no-underline text-text-primary">
-      Larô<span class="text-brand-accent">.</span>ia
-    </a>
-    <a href="#cta"
-       class="font-display font-bold text-[0.65rem] sm:text-[0.78rem] tracking-[0.12em] uppercase no-underline
-              bg-brand-accent text-surface-base px-4 sm:px-5 py-2.5 rounded-pill
-              hover:bg-brand-accent-h transition-colors duration-200 whitespace-nowrap">
-      WhatsApp: (00) 00000-0000
-    </a>
+  <nav id="nav" class="nav" aria-label="Principal">
+    <div class="container nav__inner">
+      <a href="#" class="nav__brand" aria-label="LARÔ.IA Soluções em IA, início">
+        <span class="nav__brand-mark">
+          <svg class="logo logo--simbolo" aria-hidden="true"><use href="#laroia-simbolo"/></svg>
+          <svg class="logo logo--wordmark" role="img" aria-label="LARÔ.IA"><use href="#laroia-wordmark"/></svg>
+        </span>
+        <span class="nav__tag">Soluções<br>em IA</span>
+      </a>
+      <div class="nav__links">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#sua-nuvem">Sua nuvem</a>
+        <a href="#demonstrativo">Demonstrativo</a>
+        <a href="#investimento">Investimento</a>
+        <a href="#faq">Dúvidas</a>
+      </div>
+      <div class="nav__actions">
+        <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Quero%20conhecer%20a%20IA%20privada%20da%20LAR%C3%94.IA%20para%20psiquiatria." target="_blank" rel="noopener" class="btn btn--ghost nav__wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.4-4.3a8.5 8.5 0 1 1 15.6-4.6Z"/><path d="M9 8.7c.2-.4.5-.6.9-.6h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.5 1 1.2 1.7 2.1 2.1l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.4c0 .4-.2.7-.6.9-.6.3-1.4.4-2.3 0-1.9-.8-3.4-2.3-4.2-4.2-.4-.9-.3-1.7.1-2.2Z"/></svg>WhatsApp</a>
+        <a href="diagnostico.html" class="btn btn--primary nav__cta">Diagnóstico gratuito</a>
+      </div>
+    </div>
   </nav>
 
-  <!-- HERO — espelha slide 1 do deck de referência -->
-  <section id="hero" class="min-h-svh px-4 sm:px-6 md:px-12 pt-24 pb-16 flex flex-col justify-center max-w-[1100px]">
-    <p class="font-display font-bold text-[0.72rem] tracking-[0.22em] uppercase text-brand-accent mb-6">Implementação de IA · Psiquiatria · Neurologia · TEA</p>
-    <h1 class="font-display font-extrabold uppercase tracking-[-0.03em] leading-[0.95]
-               text-[clamp(2.4rem,6.5vw,5.5rem)] mb-8">
-      Você virou secretário<br>
-      <span class="text-brand-accent">do seu próprio convênio.</span>
-    </h1>
-    <p class="text-base text-text-secondary leading-[1.7] max-w-[620px] mb-8">
-      Justificativa, autorização, formulário. Tempo de consulta virou tempo de burocracia. A Larô.IA devolve esse tempo pro que importa: o paciente.
-    </p>
-    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 border-t border-border-subtle pt-6 max-w-[640px]">
-      <a href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20fazer%20o%20diagn%C3%B3stico%20gratuito%20da%20Lar%C3%B4.IA" target="_blank" rel="noopener"
-         class="inline-flex items-center justify-center gap-2 bg-brand-accent hover:bg-brand-accent-h
-                text-surface-base font-display font-bold text-[0.95rem] tracking-[0.02em] no-underline
-                px-6 py-4 rounded-pill transition-colors duration-200">
-        WhatsApp: (00) 00000-0000
-      </a>
-      <a href="#cta"
-         class="inline-flex items-center justify-center border border-border-default text-text-secondary
-                font-display font-semibold text-[0.9rem] no-underline px-6 py-4 rounded-pill
-                hover:text-text-primary hover:border-text-secondary transition-colors duration-200">
-        www.laro.ia
-      </a>
-    </div>
-  </section>
+  <main>
 
-  <!-- O PROBLEMA — espelha slide 2 -->
-  <section id="problema" class="px-4 sm:px-6 md:px-12 py-16 md:py-24 border-t border-border-subtle">
-    <p class="font-display font-bold text-[0.72rem] tracking-[0.22em] uppercase text-brand-accent mb-4 reveal">O problema</p>
-    <h2 class="font-display font-extrabold text-[clamp(1.8rem,4vw,3rem)] leading-[1.1] mb-10 md:mb-14 max-w-[760px] reveal">
-      Você se identifica com alguma dessas situações?
-    </h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 reveal">
+    <!-- HERO · grafo dos agentes ao fundo. data-parent é a ligação principal; data-links aparecem no hover.
+         A posição de cada nó fica no style.css; o main.js desenha as linhas e anima. -->
+    <section id="hero" class="hero hero--home">
+      <div class="hero__graph">
+        <div class="graph" aria-hidden="true">
+          <svg class="graph__edges"></svg>
 
-      <div class="problema-item bg-surface-raised rounded-card border border-border-subtle p-6 flex flex-col">
-        <div class="flex items-start justify-between gap-3 mb-3">
-          <p class="font-display font-bold text-[1.05rem] leading-[1.25]">Paciente manda mensagem às 22h pedindo renovação de receita controlada</p>
-          <button type="button" class="problema-toggle shrink-0 w-6 h-6 rounded-full border border-brand-accent text-brand-accent flex items-center justify-center text-[0.8rem] font-bold leading-none" aria-expanded="false">+</button>
+          <span class="graph__node graph__node--anchor" data-id="palavra"></span>
+          <span class="graph__node graph__node--root" data-id="laroia" data-parent="palavra"><svg class="logo logo--simbolo"><use href="#laroia-simbolo"/></svg></span>
+
+          <span class="graph__node graph__node--area" data-id="nuvem" data-parent="laroia"><span class="graph__label">Sua nuvem</span></span>
+          <span class="graph__node graph__node--area" data-id="relatorio" data-parent="laroia"><span class="graph__label">Relatório</span></span>
+          <span class="graph__node graph__node--area" data-id="rotina" data-parent="laroia"><span class="graph__label">Rotina</span></span>
+          <span class="graph__node graph__node--agent" data-id="arquivista" data-parent="nuvem" data-links="relatorio"><span class="graph__label">Arquivista</span></span>
+          <span class="graph__node graph__node--agent" data-id="copista" data-parent="nuvem" data-links="relatorio"><span class="graph__label">Copista</span></span>
+          <span class="graph__node graph__node--agent" data-id="memorialista" data-parent="relatorio" data-links="nuvem"><span class="graph__label">Memorialista</span></span>
+          <span class="graph__node graph__node--agent" data-id="fiscal" data-parent="relatorio" data-links="rotina"><span class="graph__label">Fiscal</span></span>
+          <span class="graph__node graph__node--agent" data-id="escrivao" data-parent="rotina" data-links="nuvem relatorio"><span class="graph__label">Escrivão</span></span>
+          <span class="graph__node graph__node--agent" data-id="apontador" data-parent="rotina" data-links="relatorio"><span class="graph__label">Apontador</span></span>
         </div>
-        <span class="inline-block w-fit px-3 py-1 rounded-pill bg-brand-accent/15 text-brand-accent font-display font-bold text-[0.65rem] tracking-[0.08em] uppercase">Risco alto</span>
-        <div class="problema-a">
-          <div class="border-t border-border-subtle pt-4 mt-4">
-            <p class="font-display font-bold text-[0.65rem] tracking-[0.14em] uppercase text-brand-accent mb-2">Como a Larô.IA resolve</p>
-            <p class="text-[0.88rem] text-text-secondary leading-[1.6]">Triagem automática classifica a urgência real antes de chegar até você. Só o que precisa de decisão clínica passa.</p>
+      </div>
+
+      <div class="container hero__content">
+        <p class="hero__eyebrow reveal">IA privada para psiquiatria</p>
+        <h1 class="hero__display reveal">
+          <span class="hero__line"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>Encontre, <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>revise</span>
+          <span class="hero__line">e <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>assine o relatório</span>
+          <span class="hero__line hero__line--bright">sem começar do zero.</span>
+        </h1>
+        <p class="hero__lead reveal reveal--d1">Uma IA só do seu consultório, numa nuvem só sua. Ela guarda os relatórios antigos e deixa o próximo rascunho pronto, no seu padrão. A decisão clínica continua sua.</p>
+        <div class="hero__ctas reveal reveal--d2">
+          <a href="#como-funciona" class="btn btn--glow">Ver como funciona</a>
+          <a href="diagnostico.html" class="hero__alt">Fazer o diagnóstico gratuito <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="problema" class="section">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow reveal">O problema</p>
+          <h2 class="h2 reveal">Seis cenas que se repetem em consultório de psiquiatria.</h2>
+          <p class="lead reveal">O paciente precisa de um relatório. Você precisa achar o antigo, lembrar o que escreveu e montar tudo outra vez, entre uma consulta e outra ou depois da última.</p>
+        </div>
+        <div class="problem-grid reveal">
+          <article class="problem">
+            <div class="problem__top">
+              <h3 class="problem__title">Paciente pede um relatório atualizado e ninguém acha o antigo</h3>
+              <button type="button" class="toggle" aria-expanded="false" aria-label="Ver como a LARÔ.IA resolve">+</button>
+            </div>
+            <span class="badge badge--risk">Risco alto</span>
+            <div class="problem__answer">
+              <div class="problem__answer-inner">
+                <p class="problem__answer-label">Agente que resolve: o Arquivista</p>
+                <p>Guarda todos os relatórios por paciente e por data. Você pede pelo nome e o último aparece.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="problem">
+            <div class="problem__top">
+              <h3 class="problem__title">O relatório é escrito à mão ou digitado do zero, toda vez</h3>
+              <button type="button" class="toggle" aria-expanded="false" aria-label="Ver como a LARÔ.IA resolve">+</button>
+            </div>
+            <span class="badge badge--risk">Risco alto</span>
+            <div class="problem__answer">
+              <div class="problem__answer-inner">
+                <p class="problem__answer-label">Agente que resolve: o Memorialista</p>
+                <p>Monta o rascunho a partir do seu modelo e do que já está registrado sobre aquele paciente. Você revisa e assina.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="problem">
+            <div class="problem__top">
+              <h3 class="problem__title">Você precisa perguntar ao paciente se ele ainda tem a cópia</h3>
+              <button type="button" class="toggle" aria-expanded="false" aria-label="Ver como a LARÔ.IA resolve">+</button>
+            </div>
+            <span class="badge badge--risk">Risco alto</span>
+            <div class="problem__answer">
+              <div class="problem__answer-inner">
+                <p class="problem__answer-label">Agente que resolve: o Arquivista</p>
+                <p>O histórico passa a morar no consultório. O paciente deixa de ser o arquivo do próprio tratamento.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="problem">
+            <div class="problem__top">
+              <h3 class="problem__title">Cada relatório sai num formato, com informação que falta num e sobra no outro</h3>
+              <button type="button" class="toggle toggle--mid" aria-expanded="false" aria-label="Ver como a LARÔ.IA resolve">+</button>
+            </div>
+            <span class="badge badge--mid">Risco médio</span>
+            <div class="problem__answer">
+              <div class="problem__answer-inner">
+                <p class="problem__answer-label">Agente que resolve: o Fiscal</p>
+                <p>Confere o rascunho com o seu padrão e mostra o que está faltando antes de você assinar.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="problem">
+            <div class="problem__top">
+              <h3 class="problem__title">O histórico está em papel, foto, PDF e mensagem, tudo separado</h3>
+              <button type="button" class="toggle toggle--mid" aria-expanded="false" aria-label="Ver como a LARÔ.IA resolve">+</button>
+            </div>
+            <span class="badge badge--mid">Risco médio</span>
+            <div class="problem__answer">
+              <div class="problem__answer-inner">
+                <p class="problem__answer-label">Agente que resolve: o Copista</p>
+                <p>Lê papel digitalizado, foto e PDF e transforma em texto que dá pra buscar. Trecho ilegível fica marcado pra você conferir.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="problem">
+            <div class="problem__top">
+              <h3 class="problem__title">Já tentou uma IA genérica e teve que explicar tudo de novo a cada conversa</h3>
+              <button type="button" class="toggle toggle--warn" aria-expanded="false" aria-label="Ver como a LARÔ.IA resolve">+</button>
+            </div>
+            <span class="badge badge--warn">Atenção redobrada</span>
+            <div class="problem__answer">
+              <div class="problem__answer-inner">
+                <p class="problem__answer-label">Como a LARÔ.IA resolve</p>
+                <p>A sua IA já conhece o seu modelo, o seu jeito de escrever e os seus arquivos. Você só pede.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="closing-line reveal">As seis têm a mesma saída. <a href="#como-funciona" class="text-accent">Ver o passo a passo →</a></p>
+      </div>
+    </section>
+
+    <section id="causa" class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow reveal">Por que isso acontece</p>
+          <h2 class="h2 reveal">O relatório existe. O consultório é que não consegue usar.</h2>
+        </div>
+        <div class="prose reveal">
+          <p>Você já escreveu esse relatório, ou um muito parecido. Só que ele ficou num papel, num computador antigo ou na mão do paciente. O que você sabe sobre o caso não chega até a folha em branco.</p>
+          <p>Sem um lugar único e sem um padrão, cada pedido começa do zero, e o próximo relatório também se perde.</p>
+          <p class="prose__key">Primeiro a gente junta e organiza o que já existe. Depois a IA passa a escrever o rascunho com base nisso.</p>
+          <p class="prose__consequence">Procurar mais reescrever dá hora de trabalho fora da consulta. <a href="#calculadora" class="text-accent">Veja quantas horas dá no seu consultório →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="section">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow reveal">Como funciona</p>
+          <h2 class="h2 reveal">Do contrato ao relatório assinado, <span class="text-highlight">em seis passos</span></h2>
+        </div>
+        <ol class="steps reveal">
+          <li class="steps__item">
+            <span class="steps__num">01</span>
+            <p class="steps__title">Você contrata a LARÔ.IA</p>
+            <p class="steps__text">Começa por um diagnóstico gratuito de 15 a 20 minutos. Você mostra como faz relatório hoje.</p>
+          </li>
+          <li class="steps__item">
+            <span class="steps__num">02</span>
+            <p class="steps__title">Criamos a sua nuvem</p>
+            <p class="steps__text">Um espaço dedicado ao seu consultório. Você não divide com mais ninguém.</p>
+          </li>
+          <li class="steps__item">
+            <span class="steps__num">03</span>
+            <p class="steps__title">Seus arquivos vão pra lá</p>
+            <p class="steps__text">Relatórios antigos, modelos e anotações, organizados por paciente e por data.</p>
+          </li>
+          <li class="steps__item">
+            <span class="steps__num">04</span>
+            <p class="steps__title">A IA aprende o seu padrão</p>
+            <p class="steps__text">Seu modelo, sua ordem, seu jeito de escrever. Você explica uma vez.</p>
+          </li>
+          <li class="steps__item">
+            <span class="steps__num">05</span>
+            <p class="steps__title">Você pede, ela rascunha</p>
+            <p class="steps__text">Ela acha o relatório anterior e monta o novo com o que está registrado.</p>
+          </li>
+          <li class="steps__item steps__item--final">
+            <span class="steps__num">06</span>
+            <p class="steps__title">Você revisa e assina</p>
+            <p class="steps__text">Nada sai sem você. O relatório final volta pra nuvem e já serve pro próximo.</p>
+          </li>
+        </ol>
+
+        <div class="integrations reveal">
+          <p class="integrations__label">O que dá pra levar pra sua nuvem</p>
+          <ul>
+            <li>Relatório em papel</li>
+            <li>Foto</li>
+            <li>PDF</li>
+            <li>Word</li>
+            <li>Modelos</li>
+            <li>Anotações</li>
+          </ul>
+          <p class="note">O seu sistema de prontuário continua igual.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sua-nuvem" class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow reveal">Sua nuvem, sua IA</p>
+          <h2 class="h2 reveal">Seus arquivos ficam <span class="text-highlight">com você.</span></h2>
+          <p class="lead reveal">Relatório psiquiátrico é das coisas mais íntimas que existem sobre alguém. Por isso a IA vai até os seus arquivos, dentro da sua nuvem, em vez de os arquivos irem até ela.</p>
+        </div>
+        <div class="compare reveal">
+          <div class="compare__col">
+            <p class="compare__head">IA genérica</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>Você cola o texto do paciente numa conversa, em conta de outra empresa</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>Explica o seu modelo de novo a cada relatório</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>Ela não sabe o que você escreveu da última vez</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>O resultado muda de formato toda hora</p>
+          </div>
+          <div class="compare__col compare__col--after">
+            <p class="compare__head">Sua IA privada</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Os arquivos ficam na sua nuvem: nem no ChatGPT, nem no Claude, nem com terceiros</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Conhece o seu modelo e não pede a mesma explicação duas vezes</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Parte do relatório anterior daquele paciente</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Todo relatório sai no mesmo padrão, o seu</p>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="problema-item bg-surface-raised rounded-card border border-border-subtle p-6 flex flex-col">
-        <div class="flex items-start justify-between gap-3 mb-3">
-          <p class="font-display font-bold text-[1.05rem] leading-[1.25]">Convênio nega medicação de alto custo e pede justificativa complementar</p>
-          <button type="button" class="problema-toggle shrink-0 w-6 h-6 rounded-full border border-brand-accent text-brand-accent flex items-center justify-center text-[0.8rem] font-bold leading-none" aria-expanded="false">+</button>
+    <section id="solucoes" class="section section--glow">
+      <div class="container">
+        <div class="agents__top">
+        <div class="section__head">
+          <p class="eyebrow reveal">Dentro da sua IA</p>
+          <h2 class="h2 reveal">Seis agentes, um assunto só: o relatório.</h2>
+          <p class="lead reveal">Cada agente tem o nome do ofício que faz. Juntos, eles acham, transcrevem, escrevem e conferem. Quem decide e assina é você.</p>
         </div>
-        <span class="inline-block w-fit px-3 py-1 rounded-pill bg-brand-accent/15 text-brand-accent font-display font-bold text-[0.65rem] tracking-[0.08em] uppercase">Risco alto</span>
-        <div class="problema-a">
-          <div class="border-t border-border-subtle pt-4 mt-4">
-            <p class="font-display font-bold text-[0.65rem] tracking-[0.14em] uppercase text-brand-accent mb-2">Como a Larô.IA resolve</p>
-            <p class="text-[0.88rem] text-text-secondary leading-[1.6]">Monta o rascunho da justificativa a partir do prontuário já registrado. Você só revisa e assina.</p>
+          <a href="diagnostico.html" class="btn btn--outline-accent reveal">Ver por onde começar <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="filter reveal" role="group" aria-label="Filtrar agentes por dificuldade">
+          <p class="filter__label">O que mais pesa hoje?</p>
+          <button type="button" class="chip" data-filter="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="chip" data-filter="achar" aria-pressed="false">Achar o antigo</button>
+          <button type="button" class="chip" data-filter="escrever" aria-pressed="false">Escrever do zero</button>
+          <button type="button" class="chip" data-filter="padrao" aria-pressed="false">Falta de padrão</button>
+        </div>
+        <p id="agent-count" class="sr-only" aria-live="polite"></p>
+
+        <div class="agent-grid">
+
+          <article class="agent reveal" data-seg="achar">
+            <div class="agent__head">
+              <span class="agent__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+              </span>
+              <div>
+                <h3 class="agent__name">Arquivista</h3>
+                <p class="agent__tag">Relatório antigo encontrado na hora</p>
+              </div>
+            </div>
+            <p class="agent__seg">Encontrar</p>
+            <p class="agent__desc">Guarda cada relatório por paciente e por data, com o mesmo padrão de nome. Quando alguém pede uma atualização, você já parte do último.</p>
+            <ul class="checklist">
+              <li>Tudo num lugar só</li>
+              <li>Busca pelo nome do paciente</li>
+              <li>Versões em ordem de data</li>
+            </ul>
+            <div class="agent__links">
+              <a href="diagnostico.html?agente=Arquivista" class="link-accent">Incluir no diagnóstico <span aria-hidden="true">→</span></a>
+              <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Arquivista%20da%20LAR%C3%94.IA%20para%20psiquiatria." target="_blank" rel="noopener" class="link-wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.4-4.3a8.5 8.5 0 1 1 15.6-4.6Z"/><path d="M9 8.7c.2-.4.5-.6.9-.6h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.5 1 1.2 1.7 2.1 2.1l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.4c0 .4-.2.7-.6.9-.6.3-1.4.4-2.3 0-1.9-.8-3.4-2.3-4.2-4.2-.4-.9-.3-1.7.1-2.2Z"/></svg> Falar agora</a>
+            </div>
+          </article>
+
+          <article class="agent reveal" data-seg="achar escrever">
+            <div class="agent__head">
+              <span class="agent__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M8 12h8M8 15h5"/></svg>
+              </span>
+              <div>
+                <h3 class="agent__name">Copista</h3>
+                <p class="agent__tag">Papel e foto viram texto</p>
+              </div>
+            </div>
+            <p class="agent__seg">Encontrar · Escrever</p>
+            <p class="agent__desc">Lê o que está em papel digitalizado, foto ou PDF e transforma em texto. O que não der pra ler com certeza fica marcado pra você conferir.</p>
+            <ul class="checklist">
+              <li>Relatório de papel entra no histórico</li>
+              <li>Dúvida de leitura sinalizada</li>
+              <li>Original guardado junto</li>
+            </ul>
+            <div class="agent__links">
+              <a href="diagnostico.html?agente=Copista" class="link-accent">Incluir no diagnóstico <span aria-hidden="true">→</span></a>
+              <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Copista%20da%20LAR%C3%94.IA%20para%20psiquiatria." target="_blank" rel="noopener" class="link-wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.4-4.3a8.5 8.5 0 1 1 15.6-4.6Z"/><path d="M9 8.7c.2-.4.5-.6.9-.6h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.5 1 1.2 1.7 2.1 2.1l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.4c0 .4-.2.7-.6.9-.6.3-1.4.4-2.3 0-1.9-.8-3.4-2.3-4.2-4.2-.4-.9-.3-1.7.1-2.2Z"/></svg> Falar agora</a>
+            </div>
+          </article>
+
+          <article class="agent reveal" data-seg="escrever">
+            <div class="agent__head">
+              <span class="agent__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+              </span>
+              <div>
+                <h3 class="agent__name">Memorialista</h3>
+                <p class="agent__tag">Rascunho do relatório pronto</p>
+              </div>
+            </div>
+            <p class="agent__seg">Escrever</p>
+            <p class="agent__desc">Monta o rascunho com o seu modelo, o relatório anterior e as suas anotações. Só usa o que está registrado. O que falta aparece como lacuna.</p>
+            <ul class="checklist">
+              <li>Escrito no seu padrão</li>
+              <li>Mostra de onde veio cada trecho</li>
+              <li>Você revisa antes de assinar</li>
+            </ul>
+            <div class="agent__links">
+              <a href="diagnostico.html?agente=Memorialista" class="link-accent">Incluir no diagnóstico <span aria-hidden="true">→</span></a>
+              <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Memorialista%20da%20LAR%C3%94.IA%20para%20psiquiatria." target="_blank" rel="noopener" class="link-wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.4-4.3a8.5 8.5 0 1 1 15.6-4.6Z"/><path d="M9 8.7c.2-.4.5-.6.9-.6h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.5 1 1.2 1.7 2.1 2.1l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.4c0 .4-.2.7-.6.9-.6.3-1.4.4-2.3 0-1.9-.8-3.4-2.3-4.2-4.2-.4-.9-.3-1.7.1-2.2Z"/></svg> Falar agora</a>
+            </div>
+          </article>
+
+          <article class="agent reveal" data-seg="padrao">
+            <div class="agent__head">
+              <span class="agent__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4"/></svg>
+              </span>
+              <div>
+                <h3 class="agent__name">Fiscal</h3>
+                <p class="agent__tag">Conferência antes da assinatura</p>
+              </div>
+            </div>
+            <p class="agent__seg">Padronizar</p>
+            <p class="agent__desc">Compara o rascunho com o padrão que você definiu e aponta campo vazio, data trocada ou informação que contradiz o relatório anterior.</p>
+            <ul class="checklist">
+              <li>Lista do que falta</li>
+              <li>Diferenças em relação ao último</li>
+              <li>Mesmo formato sempre</li>
+            </ul>
+            <div class="agent__links">
+              <a href="diagnostico.html?agente=Fiscal" class="link-accent">Incluir no diagnóstico <span aria-hidden="true">→</span></a>
+              <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Fiscal%20da%20LAR%C3%94.IA%20para%20psiquiatria." target="_blank" rel="noopener" class="link-wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.4-4.3a8.5 8.5 0 1 1 15.6-4.6Z"/><path d="M9 8.7c.2-.4.5-.6.9-.6h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.5 1 1.2 1.7 2.1 2.1l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.4c0 .4-.2.7-.6.9-.6.3-1.4.4-2.3 0-1.9-.8-3.4-2.3-4.2-4.2-.4-.9-.3-1.7.1-2.2Z"/></svg> Falar agora</a>
+            </div>
+          </article>
+
+          <article class="agent reveal" data-seg="escrever padrao">
+            <div class="agent__head">
+              <span class="agent__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </span>
+              <div>
+                <h3 class="agent__name">Escrivão</h3>
+                <p class="agent__tag">Anotação solta vira registro</p>
+              </div>
+            </div>
+            <p class="agent__seg">Escrever · Padronizar</p>
+            <p class="agent__desc">Organiza as suas anotações da consulta num registro com data, no formato que você escolher. É dele que sai o próximo relatório.</p>
+            <ul class="checklist">
+              <li>Registro por data</li>
+              <li>No seu formato</li>
+              <li>Guardado na sua nuvem</li>
+            </ul>
+            <div class="agent__links">
+              <a href="diagnostico.html?agente=Escriv%C3%A3o" class="link-accent">Incluir no diagnóstico <span aria-hidden="true">→</span></a>
+              <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Escriv%C3%A3o%20da%20LAR%C3%94.IA%20para%20psiquiatria." target="_blank" rel="noopener" class="link-wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.4-4.3a8.5 8.5 0 1 1 15.6-4.6Z"/><path d="M9 8.7c.2-.4.5-.6.9-.6h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.5 1 1.2 1.7 2.1 2.1l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.4c0 .4-.2.7-.6.9-.6.3-1.4.4-2.3 0-1.9-.8-3.4-2.3-4.2-4.2-.4-.9-.3-1.7.1-2.2Z"/></svg> Falar agora</a>
+            </div>
+          </article>
+
+          <article class="agent reveal" data-seg="padrao">
+            <div class="agent__head">
+              <span class="agent__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+              </span>
+              <div>
+                <h3 class="agent__name">Apontador</h3>
+                <p class="agent__tag">Pedido de relatório com prazo</p>
+              </div>
+            </div>
+            <p class="agent__seg">Padronizar</p>
+            <p class="agent__desc">Lista quem pediu relatório, pra quando e em que pé está. Nenhum pedido depende só da sua memória.</p>
+            <ul class="checklist">
+              <li>Pedidos num lugar só</li>
+              <li>Aviso antes do prazo</li>
+              <li>Pendente, em revisão ou assinado</li>
+            </ul>
+            <div class="agent__links">
+              <a href="diagnostico.html?agente=Apontador" class="link-accent">Incluir no diagnóstico <span aria-hidden="true">→</span></a>
+              <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Apontador%20da%20LAR%C3%94.IA%20para%20psiquiatria." target="_blank" rel="noopener" class="link-wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.4-4.3a8.5 8.5 0 1 1 15.6-4.6Z"/><path d="M9 8.7c.2-.4.5-.6.9-.6h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.5 1 1.2 1.7 2.1 2.1l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.4c0 .4-.2.7-.6.9-.6.3-1.4.4-2.3 0-1.9-.8-3.4-2.3-4.2-4.2-.4-.9-.3-1.7.1-2.2Z"/></svg> Falar agora</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="dia-a-dia" class="section section--alt">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <p class="eyebrow reveal">No dia a dia</p>
+          <h2 class="h2 reveal">O paciente pediu. <span class="text-highlight">E agora?</span></h2>
+          <p class="lead reveal">É isto que acontece entre o pedido e a sua assinatura.</p>
+        </div>
+        <ol class="flow reveal">
+          <li class="flow__step">
+            <span class="flow__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+              <span class="flow__num">1</span>
+            </span>
+            <div>
+              <p class="flow__title">Paciente pede o relatório</p>
+              <p class="flow__text">O pedido entra na lista, com prazo.</p>
+              <span class="flow__agent">Apontador</span>
+            </div>
+          </li>
+          <li class="flow__step">
+            <span class="flow__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              <span class="flow__num">2</span>
+            </span>
+            <div>
+              <p class="flow__title">O antigo aparece</p>
+              <p class="flow__text">Você pede pelo nome do paciente.</p>
+              <span class="flow__agent">Arquivista</span>
+            </div>
+          </li>
+          <li class="flow__step">
+            <span class="flow__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M8 12h8M8 15h5"/></svg>
+              <span class="flow__num">3</span>
+            </span>
+            <div>
+              <p class="flow__title">Estava em papel?</p>
+              <p class="flow__text">Vira texto e entra no histórico.</p>
+              <span class="flow__agent">Copista</span>
+            </div>
+          </li>
+          <li class="flow__step">
+            <span class="flow__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+              <span class="flow__num">4</span>
+            </span>
+            <div>
+              <p class="flow__title">O rascunho fica pronto</p>
+              <p class="flow__text">No seu modelo, com o que já está registrado.</p>
+              <span class="flow__agent">Memorialista</span>
+            </div>
+          </li>
+          <li class="flow__step">
+            <span class="flow__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4"/></svg>
+              <span class="flow__num">5</span>
+            </span>
+            <div>
+              <p class="flow__title">O que falta é apontado</p>
+              <p class="flow__text">Antes de você assinar, não depois.</p>
+              <span class="flow__agent">Fiscal</span>
+            </div>
+          </li>
+          <li class="flow__step flow__step--key">
+            <span class="flow__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span class="flow__num">6</span>
+            </span>
+            <div>
+              <p class="flow__title">Você revisa e assina</p>
+              <p class="flow__text">E o relatório fica guardado pro próximo.</p>
+              <span class="flow__agent">Você</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="demonstrativo" class="section">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow reveal">Demonstrativo</p>
+          <h2 class="h2 reveal">Veja um relatório sair do papel antigo ao rascunho novo.</h2>
+          <p class="lead reveal">Clique em “Avançar simulação” e acompanhe. O paciente e os dados são fictícios.</p>
+        </div>
+        <div class="demo-frame reveal">
+          <div class="demo-frame__bar" aria-hidden="true">
+            <span class="demo-frame__dot"></span><span class="demo-frame__dot"></span><span class="demo-frame__dot"></span>
+            <span class="demo-frame__name">demonstrativo_relatorio</span>
+          </div>
+          <iframe src="demonstrativo_relatorio.html" title="Demonstrativo interativo: atualização de um relatório com dados fictícios" loading="lazy"></iframe>
+        </div>
+        <a href="demonstrativo_relatorio.html" class="btn btn--outline-accent reveal">Abrir em tela cheia <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section id="calculadora" class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow reveal">Calculadora</p>
+          <h2 class="h2 reveal">Quanto tempo o relatório tira de você</h2>
+          <p class="lead reveal">Os números abaixo são só um ponto de partida. Arraste até ficar parecido com a sua rotina.</p>
+        </div>
+        <div class="calc reveal">
+          <form id="calculadora-form" class="calc__inputs">
+            <div class="calc__field">
+              <div class="calc__row">
+                <label class="calc__label" for="calc-relatorios">Relatórios por mês</label>
+                <output class="calc__out" id="calc-relatorios-out" for="calc-relatorios">10</output>
+              </div>
+              <input class="range" type="range" id="calc-relatorios" min="1" max="60" step="1" value="10">
+            </div>
+            <div class="calc__field">
+              <div class="calc__row">
+                <label class="calc__label" for="calc-escrever">Minutos pra escrever cada um</label>
+                <output class="calc__out" id="calc-escrever-out" for="calc-escrever">45 min</output>
+              </div>
+              <input class="range" type="range" id="calc-escrever" min="10" max="180" step="5" value="45">
+            </div>
+            <div class="calc__field">
+              <div class="calc__row">
+                <label class="calc__label" for="calc-procurar">Minutos procurando o antigo</label>
+                <output class="calc__out" id="calc-procurar-out" for="calc-procurar">15 min</output>
+              </div>
+              <input class="range" type="range" id="calc-procurar" min="0" max="60" step="5" value="15">
+            </div>
+            <div class="calc__field">
+              <div class="calc__row">
+                <label class="calc__label" for="calc-valor">Valor da sua hora</label>
+                <output class="calc__out" id="calc-valor-out" for="calc-valor">R$&nbsp;300</output>
+              </div>
+              <input class="range" type="range" id="calc-valor" min="50" max="1000" step="10" value="300">
+            </div>
+          </form>
+
+          <div class="calc__result" aria-live="polite">
+            <p class="calc__result-label">Sua conta</p>
+            <p class="calc__sub calc__sub--lead">Você passa em relatório cerca de</p>
+            <p class="calc__value text-highlight" id="calc-horas-mes">10h</p>
+            <p class="calc__sub">por mês · <span id="calc-horas-ano">120h</span> por ano</p>
+            <div class="calc__stats">
+              <div class="stat">
+                <p class="stat__num" id="calc-mensal">R$&nbsp;3.000</p>
+                <p class="stat__label">da sua hora, por mês</p>
+              </div>
+              <div class="stat">
+                <p class="stat__num" id="calc-busca">2,5h</p>
+                <p class="stat__label">por mês só procurando arquivo</p>
+              </div>
+            </div>
+            <a href="diagnostico.html" class="btn btn--primary btn--block">Quero reduzir esse tempo <span aria-hidden="true">→</span></a>
+            <p class="note">A conta usa só os números que você colocou. Quanto desse tempo volta pra você é o diagnóstico que estima, porque ainda não temos medição validada em psiquiatria.</p>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="problema-item bg-surface-raised rounded-card border border-border-subtle p-6 flex flex-col">
-        <div class="flex items-start justify-between gap-3 mb-3">
-          <p class="font-display font-bold text-[1.05rem] leading-[1.25]">Agenda com vários terapeutas por criança quebra toda semana</p>
-          <button type="button" class="problema-toggle shrink-0 w-6 h-6 rounded-full border border-text-tertiary text-text-tertiary flex items-center justify-center text-[0.8rem] font-bold leading-none" aria-expanded="false">+</button>
+    <section id="antes-depois" class="section">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow reveal">O que muda</p>
+          <h2 class="h2 reveal">Antes e <span class="text-highlight">depois.</span></h2>
+          <p class="lead reveal">Menos noite escrevendo, menos gaveta revirada. O paciente recebe o relatório sem precisar trazer o antigo.</p>
         </div>
-        <span class="inline-block w-fit px-3 py-1 rounded-pill bg-white/10 text-text-secondary font-display font-bold text-[0.65rem] tracking-[0.08em] uppercase">Risco médio</span>
-        <div class="problema-a">
-          <div class="border-t border-border-subtle pt-4 mt-4">
-            <p class="font-display font-bold text-[0.65rem] tracking-[0.14em] uppercase text-brand-accent mb-2">Como a Larô.IA resolve</p>
-            <p class="text-[0.88rem] text-text-secondary leading-[1.6]">Sincroniza a agenda de todos os terapeutas automaticamente, sem choque de horário.</p>
+        <div class="compare reveal">
+          <div class="compare__col">
+            <p class="compare__head">Sem a LARÔ.IA</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>Relatório à mão ou digitado do zero</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>Relatório antigo perdido, ou só com o paciente</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>Cada um num formato</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✕</span>Pedido que depende da memória de alguém</p>
+          </div>
+          <div class="compare__col compare__col--after">
+            <p class="compare__head">Com a LARÔ.IA</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Rascunho pronto pra você revisar</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Histórico completo na sua nuvem</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Um padrão só, o seu</p>
+            <p class="compare__row"><span class="compare__mark" aria-hidden="true">✓</span>Pedido na lista, com prazo</p>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="problema-item bg-surface-raised rounded-card border border-border-subtle p-6 flex flex-col">
-        <div class="flex items-start justify-between gap-3 mb-3">
-          <p class="font-display font-bold text-[1.05rem] leading-[1.25]">Já tentou usar ChatGPT genérico e travou depois de duas semanas</p>
-          <button type="button" class="problema-toggle shrink-0 w-6 h-6 rounded-full border border-yellow-600 text-yellow-500 flex items-center justify-center text-[0.8rem] font-bold leading-none" aria-expanded="false">+</button>
+    <section id="diferenciais" class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow reveal">Diferenciais</p>
+          <h2 class="h2 reveal">Por que a LARÔ.IA</h2>
         </div>
-        <span class="inline-block w-fit px-3 py-1 rounded-pill bg-yellow-500/15 text-yellow-500 font-display font-bold text-[0.65rem] tracking-[0.08em] uppercase">Atenção redobrada</span>
-        <div class="problema-a">
-          <div class="border-t border-border-subtle pt-4 mt-4">
-            <p class="font-display font-bold text-[0.65rem] tracking-[0.14em] uppercase text-brand-accent mb-2">Como a Larô.IA resolve</p>
-            <p class="text-[0.88rem] text-text-secondary leading-[1.6]">Diagnóstico mapeia seu fluxo real antes de qualquer ferramenta. Sistema é construído sob medida pro seu protocolo.</p>
+        <div class="features reveal">
+          <div class="feature">
+            <p class="feature__num">01</p>
+            <p class="feature__title">Privada de verdade</p>
+            <p>Uma nuvem e uma IA dedicadas ao seu consultório. Seus arquivos não ficam em conta de terceiros.</p>
+          </div>
+          <div class="feature">
+            <p class="feature__num">02</p>
+            <p class="feature__title">Você explica uma vez</p>
+            <p>O seu modelo e o seu jeito de escrever ficam guardados. No dia seguinte, ela continua de onde parou.</p>
+          </div>
+          <div class="feature">
+            <p class="feature__num">03</p>
+            <p class="feature__title">Nunca decide a clínica</p>
+            <p>Diagnóstico, conduta e assinatura são seus. A IA organiza e rascunha.</p>
+          </div>
+          <div class="feature">
+            <p class="feature__num">04</p>
+            <p class="feature__title">Não inventa pra preencher</p>
+            <p>Se a informação não está registrada, o rascunho mostra a lacuna e espera por você.</p>
+          </div>
+          <div class="feature">
+            <p class="feature__num">05</p>
+            <p class="feature__title">Seu prontuário continua</p>
+            <p>Trabalha ao lado do sistema que você já usa, sem obrigar ninguém a trocar.</p>
+          </div>
+          <div class="feature">
+            <p class="feature__num">06</p>
+            <p class="feature__title">O sistema fica com você</p>
+            <p>Treinamento incluso e guia de operação escrito, pra você não depender da gente.</p>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="problema-item bg-surface-raised rounded-card border border-border-subtle p-6 flex flex-col">
-        <div class="flex items-start justify-between gap-3 mb-3">
-          <p class="font-display font-bold text-[1.05rem] leading-[1.25]">Relatório pro convênio e pra escola nascem da mesma nota, reescritos do zero</p>
-          <button type="button" class="problema-toggle shrink-0 w-6 h-6 rounded-full border border-text-tertiary text-text-tertiary flex items-center justify-center text-[0.8rem] font-bold leading-none" aria-expanded="false">+</button>
+    <section id="quem-constroi" class="section">
+      <div class="container">
+        <p class="eyebrow reveal">Quem constrói</p>
+        <div class="prose reveal">
+          <p>A LARÔ.IA é uma parceria entre a <strong>Nebu Co.</strong> e a <strong>Affectio</strong>. As primeiras conversas foram em consultórios de psiquiatria, neurologia e atendimento a TEA, e o mesmo padrão se repetia: informação que existia, mas ninguém conseguia achar na hora de usar.</p>
+          <p>Dali saiu o método: diagnóstico honesto, agentes sob medida e treinamento aplicado, com o sistema ficando com o cliente.</p>
         </div>
-        <span class="inline-block w-fit px-3 py-1 rounded-pill bg-white/10 text-text-secondary font-display font-bold text-[0.65rem] tracking-[0.08em] uppercase">Risco médio</span>
-        <div class="problema-a">
-          <div class="border-t border-border-subtle pt-4 mt-4">
-            <p class="font-display font-bold text-[0.65rem] tracking-[0.14em] uppercase text-brand-accent mb-2">Como a Larô.IA resolve</p>
-            <p class="text-[0.88rem] text-text-secondary leading-[1.6]">Gera os dois relatórios a partir da mesma anotação de sessão, cada um na linguagem certa.</p>
+      </div>
+    </section>
+
+    <section id="investimento" class="section section--alt">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <p class="eyebrow reveal">Investimento</p>
+          <h2 class="h2 reveal">Quanto vale não escrever o mesmo relatório de novo?</h2>
+        </div>
+        <p class="anchor reveal">Pela sua conta na calculadora, os relatórios já tomam <strong id="anchor-value">R$&nbsp;3.000</strong> por mês da sua hora. Use esse número como régua pra ler os valores abaixo.</p>
+
+        <div class="pricing reveal">
+          <div class="price-card">
+            <span class="price-card__flag">Primeiro passo</span>
+            <p class="label-sm">Diagnóstico gratuito + implementação</p>
+            <p class="price-card__title">Sua IA funcionando, equipe treinada</p>
+            <p class="note">Valores a partir de</p>
+            <div class="price-grid">
+              <div class="price-box">
+                <p class="label-sm">Treinamento aplicado</p>
+                <p class="price-box__value">R$&nbsp;497</p>
+              </div>
+              <div class="price-box" data-price="5887">
+                <p class="label-sm">Desenvolvimento sob medida</p>
+                <p class="price-box__value">R$&nbsp;5.887</p>
+                <p class="price-box__ref" id="price-dev-ref">Cerca de 2 meses do que os relatórios tomam hoje.</p>
+              </div>
+            </div>
+            <p class="note">Varia com o volume de arquivos e a complexidade. O valor exato, já considerando a sua nuvem, sai do diagnóstico gratuito.</p>
+            <div class="price-card__actions">
+              <a href="diagnostico.html" class="btn btn--primary">Fazer o diagnóstico gratuito <span aria-hidden="true">→</span></a>
+              <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Quero%20solicitar%20uma%20proposta%20da%20LAR%C3%94.IA%20para%20o%20meu%20consult%C3%B3rio%20de%20psiquiatria." target="_blank" rel="noopener" class="price-card__secondary">Solicitar proposta →</a>
+            </div>
+          </div>
+
+          <div class="deliverables">
+            <p class="label-sm">Tudo que você leva</p>
+            <p class="deliverables__title">Nuvem, IA e treinamento.</p>
+            <ul>
+              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">Nuvem dedicada</p><p>Só do seu consultório, com os seus arquivos dentro.</p></div></li>
+              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">Relatórios organizados</p><p>O histórico que você já tem, por paciente e por data.</p></div></li>
+              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">Sua IA privada</p><p>Com os agentes que o diagnóstico apontar primeiro.</p></div></li>
+              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">Seu modelo de relatório</p><p>Um padrão definido com você e usado em todos.</p></div></li>
+              <li><span class="deliverables__check" aria-hidden="true">✓</span><div><p class="deliverables__name">Treinamento e guia</p><p>Pra você e pra secretaria usarem sem depender da gente.</p></div></li>
+            </ul>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="problema-item bg-surface-raised rounded-card border border-border-subtle p-6 flex flex-col">
-        <div class="flex items-start justify-between gap-3 mb-3">
-          <p class="font-display font-bold text-[1.05rem] leading-[1.25]">Admitir que a operação está desorganizada parece admitir que você não dá conta</p>
-          <button type="button" class="problema-toggle shrink-0 w-6 h-6 rounded-full border border-yellow-600 text-yellow-500 flex items-center justify-center text-[0.8rem] font-bold leading-none" aria-expanded="false">+</button>
-        </div>
-        <span class="inline-block w-fit px-3 py-1 rounded-pill bg-yellow-500/15 text-yellow-500 font-display font-bold text-[0.65rem] tracking-[0.08em] uppercase">Atenção redobrada</span>
-        <div class="problema-a">
-          <div class="border-t border-border-subtle pt-4 mt-4">
-            <p class="font-display font-bold text-[0.65rem] tracking-[0.14em] uppercase text-brand-accent mb-2">Como a Larô.IA resolve</p>
-            <p class="text-[0.88rem] text-text-secondary leading-[1.6]">Diagnóstico é discreto e gratuito. Ninguém mais precisa saber além de você.</p>
+    <section id="faq" class="section">
+      <div class="container faq">
+        <h2 class="faq__title reveal">Perguntas que<br>sempre<br><span class="text-accent">aparecem.</span></h2>
+        <div class="reveal">
+          <div class="faq__item">
+            <button type="button" class="faq__q" aria-expanded="false">Onde ficam os dados dos meus pacientes?<span class="toggle" aria-hidden="true">+</span></button>
+            <div class="faq__a"><p>Numa nuvem dedicada ao seu consultório. Eles não ficam no ChatGPT, nem no Claude, nem com terceiros, e não viram base de treino de modelo. O que cada agente pode ver é definido por escrito no diagnóstico.</p></div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__q" aria-expanded="false">A IA assina ou decide alguma coisa?<span class="toggle" aria-hidden="true">+</span></button>
+            <div class="faq__a"><p>Não. Ela encontra, organiza e rascunha. Diagnóstico, conduta e assinatura são sempre seus.</p></div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__q" aria-expanded="false">E se ela escrever algo errado?<span class="toggle" aria-hidden="true">+</span></button>
+            <div class="faq__a"><p>Por isso nada sai sem a sua revisão. O rascunho mostra de onde veio cada trecho e deixa em aberto o que não encontrou registrado.</p></div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__q" aria-expanded="false">Meus relatórios são de papel. Serve?<span class="toggle" aria-hidden="true">+</span></button>
+            <div class="faq__a"><p>Serve. Dá pra digitalizar ou fotografar. A leitura de letra de mão pode ter dúvida, e nesse caso o trecho fica marcado pra você conferir com o original.</p></div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__q" aria-expanded="false">E se o relatório antigo já se perdeu?<span class="toggle" aria-hidden="true">+</span></button>
+            <div class="faq__a"><p>O que se perdeu a IA não recupera nem inventa. Ela monta o primeiro com o que você tiver registrado, e dali em diante o histórico fica guardado.</p></div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__q" aria-expanded="false">Preciso explicar tudo pra ela toda vez?<span class="toggle" aria-hidden="true">+</span></button>
+            <div class="faq__a"><p>Não. O seu modelo e as suas preferências ficam salvos. Você pede o relatório e revisa.</p></div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__q" aria-expanded="false">Preciso trocar meu prontuário eletrônico?<span class="toggle" aria-hidden="true">+</span></button>
+            <div class="faq__a"><p>Não. O sistema que você usa continua. A LARÔ.IA cuida dos relatórios ao lado dele.</p></div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__q" aria-expanded="false">Quanto custa?<span class="toggle" aria-hidden="true">+</span></button>
+            <div class="faq__a"><p>Treinamento aplicado a partir de R$ 497 e desenvolvimento sob medida a partir de R$ 5.887. O valor do seu consultório sai do diagnóstico, que é gratuito e sem compromisso.</p></div>
           </div>
         </div>
       </div>
+    </section>
 
-    </div>
-    <div class="mt-10 pt-6 border-t border-border-subtle reveal">
-      <p class="font-display font-extrabold text-[1.1rem] md:text-[1.3rem]">A Larô.IA resolve todas essas dores.</p>
-    </div>
-  </section>
-
-  <!-- COMO FUNCIONA (resumo) — espelha slide 3: painel + 3 blocos -->
-  <section class="border-t border-border-subtle grid grid-cols-1 md:grid-cols-[380px_1fr]">
-    <div class="p-8 md:p-12 flex flex-col justify-between bg-surface-base border-b md:border-b-0 md:border-r border-border-subtle reveal">
-      <div>
-        <p class="font-display font-extrabold text-2xl uppercase tracking-[-0.02em] mb-2">Larô<span class="text-brand-accent">.</span>ia</p>
-        <p class="text-text-secondary text-[0.95rem]">Implementação de IA feita para psiquiatria, neurologia e centros de terapia ABA</p>
-      </div>
-      <p class="text-[0.7rem] text-text-tertiary mt-10">(00) 00000-0000 · www.laro.ia</p>
-    </div>
-    <div class="flex flex-col">
-      <div class="p-8 md:p-10 border-b border-border-subtle reveal">
-        <span class="font-display font-extrabold text-brand-accent text-[1.3rem] mr-3">01</span>
-        <span class="font-display font-extrabold text-[1.3rem] uppercase">Diagnóstico</span>
-        <p class="text-text-secondary text-[0.9rem] mt-2 max-w-[560px]">Avaliamos onde sua operação está travando. Gratuito, em 15 minutos. Sem consultores presenciais. Resultado honesto.</p>
-      </div>
-      <div class="p-8 md:p-10 border-b border-border-subtle reveal reveal-delay-1">
-        <span class="font-display font-extrabold text-brand-accent text-[1.3rem] mr-3">02</span>
-        <span class="font-display font-extrabold text-[1.3rem] uppercase">Treinamento</span>
-        <p class="text-text-secondary text-[0.9rem] mt-2 max-w-[560px]">Capacitamos sua equipe com IA prática e aplicada à sua especialidade. Baseado nos gaps reais, não em conteúdo genérico.</p>
-      </div>
-      <div class="p-8 md:p-10 reveal reveal-delay-2">
-        <span class="font-display font-extrabold text-brand-accent text-[1.3rem] mr-3">03</span>
-        <span class="font-display font-extrabold text-[1.3rem] uppercase">Desenvolvimento</span>
-        <p class="text-text-secondary text-[0.9rem] mt-2 max-w-[560px]">Construímos a solução sob medida: triagem automática, chatbot, sistema de relatório. Rápido, acessível, focado no seu problema.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXEMPLOS REAIS — PSIQUIATRIA -->
-  <section class="px-4 sm:px-6 md:px-12 py-16 md:py-24 border-t border-border-subtle">
-    <p class="font-display font-bold text-[0.7rem] tracking-[0.2em] uppercase text-brand-accent mb-4 reveal">Exemplos reais — psiquiatria</p>
-    <h2 class="font-display font-extrabold text-[clamp(1.8rem,4vw,3rem)] mb-2 reveal">Consultórios de psiquiatria</h2>
-    <p class="font-display font-bold text-[0.7rem] tracking-[0.14em] uppercase text-text-tertiary mb-10 reveal">O que a Larô.IA faz pelo seu consultório</p>
-    <div class="flex flex-col reveal rounded-card border border-border-subtle overflow-hidden">
-      <div class="flex gap-6 p-6">
-        <span class="font-display font-extrabold text-brand-accent text-[1.1rem] w-8 shrink-0">01</span>
-        <div><p class="font-display font-bold">Triagem automática de pedido de receita</p><p class="text-text-secondary text-[0.9rem] mt-1">Mensagem fora do horário é classificada por urgência antes de chegar até você.</p></div>
-      </div>
-      <div class="flex gap-6 p-6 border-t border-border-subtle">
-        <span class="font-display font-extrabold text-brand-accent text-[1.1rem] w-8 shrink-0">02</span>
-        <div><p class="font-display font-bold">Resumo de sessão estruturado</p><p class="text-text-secondary text-[0.9rem] mt-1">Evolução, dose e efeito colateral organizados em formato clínico pronto pra colar no prontuário.</p></div>
-      </div>
-      <div class="flex gap-6 p-6 border-t border-border-subtle">
-        <span class="font-display font-extrabold text-brand-accent text-[1.1rem] w-8 shrink-0">03</span>
-        <div><p class="font-display font-bold">Lembrete de retorno para paciente crônico</p><p class="text-text-secondary text-[0.9rem] mt-1">Sistema avisa quando o retorno está próximo, sem depender da recepção lembrar.</p></div>
-      </div>
-      <div class="flex gap-6 p-6 border-t border-border-subtle">
-        <span class="font-display font-extrabold text-brand-accent text-[1.1rem] w-8 shrink-0">04</span>
-        <div><p class="font-display font-bold">Atendimento inicial qualificado</p><p class="text-text-secondary text-[0.9rem] mt-1">Chatbot pré-qualifica motivo da consulta e histórico básico antes da primeira sessão.</p></div>
-      </div>
-      <div class="flex gap-6 p-6 border-t border-border-subtle">
-        <span class="font-display font-extrabold text-brand-accent text-[1.1rem] w-8 shrink-0">05</span>
-        <div><p class="font-display font-bold">Fila de receita controlada organizada</p><p class="text-text-secondary text-[0.9rem] mt-1">Pedidos de renovação priorizados por critério clínico, não por ordem de chegada da mensagem.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXEMPLOS REAIS — NEUROLOGIA -->
-  <section class="px-4 sm:px-6 md:px-12 py-16 md:py-24 border-t border-border-subtle bg-surface-overlay">
-    <p class="font-display font-bold text-[0.7rem] tracking-[0.2em] uppercase text-brand-accent mb-4 reveal">Exemplos reais — neurologia</p>
-    <h2 class="font-display font-extrabold text-[clamp(1.8rem,4vw,3rem)] mb-2 reveal">Consultórios de neurologia</h2>
-    <p class="font-display font-bold text-[0.7rem] tracking-[0.14em] uppercase text-text-tertiary mb-10 reveal">O que a Larô.IA faz pelo seu consultório</p>
-    <div class="flex flex-col reveal rounded-card border border-border-subtle overflow-hidden">
-      <div class="flex gap-6 p-6">
-        <span class="font-display font-extrabold text-brand-accent text-[1.1rem] w-8 shrink-0">01</span>
-        <div><p class="font-display font-bold">Rascunho de justificativa de convênio</p><p class="text-text-secondary text-[0.9rem] mt-1">Monta o texto de autorização pra medicação de alto custo a partir do prontuário já registrado.</p></div>
-      </div>
-      <div class="flex gap-6 p-6 border-t border-border-subtle">
-        <span class="font-display font-extrabold text-brand-accent text-[1.1rem] w-8 shrink-0">02</span>
-        <div><p class="font-display font-bold">Cruzamento automático de exame</p><p class="text-text-secondary text-[0.9rem] mt-1">Compara resultado novo de EEG ou ressonância com o exame anterior do mesmo paciente.</p></div>
-      </div>
-      <div class="flex gap-6 p-6 border-t border-border-subtle">
-        <span class="font-display font-extrabold text-brand-accent text-[1.1rem] w-8 shrink-0">03</span>
-        <div><p class="font-display font-bold">Alerta de acompanhamento de epilepsia</p><p class="text-text-secondary text-[0.9rem] mt-1">Aponta quando paciente crônico está sem retorno agendado além do protocolo esperado.</p></div>
-      </div>
-      <div class="flex gap-6 p-6 border-t border-border-subtle">
-        <span class="font-display font-extrabold text-brand-accent text-[1.1rem] w-8 shrink-0">04</span>
-        <div><p class="font-display font-bold">Prontuário único hospital e consultório</p><p class="text-text-secondary text-[0.9rem] mt-1">Junta registro de atendimento hospitalar e ambulatorial do mesmo paciente.</p></div>
-      </div>
-      <div class="flex gap-6 p-6 border-t border-border-subtle">
-        <span class="font-display font-extrabold text-brand-accent text-[1.1rem] w-8 shrink-0">05</span>
-        <div><p class="font-display font-bold">Triagem de encaminhamento urgente</p><p class="text-text-secondary text-[0.9rem] mt-1">Mensagem com sintoma de alerta, como crise ou perda de consciência, é sinalizada com prioridade.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXEMPLOS REAIS — TEA -->
-  <section class="px-4 sm:px-6 md:px-12 py-16 md:py-24 border-t border-border-subtle">
-    <p class="font-display font-bold text-[0.7rem] tracking-[0.2em] uppercase text-brand-accent mb-4 reveal">Exemplos reais — TEA</p>
-    <h2 class="font-display font-extrabold text-[clamp(1.8rem,4vw,3rem)] mb-2 reveal">Centros de terapia ABA</h2>
-    <p class="font-display font-bold text-[0.7rem] tracking-[0.14em] uppercase text-text-tertiary mb-10 reveal">O que a Larô.IA faz pelo seu centro</p>
-    <div class="flex flex-col reveal rounded-card border border-border-subtle overflow-hidden">
-      <div class="flex gap-6 p-6">
-        <span class="font-display font-extrabold text-brand-accent text-[1.1rem] w-8 shrink-0">01</span>
-        <div><p class="font-display font-bold">Relatório de evolução por convênio</p><p class="text-text-secondary text-[0.9rem] mt-1">Monta o relatório de autorização a partir das anotações de sessão de cada terapeuta.</p></div>
-      </div>
-      <div class="flex gap-6 p-6 border-t border-border-subtle">
-        <span class="font-display font-extrabold text-brand-accent text-[1.1rem] w-8 shrink-0">02</span>
-        <div><p class="font-display font-bold">Agenda multiterapeuta sincronizada</p><p class="text-text-secondary text-[0.9rem] mt-1">Organiza a semana de cada criança com vários profissionais, sem choque de horário.</p></div>
-      </div>
-      <div class="flex gap-6 p-6 border-t border-border-subtle">
-        <span class="font-display font-extrabold text-brand-accent text-[1.1rem] w-8 shrink-0">03</span>
-        <div><p class="font-display font-bold">Relatório para família e escola</p><p class="text-text-secondary text-[0.9rem] mt-1">Resume a evolução do mês em linguagem acessível, a partir das mesmas notas clínicas.</p></div>
-      </div>
-      <div class="flex gap-6 p-6 border-t border-border-subtle">
-        <span class="font-display font-extrabold text-brand-accent text-[1.1rem] w-8 shrink-0">04</span>
-        <div><p class="font-display font-bold">Lembrete de sessão para a família</p><p class="text-text-secondary text-[0.9rem] mt-1">Reduz falta por esquecimento, com lembrete automático por WhatsApp.</p></div>
-      </div>
-      <div class="flex gap-6 p-6 border-t border-border-subtle">
-        <span class="font-display font-extrabold text-brand-accent text-[1.1rem] w-8 shrink-0">05</span>
-        <div><p class="font-display font-bold">Triagem de nova avaliação</p><p class="text-text-secondary text-[0.9rem] mt-1">Pré-qualifica família que busca avaliação diagnóstica antes da primeira consulta.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CASOS DE USO E EFICIÊNCIA -->
-  <section id="eficiencia" class="px-4 sm:px-6 md:px-12 py-16 md:py-24 border-t border-border-subtle">
-    <p class="font-display font-bold text-[0.72rem] tracking-[0.22em] uppercase text-brand-accent mb-4 reveal">Casos de uso e eficiência</p>
-    <h2 class="font-display font-extrabold text-[clamp(1.8rem,4vw,3rem)] leading-[1.1] mb-4 max-w-[760px] reveal">
-      Da situação real ao tempo devolvido.
-    </h2>
-    <p class="text-text-secondary text-[0.9rem] max-w-[640px] mb-10 md:mb-14 reveal">Estimativa baseada em rotina típica relatada em diagnóstico. O número exato do seu consultório ou centro sai do seu diagnóstico gratuito.</p>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 reveal">
-
-      <div class="bg-surface-raised rounded-card border border-border-subtle overflow-hidden flex flex-col">
-        <div class="p-6 border-b border-border-subtle">
-          <p class="font-display font-bold text-[0.7rem] tracking-[0.14em] uppercase text-brand-accent mb-3">Psiquiatria</p>
-          <p class="text-[0.88rem] text-text-secondary leading-[1.6] mb-2"><strong class="text-text-primary">Situação:</strong> pedidos de renovação de receita chegam fora do horário, sem triagem, interrompendo consulta ou descanso pra decidir manualmente.</p>
-          <p class="text-[0.88rem] text-text-secondary leading-[1.6]"><strong class="text-text-primary">A Larô.IA age:</strong> classifica a urgência antes de chegar até você e estrutura o resumo de sessão pro prontuário.</p>
-        </div>
-        <div class="p-6 mt-auto">
-          <div class="flex justify-between text-[0.8rem] text-text-tertiary mb-1"><span>Sem sistema</span><span>~9h/mês</span></div>
-          <div class="flex justify-between text-[0.8rem] text-text-tertiary mb-3"><span>Com Larô.IA</span><span>~2h/mês</span></div>
-          <p class="font-display font-extrabold text-brand-accent text-[1.3rem]">~7h/mês devolvidas</p>
+    <section id="cta" class="section cta-final">
+      <svg class="logo logo--simbolo cta-final__bg" aria-hidden="true"><use href="#laroia-simbolo"/></svg>
+      <div class="container">
+        <svg class="logo logo--simbolo cta-final__mark reveal" aria-hidden="true"><use href="#laroia-simbolo"/></svg>
+        <h2 class="cta-final__title reveal">O próximo relatório <span class="text-highlight">não precisa começar do zero.</span></h2>
+        <p class="reveal">Em 15 a 20 minutos, sem custo, a gente olha como você faz relatório hoje e mostra por onde começar.</p>
+        <div class="hero__ctas reveal reveal--d1">
+          <a href="diagnostico.html" class="btn btn--primary">Fazer o diagnóstico gratuito <span aria-hidden="true">→</span></a>
+          <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Quero%20conhecer%20a%20IA%20privada%20da%20LAR%C3%94.IA%20para%20psiquiatria." target="_blank" rel="noopener" class="btn btn--ghost">Falar no WhatsApp</a>
         </div>
       </div>
+    </section>
 
-      <div class="bg-surface-raised rounded-card border border-border-subtle overflow-hidden flex flex-col">
-        <div class="p-6 border-b border-border-subtle">
-          <p class="font-display font-bold text-[0.7rem] tracking-[0.14em] uppercase text-brand-accent mb-3">Neurologia</p>
-          <p class="text-[0.88rem] text-text-secondary leading-[1.6] mb-2"><strong class="text-text-primary">Situação:</strong> convênio pede justificativa complementar pra medicação de alto custo, reescrita quase do zero a cada pedido, e exames chegam soltos pra comparar manualmente.</p>
-          <p class="text-[0.88rem] text-text-secondary leading-[1.6]"><strong class="text-text-primary">A Larô.IA age:</strong> monta o rascunho da justificativa a partir do prontuário e cruza os exames automaticamente.</p>
-        </div>
-        <div class="p-6 mt-auto">
-          <div class="flex justify-between text-[0.8rem] text-text-tertiary mb-1"><span>Sem sistema</span><span>~6h/mês</span></div>
-          <div class="flex justify-between text-[0.8rem] text-text-tertiary mb-3"><span>Com Larô.IA</span><span>~1,5h/mês</span></div>
-          <p class="font-display font-extrabold text-brand-accent text-[1.3rem]">~4,5h/mês devolvidas</p>
-        </div>
-      </div>
+  </main>
 
-      <div class="bg-surface-raised rounded-card border border-border-subtle overflow-hidden flex flex-col">
-        <div class="p-6 border-b border-border-subtle">
-          <p class="font-display font-bold text-[0.7rem] tracking-[0.14em] uppercase text-brand-accent mb-3">TEA / terapia ABA</p>
-          <p class="text-[0.88rem] text-text-secondary leading-[1.6] mb-2"><strong class="text-text-primary">Situação:</strong> relatório de evolução é escrito duas vezes por mês, em linguagens diferentes, e a agenda de vários terapeutas por criança é remontada à mão toda semana.</p>
-          <p class="text-[0.88rem] text-text-secondary leading-[1.6]"><strong class="text-text-primary">A Larô.IA age:</strong> gera os dois relatórios da mesma anotação de sessão e sincroniza a agenda automaticamente.</p>
+  <!-- RODAPÉ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <span class="nav__brand-mark">
+            <svg class="logo logo--simbolo" aria-hidden="true"><use href="#laroia-simbolo"/></svg>
+            <svg class="logo logo--wordmark" role="img" aria-label="LARÔ.IA"><use href="#laroia-wordmark"/></svg>
+          </span>
+          <p>IA privada para relatórios de psiquiatria. Uma parceria Nebu Co. e Affectio.</p>
         </div>
-        <div class="p-6 mt-auto">
-          <div class="flex justify-between text-[0.8rem] text-text-tertiary mb-1"><span>Sem sistema</span><span>~10h/mês</span></div>
-          <div class="flex justify-between text-[0.8rem] text-text-tertiary mb-3"><span>Com Larô.IA</span><span>~2h/mês</span></div>
-          <p class="font-display font-extrabold text-brand-accent text-[1.3rem]">~8h/mês devolvidas</p>
+        <div>
+          <p class="footer__title">Soluções</p>
+          <ul class="footer__list">
+            <li><a href="#como-funciona">Passo a passo</a></li>
+            <li><a href="#sua-nuvem">Nuvem e privacidade</a></li>
+            <li><a href="#solucoes">Os seis agentes</a></li>
+            <li><a href="demonstrativo_relatorio.html">Demonstrativo</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__title">Contato</p>
+          <ul class="footer__list">
+            <li><a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Quero%20conhecer%20a%20IA%20privada%20da%20LAR%C3%94.IA%20para%20psiquiatria." target="_blank" rel="noopener">WhatsApp +55 (71) 99655-1316</a></li>
+            <li><a href="diagnostico.html">Diagnóstico gratuito</a></li>
+            <li><a href="#faq">Perguntas frequentes</a></li>
+          </ul>
         </div>
       </div>
-
-    </div>
-  </section>
-
-  <!-- DIFERENCIAIS — espelha slide 9 -->
-  <section class="px-4 sm:px-6 md:px-12 py-16 md:py-24 border-t border-border-subtle bg-surface-overlay">
-    <p class="font-display font-bold text-[0.72rem] tracking-[0.22em] uppercase text-brand-accent mb-4 reveal">Diferenciais</p>
-    <h2 class="font-display font-extrabold text-[clamp(1.8rem,4vw,3rem)] mb-10 md:mb-14 reveal">Por que a Larô.IA?</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 reveal">
-      <div class="bg-surface-raised rounded-card border border-border-subtle p-6">
-        <p class="font-display font-bold text-[0.95rem] mb-2"><span class="text-brand-accent mr-2">01</span>Especialidade primeiro</p>
-        <p class="text-text-secondary text-[0.88rem] leading-[1.6]">Feita pra psiquiatria, neurologia e TEA. Não é ferramenta genérica adaptada pra "clínica".</p>
-      </div>
-      <div class="bg-surface-raised rounded-card border border-border-subtle p-6">
-        <p class="font-display font-bold text-[0.95rem] mb-2"><span class="text-brand-accent mr-2">02</span>Diagnóstico honesto</p>
-        <p class="text-text-secondary text-[0.88rem] leading-[1.6]">Não empurramos solução. Mapeamos os gaps reais primeiro. Você decide o que faz sentido.</p>
-      </div>
-      <div class="bg-surface-raised rounded-card border border-border-subtle p-6">
-        <p class="font-display font-bold text-[0.95rem] mb-2"><span class="text-brand-accent mr-2">03</span>Rápido e prático</p>
-        <p class="text-text-secondary text-[0.88rem] leading-[1.6]">Do diagnóstico ao primeiro resultado em semanas, não meses. Sem burocracia.</p>
-      </div>
-      <div class="bg-surface-raised rounded-card border border-border-subtle p-6">
-        <p class="font-display font-bold text-[0.95rem] mb-2"><span class="text-brand-accent mr-2">04</span>Nunca decisão clínica</p>
-        <p class="text-text-secondary text-[0.88rem] leading-[1.6]">Automatiza triagem e fluxo administrativo. Conduta e diagnóstico continuam com você, sempre.</p>
-      </div>
-      <div class="bg-surface-raised rounded-card border border-border-subtle p-6">
-        <p class="font-display font-bold text-[0.95rem] mb-2"><span class="text-brand-accent mr-2">05</span>Sistema sob medida</p>
-        <p class="text-text-secondary text-[0.88rem] leading-[1.6]">Não vendemos licença fechada. Desenvolvemos o que seu consultório precisa, e o sistema fica com você.</p>
-      </div>
-      <div class="bg-surface-raised rounded-card border border-border-subtle p-6">
-        <p class="font-display font-bold text-[0.95rem] mb-2"><span class="text-brand-accent mr-2">06</span>Autonomia real</p>
-        <p class="text-text-secondary text-[0.88rem] leading-[1.6]">Treinamos pra sua equipe ficar independente. O objetivo é você não precisar de nós pra sempre.</p>
+      <div class="footer__bottom">
+        <p>© <span id="ano">2026</span> LARÔ.IA Soluções em IA · NEBU COMPANY SOLUCOES DIGITAIS LTDA · CNPJ 37.162.375/0001-68</p>
+        <p>A decisão clínica é sempre de quem assina.</p>
       </div>
     </div>
-  </section>
-
-  <!-- CTA FINAL — espelha slide 10 -->
-  <section id="cta" class="px-4 sm:px-6 md:px-12 py-20 md:py-28 border-t border-border-subtle">
-    <h2 class="font-display font-extrabold uppercase tracking-[-0.03em] leading-[0.95]
-               text-[clamp(2rem,6vw,4.5rem)] max-w-[900px] mb-8 reveal">
-      Pronto para não<br>ficar para trás?
-    </h2>
-    <p class="text-base text-text-secondary mb-8 reveal">O primeiro passo é gratuito. Faça o diagnóstico agora.</p>
-    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-[640px] reveal reveal-delay-1">
-      <a href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20fazer%20o%20diagn%C3%B3stico%20gratuito%20da%20Lar%C3%B4.IA" target="_blank" rel="noopener"
-         class="inline-flex items-center justify-center gap-2 bg-brand-accent hover:bg-brand-accent-h
-                text-surface-base font-display font-bold text-[0.95rem] no-underline px-6 py-4 rounded-pill transition-colors duration-200">
-        WhatsApp: (00) 00000-0000
-      </a>
-      <a href="#" class="inline-flex items-center justify-center border border-border-default text-text-secondary
-                font-display font-semibold text-[0.9rem] no-underline px-6 py-4 rounded-pill
-                hover:text-text-primary hover:border-text-secondary transition-colors duration-200">
-        www.laro.ia
-      </a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="px-4 sm:px-6 md:px-12 py-6 border-t border-border-subtle flex flex-col sm:flex-row justify-between items-start sm:items-center flex-wrap gap-2">
-    <p class="text-[0.68rem] text-text-tertiary tracking-[0.14em] uppercase">Larô.ia · Implementação de IA · laro.ia</p>
   </footer>
 
-  <!-- JS -->
-  <script>
-    const revealObs = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+  <a href="https://wa.me/5571996551316?text=Ol%C3%A1!%20Quero%20conhecer%20a%20IA%20privada%20da%20LAR%C3%94.IA%20para%20psiquiatria." target="_blank" rel="noopener" class="wa-float" aria-label="Falar com a LARÔ.IA no WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.4-4.3a8.5 8.5 0 1 1 15.6-4.6Z"/><path d="M9 8.7c.2-.4.5-.6.9-.6h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.5 1 1.2 1.7 2.1 2.1l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.4c0 .4-.2.7-.6.9-.6.3-1.4.4-2.3 0-1.9-.8-3.4-2.3-4.2-4.2-.4-.9-.3-1.7.1-2.2Z"/></svg></a>
 
-    const navEl = document.getElementById('nav');
-    window.addEventListener('scroll', () => { navEl.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
-
-    document.querySelectorAll('.problema-toggle').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.problema-item');
-        const isOpen = item.classList.toggle('open');
-        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      });
-    });
-  </script>
-
+  <script src="assets/main.js"></script>
 </body>
 </html>
