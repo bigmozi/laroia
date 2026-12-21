@@ -6,6 +6,7 @@ Site da LARÔ.IA para psiquiatria (psiquiatria.laro.ia.br), com um foco só: rel
 
 - `index.html`: landing page. Teste na própria página, calculadora de tempo, investimento e dúvidas.
 - `diagnostico.html`: formulário do diagnóstico gratuito, que abre o WhatsApp com a mensagem pronta. Aceita `?agente=Nome`.
+- `demonstrativo_relatorio.html`: simulação de um relatório, com dados fictícios. Avança ao marcar cada etapa.
 - `assets/teste.js`: o teste da home. Regras por palavra-chave, sem IA e sem rede.
 
 ## Como é feito

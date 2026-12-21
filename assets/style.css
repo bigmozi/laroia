@@ -1,5 +1,5 @@
 /* LARÔ.IA Soluções em IA — estilos compartilhados
-   Usado por index.html e diagnostico.html.
+   Usado por index.html, diagnostico.html e demonstrativo_relatorio.html.
    Só consome tokens semânticos de tokens.css. Nenhum hex aqui. */
 
 /* ── BASE ──────────────────────────────────────────────────────── */
@@ -847,7 +847,48 @@ h1, h2, h3 { text-wrap: balance; }
 .fit__mark { color: var(--color-text-tertiary); }
 .fit__col--yes .fit__mark { color: var(--color-accent); }
 
+/* ── DEMONSTRATIVO DE RELATÓRIO (demonstrativo_relatorio.html) ───────────── */
+.demo-hero { padding-block: var(--space-12); }
+.demo-hero + .section { padding-top: 0; }
+.demo-hero h1 {
+  font-family: var(--font-display); font-weight: var(--weight-heading);
+  font-size: var(--text-h1-page); line-height: var(--leading-heading); letter-spacing: var(--tracking-heading);
+ margin-bottom: var(--space-6);
+}
+.demo-hero p { max-width: 640px; color: var(--color-text-secondary); }
+.demo-hero p + p { margin-top: var(--space-4); color: var(--color-text-tertiary); font-size: var(--text-sm); }
 .container--narrow { max-width: calc(1000px + var(--gutter) * 2); }
+
+.sim { display: grid; gap: var(--space-6); }
+@media (min-width: 860px) { .sim { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sim__panel { display: flex; flex-direction: column; }
+.sim__label { margin-bottom: var(--space-4); }
+.sim__label--tight { margin-bottom: var(--space-2); }
+.sim__checklist { display: grid; gap: var(--space-1); font-size: var(--text-ui); }
+.sim__checklist label { display: flex; align-items: center; gap: var(--space-3); min-height: 48px; padding-inline: var(--space-3); border-radius: var(--radius-card-sm); color: var(--color-text-tertiary); transition: background var(--duration-base) ease; }
+.sim__checklist input { flex-shrink: 0; width: 22px; height: 22px; accent-color: var(--color-accent); cursor: inherit; }
+.sim__checklist .is-done { color: var(--color-text-secondary); }
+.sim__checklist .is-next { background: var(--color-status-warn-soft); color: var(--color-text-primary); font-weight: var(--weight-medium); }
+.sim__checklist .is-next, .sim__checklist .is-last { cursor: pointer; }
+.sim__reset { margin-top: var(--space-5); }
+.sim__status { padding: var(--space-4); margin-bottom: var(--space-4); border-radius: var(--radius-card-sm); background: var(--color-bg-page); }
+.sim__status-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); margin-bottom: var(--space-1); font-size: var(--text-caption); color: var(--color-text-secondary); }
+.sim__days { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-h3); }
+.sim__memorial { display: grid; gap: var(--space-2); min-height: 80px; margin-bottom: var(--space-4); font-size: var(--text-sm); flex: 1; align-content: start; }
+.sim__memorial-item { padding: var(--space-3); border-radius: var(--radius-card-sm); background: var(--color-bg-page); animation: fade-up var(--duration-base) ease both; }
+.sim__memorial-item strong { display: block; font-family: var(--font-display); font-size: var(--text-caption); margin-bottom: var(--space-1); }
+.sim__memorial-item p { color: var(--color-text-secondary); font-size: var(--text-caption); }
+.sim__memorial-item small { display: block; margin-top: var(--space-1); color: var(--color-text-tertiary); font-size: var(--text-xs); }
+.sim__empty { color: var(--color-text-tertiary); font-style: italic; }
+.sim__log { display: grid; gap: var(--space-2); min-height: 40px; padding-top: var(--space-3); border-top: var(--border-width) solid var(--color-border-subtle); font-size: var(--text-caption); color: var(--color-text-secondary); }
+.sim__log p { animation: fade-up var(--duration-base) ease both; }
+.sim__log b { font-family: var(--font-display); color: var(--color-accent); }
+.sim__note { margin-top: var(--space-6); }
+
+.demo-close { text-align: center; }
+.demo-close .cta-final__mark { margin-inline: auto; }
+.demo-close .lead { margin: 0 auto var(--space-6); }
+.demo-close .hero__ctas { justify-content: center; }
 
 /* ── ANIMAÇÃO DE ENTRADA ───────────────────────────────────────── */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity var(--duration-slow) ease, transform var(--duration-slow) var(--ease-out); }
