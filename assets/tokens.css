@@ -19,138 +19,110 @@
 
 :root {
   /* ── 1. PRIMITIVOS ─────────────────────────────────────────── */
-  --laro-black-950: #0b0b0b;
-  --laro-black-900: #141414;
-  --laro-black-850: #1a1a1a;
-  --laro-black-800: #1f1f1f;
-  --laro-black-700: #2f2f2f;
-  --laro-stone-500: #67655e;
-  --laro-stone-300: #9a9890;
-  --laro-bone-50: #f5f3ef;
-  --laro-gold-600: #8f7140;
-  --laro-gold-500: #b08d4f;
-  --laro-gold-300: #d9bd86;
+  --laro-white: #ffffff;
+  --laro-sand-50: #f6f7f4;
+  --laro-sand-100: #e6e8e1;
   --laro-sand-200: #d0d3c8;
-  --laro-green-500: #2ecc71;
-  --laro-yellow-500: #e8b02c;
+  --laro-stone-600: #66655f;
+  --laro-stone-700: #4b4a45;
+  --laro-ink: #1d1d1b;
+  --laro-ink-soft: #3a3935;
+  --laro-gold-100: #f3ede1;
+  --laro-gold-300: #d9bd86;
+  --laro-gold-700: #7d5f2b;
+  --laro-green-100: #e3f2e8;
+  --laro-green-700: #1f6b3d;
+  --laro-amber-100: #faefd3;
+  --laro-amber-800: #79540a;
   --laro-whatsapp-500: #25d366;
 
   /* ── 2. SEMÂNTICOS · COR ───────────────────────────────────── */
-  /* Fundo */
-  --color-bg-page: var(--laro-black-950);
-  --color-bg-surface: var(--laro-black-900);
-  --color-bg-surface-alt: var(--laro-black-850);
-  --color-bg-nav: rgb(11 11 11 / 0.82);
-  --color-bg-hover: rgb(255 255 255 / 0.03);
+  /* Fundo. Em .section--alt o style.css troca página e superfície de lugar. */
+  --color-bg-page: var(--laro-white);
+  --color-bg-surface: var(--laro-sand-50);
+  --color-bg-tint: var(--laro-sand-50);
+  --color-bg-nav: rgb(255 255 255 / 0.9);
+  --color-bg-hover: var(--laro-sand-100);
 
   /* Borda */
-  --color-border-subtle: var(--laro-black-800);
-  --color-border-default: var(--laro-black-700);
-  --color-border-accent: var(--laro-gold-500);
+  --color-border-subtle: var(--laro-sand-100);
+  --color-border-default: var(--laro-sand-200);
 
   /* Texto */
-  --color-text-primary: var(--laro-bone-50);
-  --color-text-secondary: var(--laro-stone-300);
-  --color-text-tertiary: var(--laro-stone-500);
-  --color-text-on-accent: var(--laro-black-950);
-  --color-text-highlight: var(--laro-gold-300);
-  --color-text-display-muted: var(--laro-stone-300);
-  --color-text-display: var(--laro-bone-50);
+  --color-text-primary: var(--laro-ink);
+  --color-text-secondary: var(--laro-stone-700);
+  --color-text-tertiary: var(--laro-stone-600);
 
   /* Marca: o desenho do tridente e do LARÔ.IA mora no HTML, a cor vem daqui */
-  --color-logo: var(--laro-bone-50);
+  --color-logo: var(--laro-ink);
 
-  /* Ação e destaque */
-  --color-accent: var(--laro-gold-500);
-  --color-accent-hover: var(--laro-gold-600);
-  --color-accent-strong: var(--laro-gold-300);
-  --color-accent-soft: rgb(176 141 79 / 0.12);
-  --color-accent-line: rgb(176 141 79 / 0.35);
-  --color-accent-glow: rgb(176 141 79 / 0.18);
-  --color-glyph: var(--laro-gold-500);
+  /* Ação (botões) e destaque (o dourado, só em detalhe) */
+  --color-action: var(--laro-ink);
+  --color-action-hover: var(--laro-ink-soft);
+  --color-text-on-action: var(--laro-white);
+  --color-accent: var(--laro-gold-700);
+  --color-accent-soft: var(--laro-gold-100);
 
-  /* Status (severidade dos problemas e simulação de obra) */
-  --color-status-ok: var(--laro-green-500);
-  --color-status-ok-soft: rgb(46 204 113 / 0.14);
-  --color-status-warn: var(--laro-yellow-500);
-  --color-status-warn-soft: rgb(232 176 44 / 0.14);
-  --color-status-risk: var(--laro-gold-500);
-  --color-status-risk-soft: rgb(176 141 79 / 0.16);
-  --color-status-neutral: var(--laro-sand-200);
-  --color-status-neutral-soft: rgb(208 211 200 / 0.12);
+  /* Status da simulação */
+  --color-status-ok: var(--laro-green-700);
+  --color-status-ok-soft: var(--laro-green-100);
+  --color-status-warn: var(--laro-amber-800);
+  --color-status-warn-soft: var(--laro-amber-100);
+  --color-status-risk: var(--laro-gold-700);
+  --color-status-risk-soft: var(--laro-gold-100);
 
-  /* Hero da home: palavra gigante e grafo dos agentes */
-  --color-grid-dot: rgb(255 255 255 / 0.09);
-  --color-node-fill: rgb(176 141 79 / 0.14);
-  --color-node-fill-lit: rgb(176 141 79 / 0.32);
-  --color-node-border: rgb(176 141 79 / 0.55);
-  --color-edge: rgb(255 255 255 / 0.08);
-  --color-edge-active: var(--laro-gold-300);
-  --opacity-graph-dim: 0.1;
-  --opacity-edge-active: 0.45;
+  /* Grafo do hero */
+  --color-node-fill: var(--laro-gold-100);
+  --color-node-fill-lit: var(--laro-gold-300);
+  --color-node-border: var(--laro-gold-300);
+  --color-edge: var(--laro-sand-200);
+  --color-edge-active: var(--laro-gold-700);
+  --opacity-graph-dim: 0.25;
+  --opacity-edge-active: 0.7;
+  --gradient-hero-veil: radial-gradient(closest-side, var(--laro-white) 60%, transparent 100%);
 
   /* Canal externo */
   --color-whatsapp: var(--laro-whatsapp-500);
-
-  /* Gradientes (só em fundo; texto é sempre cor chapada) */
-  --gradient-accent-fill: linear-gradient(135deg, var(--laro-gold-300) 0%, var(--laro-gold-500) 100%);
-  --gradient-hero-glow:
-    radial-gradient(60% 55% at 78% 40%, rgb(176 141 79 / 0.14) 0%, transparent 70%),
-    radial-gradient(45% 40% at 10% 10%, rgb(208 211 200 / 0.05) 0%, transparent 70%);
-  --gradient-section-glow: radial-gradient(50% 60% at 50% 0%, rgb(176 141 79 / 0.08) 0%, transparent 75%);
-  /* Véu de leitura do hero: escurece de leve o miolo atrás do texto e some nas bordas,
-     pra linha do grafo continuar aparecendo como sombra através do borrão. */
-  --gradient-hero-veil: radial-gradient(60% 58% at 50% 48%, rgb(8 8 8 / 0.62) 0%, rgb(8 8 8 / 0.34) 55%, transparent 100%);
-  --mask-hero-veil: radial-gradient(68% 62% at 50% 48%, #000 40%, rgb(0 0 0 / 0.55) 70%, transparent 100%);
-  /* Textura do nó de área aceso: hachura fina na cor da marca */
-  --gradient-node-texture: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.22) 0 1px, transparent 1px 5px);
 
   /* ── 2. SEMÂNTICOS · TIPOGRAFIA ────────────────────────────── */
   --font-display: "BDO Grotesk", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
 
-  --text-3xs: 0.6rem;
-  --text-2xs: 0.65rem;
-  --text-xs: 0.72rem;
-  --text-caption: 0.8rem;
-  --text-sm: 0.875rem;
-  --text-ui: 0.92rem;
-  --text-body-sm: 0.95rem;
+  --text-3xs: 0.75rem;
+  --text-2xs: 0.8125rem;
+  --text-xs: 0.8125rem;
+  --text-caption: 0.875rem;
+  --text-sm: 0.9375rem;
+  --text-ui: 1rem;
+  --text-body-sm: 1rem;
   --text-base: 1rem;
-  --text-md: 1.0625rem;
+  --text-md: 1.125rem;
   --text-lg: 1.25rem;
   --text-xl: 1.5rem;
-  --text-h3: 1.15rem;
-  --text-title: 1.3rem;
+  --text-h3: 1.25rem;
+  --text-title: 1.375rem;
   --text-closing: clamp(1.1rem, 2vw, 1.3rem);
-  --text-banner: clamp(1.2rem, 2.4vw, 1.6rem);
   --text-h1-page: clamp(1.9rem, 5vw, 3.2rem);
   --text-stat: clamp(2.4rem, 6vw, 3.6rem);
-  --text-h2: clamp(1.8rem, 4vw, 2.9rem);
-  --text-h1: clamp(2.3rem, 4.6vw, 3.9rem);
-  --text-display: clamp(2rem, 6vw, 4.4rem);
-  --text-headline: clamp(1.35rem, 2.6vw, 2.2rem);
-  --text-hero: clamp(1.7rem, 4.1vw, 3.6rem);
+  --text-h2: clamp(1.9rem, 3.6vw, 2.75rem);
+  --text-h1: clamp(2.2rem, 4.6vw, 3.5rem);
+  --text-display: clamp(2.1rem, 5vw, 3.5rem);
+  --text-hero: clamp(2.1rem, 5vw, 4rem);
 
-  --weight-light: 300;
-  --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
-  --weight-bold: 700;
-  --weight-black: 800;
+  --weight-bold: 600;
+  --weight-black: 600;
 
-  /* Títulos: sempre em caixa alta, um degrau acima do peso que tinham na Sora.
-     A fonte é variável, então o degrau é de 50 e não de 100. */
-  --case-heading: uppercase;
-  --weight-heading: 700;
-  --weight-heading-card: 620;
-  --weight-heading-display: 350;
+  /* Títulos em caixa normal */
+  --weight-heading: 600;
+  --weight-heading-card: 600;
+  --weight-heading-display: 500;
 
   --leading-none: 1;
-  --leading-tight: 1.02;
   --leading-compact: 1.1;
-  --leading-heading: 1.04;
-  --leading-display: 1.14;
+  --leading-heading: 1.12;
+  --leading-display: 1.08;
   --leading-title: 1.2;
   --leading-card: 1.3;
   --leading-snug: 1.4;
@@ -160,13 +132,10 @@
   --leading-prose: 1.8;
 
   --tracking-tight: -0.03em;
-  --tracking-heading: -0.005em;
-  --tracking-heading-card: 0.02em;
-  --tracking-display: 0.01em;
-  --tracking-ui: 0.01em;
-  --tracking-caps: 0.08em;
-  --tracking-label: 0.14em;
-  --tracking-eyebrow: 0.22em;
+  --tracking-heading: -0.022em;
+  --tracking-heading-card: -0.008em;
+  --tracking-display: -0.032em;
+  --tracking-ui: 0;
 
   /* ── 2. SEMÂNTICOS · ESPAÇO E LAYOUT ───────────────────────── */
   --space-1: 0.25rem;
@@ -183,45 +152,32 @@
   --space-24: 6rem;
 
   --gutter: 1rem;
-  --section-py: var(--space-16);
-  --container-max: 1200px;
-  --measure: 660px;
-  --nav-height: 64px;
-  --grid-size: 28px;
+  --section-py: 5.5rem;
+  --container-max: 1120px;
+  --measure: 620px;
+  --nav-height: 72px;
   --graph-height: clamp(420px, 64vh, 620px);
 
   /* ── 2. SEMÂNTICOS · FORMA, SOMBRA, MOVIMENTO ──────────────── */
-  --radius-card: 12px;
-  --radius-card-sm: 7px;
+  --radius-card: 16px;
+  --radius-card-sm: 10px;
   --radius-icon: 9px;
   --radius-pill: 100px;
 
   --border-width: 1px;
   --blur-nav: 16px;
-  --blur-hero-veil: 7px;
 
   --size-icon-sm: 16px;
   --size-icon-md: 20px;
-  --size-icon-lg: 24px;
   --size-icon-xl: 28px;
-  --size-logo-symbol: 24px;
-  --size-logo-symbol-sm: 16px;
-  --size-logo-wordmark: 15px;
-  --size-grid-dot: 1px;
   --size-node-root: 72px;
   --size-node-area: 40px;
   --size-node-agent: 24px;
   --edge-width: 1px;
   --edge-width-active: 1.5px;
-  --underline-width: 1.5px;
-  --underline-offset: 0.35em;
 
-  --shadow-card-hover: 0 0 0 1px var(--color-accent-line), 0 18px 40px -24px rgb(0 0 0 / 0.8);
-  --shadow-accent-glow: 0 10px 40px -10px var(--color-accent-glow);
-  --shadow-float: 0 12px 30px -8px rgb(0 0 0 / 0.6);
-  --shadow-btn-glow: 0 0 34px -8px var(--color-accent-glow);
-  --shadow-btn-glow-hover: 0 0 46px -4px rgb(176 141 79 / 0.35);
-  --shadow-node-active: 0 0 0 6px var(--color-accent-soft), 0 0 36px var(--color-accent-glow);
+  --shadow-float: 0 8px 24px -8px rgb(29 29 27 / 0.3);
+  --shadow-node-active: 0 0 0 6px var(--color-accent-soft);
 
   --duration-fast: 0.2s;
   --duration-base: 0.35s;
@@ -248,6 +204,6 @@
 @media (min-width: 960px) {
   :root {
     --gutter: 3rem;
-    --section-py: var(--space-24);
+    --section-py: 9rem;
   }
 }
